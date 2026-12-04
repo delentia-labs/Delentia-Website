@@ -16,13 +16,13 @@ export function HeroServer({ locale }: HeroServerProps) {
   const isThai = locale === "th"
   const copy = isThai
     ? {
-        badge: "โอเพนซอร์ส · งานทดลอง · รันบนเครื่องของคุณเอง",
-        titleLine1: "Delentia OS:",
-        titleLine2: "ระบบรัน AI Agent",
-        titleLine3: "ที่คุมสิทธิ์ได้",
-        titleLine4: "และตรวจสอบย้อนหลังได้",
+        badge: "Delentia OS · โอเพนซอร์ส · งานทดลอง · รันบนเครื่องของคุณเอง",
+        titleLine1: "AI เสนออนาคตได้",
+        titleLine2: "แต่มนุษย์เป็นผู้กำหนด",
+        titleLine3: "ว่าอนาคตใด",
+        titleLine4: "ได้รับอนุญาตให้เกิดขึ้นจริง",
         subtitle:
-          "ทุกการกระทำของ agent ถูกตัดสินก่อนลงมือ งานเสี่ยงต้องรอลายเซ็นของคุณ และตรวจย้อนหลังได้ว่าเกิดอะไรขึ้นจริง ติดตั้งเองฟรี ไม่มีบริการโฮสต์ เป็นงานทดลอง: ยังไม่มีผลกับโมเดลที่เก่ง และเราบอกตรง ๆ",
+          "Delentia OS ระบบรัน AI agent บนเครื่องของคุณ: โมเดลเป็นผู้เสนอ กฎและลายเซ็นของคุณเป็นผู้ตัดสิน และทุกการกระทำตรวจสอบย้อนหลังได้ ใช้กับการกระทำที่ผ่านวงจรควบคุมของระบบ ติดตั้งเองฟรี ไม่มีบริการโฮสต์ เป็นงานทดลอง: ยังไม่มีผลยืนยันว่าทำให้โมเดลทำงานเก่งขึ้น และเราบอกตรง ๆ",
         ctaPrimary: "ลองเดโม 2 นาที (ไม่ต้องมีโมเดล)",
         ctaInstaller: "ดาวน์โหลดสำหรับ Windows",
         ctaMeasured: "อะไรที่วัดแล้ว อะไรที่ยังไม่ได้วัด",
@@ -35,13 +35,13 @@ export function HeroServer({ locale }: HeroServerProps) {
         scroll: "เลื่อนเพื่อสำรวจ",
       }
     : {
-        badge: "Open source · experimental · runs on your own machine",
-        titleLine1: "Delentia OS:",
-        titleLine2: "A governed",
-        titleLine3: "AI agent runtime",
-        titleLine4: "you can verify",
+        badge: "Delentia OS · open source · experimental · runs on your own machine",
+        titleLine1: "AI may propose the future.",
+        titleLine2: "The Architect governs",
+        titleLine3: "what is allowed",
+        titleLine4: "to become reality.",
         subtitle:
-          "Every action your agent takes is judged first. Risky ones wait for your signature, and afterwards you can check exactly what happened. Free to install; no hosted service. Experimental: there are no results with a strong model yet, and we say so.",
+          "Delentia OS is a self-hosted AI agent runtime: the model proposes, your rules and your signature decide, and every action leaves a record you can verify. The Architect is you, for actions that pass its governed loop. Free to install; no hosted service. Experimental: no result yet shows it makes a model better at tasks, and we say so.",
         ctaPrimary: "Try the 2-minute demo (no model needed)",
         ctaInstaller: "Download for Windows",
         ctaMeasured: "What is measured, and what is not",

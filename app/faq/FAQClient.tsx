@@ -185,17 +185,18 @@ const faqCategories = [
         aTh: "Delentia Labs มี 3 Tier: Delentia Platform Core (open source, ฟรี), DelentiaAI Enterprise (เชิงพาณิชย์ ติดต่อสอบถาม) และ SignedAI Governance (Enterprise Contract) โดย JITNA Protocol และ 41 Algorithms หลักฟรีตลอดภายใต้ Apache 2.0",
       },
       {
-        qEn: "Is there a free trial for enterprise features?",
-        qTh: "มี free trial สำหรับ enterprise features หรือไม่?",
-        aEn: "Yes — you can run the full RCT stack locally with Docker. Enterprise features like multi-tenant management, SLA-backed support, and managed cloud hosting are available through a paid plan. Contact us via the contact form for an enterprise demo.",
-        aTh: "ใช่ — คุณสามารถรัน RCT Stack ทั้งหมดในเครื่องด้วย Docker ได้ Enterprise Features เช่น Multi-tenant Management, SLA-backed Support และ Managed Cloud Hosting มีให้ผ่านแผนที่ต้องชำระเงิน ติดต่อผ่านแบบฟอร์มสำหรับ Enterprise Demo",
+        qEn: "Is there a paid or enterprise plan?",
+        qTh: "มีแผนแบบเสียเงินหรือแผนสำหรับองค์กรไหม?",
+        aEn: "There are no paid or enterprise plans. Delentia OS is free and open source (Apache 2.0), and everything in it runs on your own machine. There is no hosted service, no multi-tenant management and no SLA. Design-partner pilots are by invitation; the contact form reaches the author.",
+        aTh: "ไม่มีแผนแบบเสียเงินหรือแผนสำหรับองค์กร Delentia OS ใช้ฟรีและเป็นโอเพนซอร์ส (Apache 2.0) ทุกส่วนรันบนเครื่องของคุณเอง ยังไม่มีบริการโฮสต์ ไม่มีระบบจัดการหลายองค์กร และไม่มี SLA โครงการนำร่องกับพาร์ตเนอร์เป็นแบบเชิญเท่านั้น ติดต่อผู้พัฒนาได้ผ่านแบบฟอร์ม",
       },
     ],
   },
 ] as const
 
 const versions = [
-  { ver: "2.4.4", name: "First-run fixes from a second-computer install: adding a device, the picture tool counted against the cap", date: "2026-11-12", status: "LATEST" },
+  { ver: "2.4.5", name: "How the loop behaves with a real hosted model: the larger retry, the edit-and-test loop, what the model is told after an approval", date: "2026-11-22", status: "LATEST" },
+  { ver: "2.4.4", name: "First-run fixes from a second-computer install: adding a device, the picture tool counted against the cap", date: "2026-11-12", status: "PUBLIC" },
   { ver: "2.4.3", name: "Model key kept on this computer, reference-video analyzer, goal-aware compression", date: "2026-11-07", status: "PUBLIC" },
   { ver: "2.4.2", name: "The code window opens from the installed program", date: "2026-11-02", status: "PUBLIC" },
   { ver: "2.4.1", name: "Setup assistant in the Desk, bilingual stage label, demo reset", date: "2026-11-01", status: "PUBLIC" },

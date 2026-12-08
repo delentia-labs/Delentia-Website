@@ -70,7 +70,7 @@ export function MobileNavDrawer({
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
-          className={`lg:hidden overflow-hidden border-t ${isDark ? "border-white/10 bg-[#121212]" : "border-warm-light-gray bg-[#fcfaf7]"}`}
+          className={`lg:hidden overflow-hidden border-t ${isDark ? "border-white/10 bg-[#0e1611]" : "border-warm-light-gray bg-[#fcfaf7]"}`}
         >
           <div className="max-h-[calc(100vh-4rem)] overflow-y-auto px-4 py-4">
             <UtilityActions
@@ -107,7 +107,7 @@ export function MobileNavDrawer({
 
                       setView({ level: "group", groupId: group.id })
                     }}
-                    className={`flex w-full items-start justify-between gap-4 rounded-[20px] border px-4 py-5 text-left transition-colors ${isDark ? "border-white/12 bg-[#1a1a1a] text-white hover:bg-[#202020]" : "border-warm-light-gray bg-white text-warm-charcoal hover:bg-warm-sand/25"}`}
+                    className={`flex w-full items-start justify-between gap-4 rounded-[20px] border px-4 py-5 text-left transition-colors ${isDark ? "border-white/12 bg-[#142019] text-white hover:bg-[#1b2a21]" : "border-warm-light-gray bg-white text-warm-charcoal hover:bg-warm-sand/25"}`}
                   >
                     <div>
                       <div className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${isDark ? "text-warm-amber" : "text-warm-amber"}`}>
@@ -130,7 +130,7 @@ export function MobileNavDrawer({
                       onNavigate(localizeCopy(activeFeature.title, locale), activeFeature.href, activeGroup.id)
                       onClose()
                     }}
-                    className={`block rounded-[20px] border px-4 py-4 ${isDark ? "border-warm-amber/20 bg-[#201b12] text-white" : "border-warm-amber/20 bg-warm-sand/35 text-warm-charcoal"}`}
+                    className={`block rounded-[20px] border px-4 py-4 ${isDark ? "border-warm-amber/20 bg-[#16251b] text-white" : "border-warm-amber/20 bg-warm-sand/35 text-warm-charcoal"}`}
                   >
                     <div className={`text-[11px] font-medium uppercase tracking-[0.18em] ${isDark ? "text-white/48" : "text-warm-gray/80"}`}>
                       {localizeCopy(activeFeature.eyebrow, locale)}
@@ -155,10 +155,10 @@ export function MobileNavDrawer({
                     className={`block rounded-[18px] border px-4 py-5 transition-colors ${
                       isActivePath(item.href)
                         ? isDark
-                          ? "border-warm-amber/40 bg-[#201b12] text-white"
+                          ? "border-warm-amber/40 bg-[#16251b] text-white"
                           : "border-warm-amber/40 bg-warm-sand/55 text-warm-charcoal"
                         : isDark
-                          ? "border-white/10 bg-[#161616] text-white/76 hover:bg-[#1d1d1d]"
+                          ? "border-white/10 bg-[#111c15] text-white/76 hover:bg-[#1b2a21]"
                           : "border-warm-light-gray bg-white text-warm-gray hover:bg-warm-sand/25 hover:text-warm-charcoal"
                     }`}
                   >
@@ -178,7 +178,7 @@ export function MobileNavDrawer({
 
             {view.level === "resources" ? (
               <div className="mt-4 space-y-4">
-                <div className={`rounded-[20px] border px-4 py-4 ${isDark ? "border-warm-amber/20 bg-[#201b12]" : "border-warm-amber/20 bg-warm-sand/35"}`}>
+                <div className={`rounded-[20px] border px-4 py-4 ${isDark ? "border-warm-amber/20 bg-[#16251b]" : "border-warm-amber/20 bg-warm-sand/35"}`}>
                   <div className={`text-[11px] font-medium uppercase tracking-[0.18em] ${isDark ? "text-white/48" : "text-warm-gray/80"}`}>
                     {locale === "th" ? "Resource Tasks" : "Resource Tasks"}
                   </div>
@@ -203,10 +203,10 @@ export function MobileNavDrawer({
                         className={`w-full rounded-[18px] border px-4 py-3 text-left transition-colors ${
                           selected
                             ? isDark
-                              ? "border-warm-amber/45 bg-[#2a2317] text-white"
+                              ? "border-warm-amber/45 bg-[#1d3123] text-white"
                               : "border-warm-amber/40 bg-warm-sand/60 text-warm-charcoal"
                             : isDark
-                              ? "border-white/10 bg-[#161616] text-white/74 hover:bg-[#1d1d1d]"
+                              ? "border-white/10 bg-[#111c15] text-white/74 hover:bg-[#1b2a21]"
                               : "border-warm-light-gray bg-white text-warm-gray hover:bg-warm-sand/25 hover:text-warm-charcoal"
                         }`}
                       >
@@ -219,7 +219,7 @@ export function MobileNavDrawer({
                   })}
                 </div>
 
-                <div className={`rounded-[20px] border px-4 py-4 ${isDark ? "border-white/10 bg-[#171717]" : "border-warm-light-gray bg-white"}`}>
+                <div className={`rounded-[20px] border px-4 py-4 ${isDark ? "border-white/10 bg-[#142019]" : "border-warm-light-gray bg-white"}`}>
                   <div className={`text-[11px] font-medium uppercase tracking-[0.18em] ${isDark ? "text-white/48" : "text-warm-gray/80"}`}>
                     {localizeCopy(activeTrack.label, locale)}
                   </div>

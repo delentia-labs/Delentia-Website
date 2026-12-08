@@ -215,7 +215,7 @@ function HeroArchitectureVisual() {
 
                   <Link
                     href={`${localePrefix}/fdia`}
-                    className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-white/80 bg-white/78 dark:border-warm-amber/25 dark:bg-[#161616]/88 sm:h-32 sm:w-32 hero-architecture-core z-20 overflow-hidden shadow-[0_0_34px_rgba(104,176,74,0.18)] backdrop-blur-md outline-none transition-colors hover:border-warm-amber/45"
+                    className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-white/80 bg-white/78 dark:border-warm-amber/25 dark:bg-[#111c15]/88 sm:h-32 sm:w-32 hero-architecture-core z-20 overflow-hidden shadow-[0_0_34px_rgba(104,176,74,0.18)] backdrop-blur-md outline-none transition-colors hover:border-warm-amber/45"
                   >
                     <div className="hero-architecture-core__body flex h-full w-full flex-col items-center justify-center">
                       <div className="text-[9px] font-medium text-warm-gray dark:text-warm-subtle sm:text-[10px]">FDIA</div>

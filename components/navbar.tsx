@@ -192,7 +192,7 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
     : isOnDarkHero
       ? "text-white/90"
       : isDark
-        ? "text-warm-gray/70"
+        ? "text-warm-light-gray/80"
         : "text-warm-gray"
 
   const navTextActiveClass = isArticleVariant

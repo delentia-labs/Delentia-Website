@@ -186,7 +186,7 @@ export function UserProfileMenu({ user = null, isAuthenticated = false }: UserPr
     <div className="flex items-center gap-3">
       <Link
         href={contactHref}
-        className="hidden lg:inline-flex items-center text-[13px] font-medium text-warm-gray/80 transition-colors hover:text-warm-charcoal dark:text-white/55 dark:hover:text-white"
+        className="hidden lg:inline-flex items-center text-[13px] font-medium text-warm-gray transition-colors hover:text-warm-charcoal dark:text-white/75 dark:hover:text-white"
       >
         {copy.contact}
       </Link>

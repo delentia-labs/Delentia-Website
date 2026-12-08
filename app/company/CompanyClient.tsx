@@ -145,7 +145,7 @@ export default function CompanyClient() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl rounded-lg bg-warm-cream dark:bg-[#111111] px-4 py-24">
+      <section className="mx-auto max-w-7xl rounded-lg bg-warm-cream dark:bg-[#0e1611] px-4 py-24">
         <div className="max-w-3xl space-y-8">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold text-foreground">{isTh ? "ภารกิจของเรา" : "Our Mission"}</h2>

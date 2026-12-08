@@ -86,7 +86,7 @@ export default function PricingPage() {
 
       <section className="pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-300 mx-auto grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-warm-amber/40 bg-white p-6 dark:bg-[#1E1E1E]">
+          <div className="rounded-2xl border border-warm-amber/40 bg-white p-6 dark:bg-[#1b2a21]">
             <h2 className="text-lg font-bold text-warm-charcoal dark:text-warm-light-gray mb-4">{isTh ? "ใช้ได้ตอนนี้ (ฟรี)" : "Available now (free)"}</h2>
             <ul className="space-y-3">
               {todayEn.map((row) => (
@@ -107,7 +107,7 @@ export default function PricingPage() {
             </a>
           </div>
 
-          <div className="rounded-2xl border border-warm-light-gray bg-white p-6 dark:border-[#2A2A2A] dark:bg-[#1E1E1E]">
+          <div className="rounded-2xl border border-warm-light-gray bg-white p-6 dark:border-[#243629] dark:bg-[#1b2a21]">
             <h2 className="text-lg font-bold text-warm-charcoal dark:text-warm-light-gray mb-4">{isTh ? "ยังไม่มี" : "Not available"}</h2>
             <ul className="space-y-3">
               {notAvailable.map((row) => (
@@ -119,7 +119,7 @@ export default function PricingPage() {
             </ul>
             <Link
               href={waitlistHref}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-warm-light-gray px-5 py-3 text-sm font-semibold text-warm-charcoal hover:bg-warm-sand dark:border-[#2A2A2A] dark:text-warm-light-gray dark:hover:bg-[#2A2A2A] transition-colors"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-warm-light-gray px-5 py-3 text-sm font-semibold text-warm-charcoal hover:bg-warm-sand dark:border-[#243629] dark:text-warm-light-gray dark:hover:bg-[#243629] transition-colors"
             >
               {isTh ? "ลงชื่อรอบริการโฮสต์" : "Join the hosted-service waitlist"}
               <ArrowRight size={14} />
@@ -135,7 +135,7 @@ export default function PricingPage() {
           </h2>
           <div className="space-y-4">
             {faq.map((item) => (
-              <div key={item.q.en} className="rounded-xl border border-warm-light-gray bg-white p-5 dark:border-[#2A2A2A] dark:bg-[#1E1E1E]">
+              <div key={item.q.en} className="rounded-xl border border-warm-light-gray bg-white p-5 dark:border-[#243629] dark:bg-[#1b2a21]">
                 <h3 className="text-sm font-semibold text-warm-charcoal dark:text-warm-light-gray">{isTh ? item.q.th : item.q.en}</h3>
                 <p className="mt-2 text-sm text-warm-gray dark:text-[#888]">{isTh ? item.a.th : item.a.en}</p>
               </div>
@@ -144,7 +144,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#141414]">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#111c15]">
         <div className="max-w-200 mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-warm-charcoal dark:text-warm-light-gray">
             {isTh ? "อยากลองกับงานจริงของคุณ?" : "Want to try it on a real workflow?"}

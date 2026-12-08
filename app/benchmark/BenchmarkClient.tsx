@@ -205,7 +205,7 @@ export default function BenchmarkPage() {
   const isDark = (mounted ? resolvedTheme : "light") === "dark"
   const isEn = language === "en"
 
-  const card = isDark ? "bg-[#1E1E1E] border-[#2A2A2A]" : "bg-white border-warm-light-gray"
+  const card = isDark ? "bg-[#1b2a21] border-[#243629]" : "bg-white border-warm-light-gray"
   const muted = isDark ? "text-[#999]" : "text-warm-gray"
   const strong = isDark ? "text-warm-light-gray" : "text-warm-charcoal"
 
@@ -284,7 +284,7 @@ export default function BenchmarkPage() {
                 ? "Install the runtime and run a first session that needs no model. The report says which parts are real and which part (the model) is scripted."
                 : "ติดตั้งรันไทม์แล้วรันเซสชันแรกที่ไม่ต้องมีโมเดล รายงานจะบอกว่าส่วนไหนจริง และส่วนไหน (โมเดล) เป็นสคริปต์"}
             </p>
-            <pre className={`rounded-lg p-4 text-sm overflow-x-auto ${isDark ? "bg-[#111] text-[#CCC]" : "bg-warm-cream text-warm-charcoal"}`}>
+            <pre tabIndex={0} aria-label="Command" className={`rounded-lg p-4 text-sm overflow-x-auto ${isDark ? "bg-[#0e1611] text-[#CCC]" : "bg-warm-cream text-warm-charcoal"}`}>
 {`pip install delentia-os
 delentia demo init
 delentia demo run compare --scripted`}

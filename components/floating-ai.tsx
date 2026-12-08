@@ -833,13 +833,13 @@ export function FloatingAI() {
             </div>
 
             {/* ---------- Analysis Mode Selector ---------- */}
-            <div className="flex items-center gap-1 px-3 py-2 border-b border-warm-light-gray dark:border-[#2A2A2A] bg-warm-cream/60 dark:bg-[#141414]/60">
+            <div className="flex items-center gap-1 px-3 py-2 border-b border-warm-light-gray dark:border-[#243629] bg-warm-cream/60 dark:bg-[#111c15]/60">
               <button
                 onClick={() => setAnalysisMode("chat")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "chat"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#2A2A2A]"
+                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>💬</span>
@@ -850,7 +850,7 @@ export function FloatingAI() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "analyze"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#2A2A2A]"
+                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>🔍</span>
@@ -861,7 +861,7 @@ export function FloatingAI() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "mirror"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#2A2A2A]"
+                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>🪞</span>
@@ -910,7 +910,7 @@ export function FloatingAI() {
                       <button
                         key={s.query}
                         onClick={() => handleScenario(s.query)}
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-warm-light-gray dark:border-[#2A2A2A] bg-warm-cream dark:bg-[#1E1E1E] hover:border-warm-amber/50 hover:bg-[#F5EFE6] dark:hover:bg-[#2A2A2A] transition-all text-left group"
+                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-warm-light-gray dark:border-[#243629] bg-warm-cream dark:bg-[#1b2a21] hover:border-warm-amber/50 hover:bg-[#F5EFE6] dark:hover:bg-[#243629] transition-all text-left group"
                       >
                         <span className="text-lg">{s.emoji}</span>
                         <span className="flex-1 text-sm text-muted-foreground group-hover:text-foreground">{s.label}</span>
@@ -929,7 +929,7 @@ export function FloatingAI() {
                       className={`max-w-[85%] rounded-xl px-3 py-2 text-sm whitespace-pre-line ${
                         msg.role === "user"
                           ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                          : "bg-[#EDE8E0] dark:bg-[#1E1E1E] text-warm-charcoal dark:text-warm-light-gray border border-[#D8D3CC] dark:border-[#2A2A2A]"
+                          : "bg-[#EDE8E0] dark:bg-[#1b2a21] text-warm-charcoal dark:text-warm-light-gray border border-[#D8D3CC] dark:border-[#243629]"
                       }`}
                     >
                       {msg.role === "assistant" ? renderMarkdown(msg.content) : msg.content}
@@ -1108,7 +1108,7 @@ export function FloatingAI() {
                   Chat mode uses live-streaming message bubble instead. */}
               {loading && !messages.some((m) => m.isStreaming) && (
                 <div className="flex justify-start">
-                  <div className="bg-[#EDE8E0] dark:bg-[#1E1E1E] border border-[#D8D3CC] dark:border-[#2A2A2A] rounded-xl px-4 py-3">
+                  <div className="bg-[#EDE8E0] dark:bg-[#1b2a21] border border-[#D8D3CC] dark:border-[#243629] rounded-xl px-4 py-3">
                     <div className="flex gap-1 items-center">
                       <span className="w-1.5 h-1.5 bg-warm-amber rounded-full animate-bounce [animation-delay:0ms]" />
                       <span className="w-1.5 h-1.5 bg-warm-amber rounded-full animate-bounce [animation-delay:150ms]" />
@@ -1126,7 +1126,7 @@ export function FloatingAI() {
                   <button
                     key={s}
                     onClick={() => handleSuggestion(s)}
-                    className="text-xs px-2 py-1 rounded-full border border-warm-light-gray dark:border-[#2A2A2A] text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:border-warm-amber/50 transition-colors truncate max-w-45"
+                    className="text-xs px-2 py-1 rounded-full border border-warm-light-gray dark:border-[#243629] text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:border-warm-amber/50 transition-colors truncate max-w-45"
                   >
                     {s}
                   </button>

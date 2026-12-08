@@ -171,7 +171,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
   return (
     <>
       <footer
-        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f6f7f3] dark:bg-[#151515] border-warm-light-gray dark:border-[#2A2A2A]"
+        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f6f7f3] dark:bg-[#111c15] border-warm-light-gray dark:border-[#243629]"
         role="contentinfo"
       >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -241,13 +241,13 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                         {links.map((link) => (
                           <li key={link.label}>
                             {"divider" in link && link.divider ? (
-                              <div className="border-t border-warm-light-gray/40 dark:border-[#2A2A2A] my-1.5" />
+                              <div className="border-t border-warm-light-gray/40 dark:border-[#243629] my-1.5" />
                             ) : "external" in link && link.external ? (
                               <a
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
                                 {"icon" in link && link.icon ? link.icon : null}
                                 {link.label}
@@ -260,7 +260,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                             ) : (
                               <Link
                                 href={lh(link.href)}
-                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
                                 {link.label}
                                 {"badge" in link && link.badge ? (
@@ -285,13 +285,13 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                     {links.map((link) => (
                       <li key={link.label}>
                         {"divider" in link && link.divider ? (
-                          <div className="border-t border-warm-light-gray/40 dark:border-[#2A2A2A] my-1.5" />
+                          <div className="border-t border-warm-light-gray/40 dark:border-[#243629] my-1.5" />
                         ) : "external" in link && link.external ? (
                           <a
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
                             {"icon" in link && link.icon ? link.icon : null}
                             {link.label}
@@ -304,7 +304,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                         ) : (
                           <Link
                             href={lh(link.href)}
-                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
                             {link.label}
                             {"badge" in link && link.badge ? (
@@ -324,7 +324,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
         </div>
 
         {/* Bottom bar — 3-column: social | copyright | language toggle (Mistral pattern) */}
-        <div className="py-4 border-t border-warm-light-gray dark:border-[#2A2A2A]">
+        <div className="py-4 border-t border-warm-light-gray dark:border-[#243629]">
           <div className="flex flex-wrap items-center justify-between gap-3">
 
             {/* Left: social icons + status */}
@@ -336,7 +336,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg border flex items-center justify-center transition-all duration-200 bg-white border-warm-light-gray text-warm-gray hover:text-warm-charcoal hover:border-warm-amber/40 hover:shadow-sm dark:bg-[#222] dark:border-[#333] dark:text-[#777] dark:hover:text-[#DDD] dark:hover:border-warm-amber/40 dark:hover:shadow-none"
+                  className="w-11 h-11 rounded-lg border flex items-center justify-center transition-all duration-200 bg-white border-warm-light-gray text-warm-gray hover:text-warm-charcoal hover:border-warm-amber/40 hover:shadow-sm dark:bg-[#1b2a21] dark:border-[#2b3f31] dark:text-[#93a88f] dark:hover:text-[#DDD] dark:hover:border-warm-amber/40 dark:hover:shadow-none"
                   aria-label={link.label}
                 >
                   {link.icon}
@@ -345,7 +345,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
               </div>
               <a
                 href={`/${isTh ? "th" : "en"}/status`}
-                className="hidden sm:flex items-center gap-1.5 text-[11px] transition-colors text-warm-secondary hover:text-warm-charcoal dark:text-[#555] dark:hover:text-[#888]"
+                className="hidden sm:flex items-center gap-1.5 text-[11px] transition-colors text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#e4eedd]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-warm-sage" aria-hidden="true" />
                 {isTh ? "สถานะบริการ" : "Service status"}
@@ -353,7 +353,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
             </div>
 
             {/* Center: copyright */}
-            <p className="text-[11px] text-center text-warm-secondary dark:text-[#555]">
+            <p className="text-[11px] text-center text-warm-secondary dark:text-[#93a88f]">
               &copy; {mounted ? new Date().getFullYear() : 2026} Delentia Labs — Delentia OS.{" "}
               {t("footer.rights")}
             </p>
@@ -362,7 +362,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
             <button
               onClick={toggleLanguage}
               suppressHydrationWarning
-              className="flex items-center gap-1.5 px-2.5 py-1 min-h-11 min-w-11 rounded-lg border text-[11px] font-semibold transition-colors text-warm-secondary hover:text-warm-charcoal border-warm-light-gray hover:border-warm-gray/40 bg-white hover:bg-warm-sand/60 dark:text-[#777] dark:hover:text-[#DDD] dark:border-[#333] dark:hover:border-[#555] dark:bg-[#1a1a1a] dark:hover:bg-[#222]"
+              className="flex items-center gap-1.5 px-2.5 py-1 min-h-11 min-w-11 rounded-lg border text-[11px] font-semibold transition-colors text-warm-secondary hover:text-warm-charcoal border-warm-light-gray hover:border-warm-gray/40 bg-white hover:bg-warm-sand/60 dark:text-[#93a88f] dark:hover:text-[#DDD] dark:border-[#2b3f31] dark:hover:border-[#3d5a45] dark:bg-[#142019] dark:hover:bg-[#1b2a21]"
               aria-label={language === "en" ? "EN – Switch to Thai / เปลี่ยนภาษา" : "TH – Switch to English"}
             >
               <Globe size={11} className="shrink-0" />

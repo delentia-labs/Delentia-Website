@@ -120,7 +120,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
       <div className="homepage-ambient-layer absolute inset-0" suppressHydrationWarning>
         <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute -left-24 top-[16%] h-72 w-72 rounded-full" />
         <div className="homepage-ambient-orb homepage-ambient-orb--sage homepage-ambient-orb--slow absolute -right-16 top-[34%] h-80 w-80 rounded-full" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-[#f6f7f3]/26 to-[#f6f7f3]/84 dark:via-[#121212]/16 dark:to-[#121212]/72" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-[#f6f7f3]/26 to-[#f6f7f3]/84 dark:via-[#0e1611]/16 dark:to-[#0e1611]/72" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,247,243,0.12),transparent_24%,rgba(104,176,74,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%,rgba(104,176,74,0.02)_100%)]" />
       </div>
       {/* Structured background layers — rendered immediately; component fades in via initial={{ opacity:0 }} */}
@@ -164,7 +164,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
               <button
                 onClick={() => scrollTo("#overview")}
                 className={`group inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-xl transition-[background-color,box-shadow,transform] shadow-sm hover:shadow-lg duration-200 ${
-                  isDark ? "text-brand-ink bg-warm-amber hover:bg-[#E0B96A]" : "text-brand-ink bg-warm-charcoal hover:bg-[#333333]"
+                  isDark ? "text-brand-ink bg-warm-amber hover:bg-[#E0B96A]" : "text-brand-ink bg-warm-charcoal hover:bg-[#2b3f31]"
                 }`}
               >
                 {copy.ctaExplore}

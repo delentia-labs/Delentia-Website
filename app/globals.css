@@ -98,6 +98,7 @@
 
   /* Brand (W1, Round 120): one accent, the Desk's green. --brand-ink is the text on a brand fill. */
   --brand: #2f6b1f;
+  --sage: #456b52;
   --brand-soft: #4f8f34;
   --brand-ink: #ffffff;
   --ink-strong: #141a15;
@@ -159,6 +160,7 @@
   --sidebar-ring: #80c961;
 
   --brand: #80c961;
+  --sage: #8fb59b;
   --brand-soft: #a6dc8c;
   --brand-ink: #0e1611;
   --ink-strong: #e4eedd;
@@ -309,7 +311,7 @@
   --color-warm-amber: var(--brand);
   --color-warm-amber-light: var(--brand-soft);
   --color-warm-terracotta: #C4745B;
-  --color-warm-sage: #7B9E87;
+  --color-warm-sage: var(--sage);
   --color-warm-sage-light: #A3C4AE;
   --color-warm-charcoal: #141a15;
   --color-warm-gray: #5b665c;

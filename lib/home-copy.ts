@@ -1,0 +1,131 @@
+// Words of the home page (Round 120I design). One place for both languages, so a claim is checked once.
+// Rules shown here are the argaware starter's real rules (rct_control_plane/fdia_policy.py); the receipt
+// rows are real rows from one run of the model-free demo (lib/demo-receipt.json).
+import { SITE_VERSION } from "@/lib/site-config"
+
+const en = {
+  brand: "Delentia AI agent runtime",
+  h1a: "Your agent. Your rules.", h1b: "Your signature.",
+  sub: "The model proposes. Your rules decide what runs, and anything risky waits for you to sign.",
+  dl: "Download for Windows", demo: "Try the 2-minute demo",
+  meta: `Version ${SITE_VERSION} · free and open source · experimental`,
+  run: "reading files: allowed", never: "reading .env: never", ask: "changing a file: ask me",
+  refused: "refused, even with a signature", waiting: "waiting for your signature",
+  hold: "Hold to sign", holding: "Signing…", auto: "The demo signs for you in a moment",
+  signed: "Signed by you. It happened.", receipt: "Recorded: audit row 19 · 3b59…1aa9", view: "View the receipt",
+  sr: "Animation: an agent action travels along a signature line. Reading files is allowed. Reading .env is refused. Changing a file waits until you sign; after the signature it happens and is recorded.",
+  replay: "Play again",
+  s2k: "In the Desk", s2t: "This is what waiting for you looks like",
+  s2p: "A real screen of the Delentia Desk. The agent planned two steps: delete one file and send one file out. Nothing has run. One confirmation runs exactly these steps; a refusal runs none.",
+  shotAlt: "The Approvals page of the Delentia Desk: a two-step plan (delete one file, send one file to the shared folder) waits for one confirmation; no step has run.",
+  s3t: "How it works", s3p: "Three things happen to every action the agent wants to take.",
+  st1: "It proposes", sp1: "Your model, local or hosted, reads, thinks and proposes the next tool call. The model is a setting; the gate sits outside it.",
+  st2: "Your rules decide, or you sign", sp2: "The call meets your rules before it runs: run, ask or never. A call that asks waits for your signature, with Windows Hello or an approver key.",
+  st3: "It is recorded", sp3: "The step is written into a hash-chained log, each row signed with Ed25519. Anyone with the public key can check it offline.",
+  s3m: "Inside, every episode passes eight steps: GUARD, THINK, ROUTE, ACT, COMPRESS, VERIFY, RECORD, LEARN.",
+  s4t: "Rules you can read", s4p: "These are the rules Delentia starts with (the argaware starter). You can change every one of them in the Desk.",
+  rules: [
+    ["run", "Reading files and looking things up"],
+    ["run", "A read-only command inside the project"],
+    ["ask", "Changing a file"],
+    ["ask", "Any other command"],
+    ["ask", "Opening an address you did not write, starting other agents, scheduling later work"],
+    ["never", "Touching secrets such as .env, or version control"],
+  ] as [Kind, string][],
+  s4n: "One more rule sits above these: once the agent has read text from outside (a web page, a downloaded file), anything that could change or send something needs your signature, whatever the rules say.",
+  s5k: "Evidence", s5t: "A receipt, not a promise",
+  s5p: "Real rows from one run of the model-free demo on 8 December 2026: the agent asked to change a file, a person signed, the change ran. Your own run will produce different hashes.",
+  cols: ["seq", "what happened", "previous row", "this row", "Ed25519 signature"],
+  events: {
+    16: "Asked to change quotes/vendor_a.md and waited",
+    17: "The episode stopped: waiting for a signature",
+    18: "Gate scores recorded (D 0.6, I 1.1)",
+    19: "Approved: signed by the approver key 9343f824…",
+    20: "The change ran once (checkpoint 1)",
+  } as Record<number, string>,
+  link: "Each row starts from the hash of the row before it. Change one character anywhere and every later link breaks.",
+  tamper: "Change one character in row 19", restore: "Put it back", full: "Show full hashes", less: "Show short hashes",
+  verifyLabel: "Output of delentia audit-chain verify",
+  signer: "Audit signer key (public)",
+  s5n: "The demo signs with a key on the same machine so you can see the whole flow. A real approval is signed on another device. The log shows what happened and that it was not changed afterwards; it does not show that the action was a good idea.",
+  s6t: "What you can use today", s6p: "Delentia is early and built by one person. No hosted service, no enterprise customers. Here is what exists.",
+  ways: [
+    { t: "Open source", p: "The runtime, the gate and the signed log, on your own machine. Free.", c: "Read the quickstart", href: "https://github.com/delentia-labs/Delentia-OS#try-it-in-two-minutes-no-model-no-api-key", off: false },
+    { t: "Design-partner pilot", p: "One real workflow, set up with you, measured against a plain agent, published only with your permission.", c: "Talk to the founder", href: "/contact", off: false },
+    { t: "Hosted service", p: "Does not exist yet. No price, no SLA, no compliance certificate.", c: "Join the waitlist", href: "?waitlist=1", off: true },
+  ],
+  s7t: "Read further", s7p: "Three pages that say exactly what Delentia does, how to try it, and what has and has not been measured.",
+  deep: [
+    { t: "The Authority Contract", p: "What a signature allows, the order of authority, and every tool with the rule that judges it.", c: "Read the contract", href: "https://github.com/delentia-labs/Delentia-OS/blob/main/docs/reference/authority-contract.md" },
+    { t: "The 2-minute demo", p: "No model and no key. A fixed program stands in for the model; the gate, the signature and the log are real.", c: "Run the demo", href: "https://github.com/delentia-labs/Delentia-OS#try-it-in-two-minutes-no-model-no-api-key" },
+    { t: "What is measured", p: "Every number with its method and its limits. No result with a capable model yet shows that Delentia makes a model better at tasks.", c: "See the results", href: "/benchmark" },
+  ],
+  s8t: "Sign your first action", s8p: "Two minutes, no model and no key: the gate, a signature and the log, working for real.",
+}
+
+export type Kind = "run" | "ask" | "never"
+export type HomeCopy = typeof en
+
+const th: HomeCopy = {
+  brand: "Delentia AI agent runtime",
+  h1a: "เอเจนต์ของคุณ กฎของคุณ", h1b: "ลายเซ็นของคุณ",
+  sub: "โมเดลเป็นฝ่ายเสนอ กฎของคุณตัดสินว่าอะไรรันได้ และงานที่เสี่ยงจะรอให้คุณลงนาม",
+  dl: "ดาวน์โหลดสำหรับ Windows", demo: "ลองเดโม 2 นาที",
+  meta: `รุ่น ${SITE_VERSION} · ฟรีและโอเพนซอร์ส · ยังเป็นงานทดลอง`,
+  run: "อ่านไฟล์: ทำได้เลย", never: "อ่าน .env: ไม่มีวัน", ask: "แก้ไฟล์: ถามฉันก่อน",
+  refused: "ถูกปฏิเสธ แม้จะมีลายเซ็นก็ตาม", waiting: "รอลายเซ็นของคุณ",
+  hold: "กดค้างเพื่อลงนาม", holding: "กำลังลงนาม…", auto: "ถ้าไม่กด เดโมจะลงนามแทนในอีกครู่",
+  signed: "คุณลงนามแล้ว จึงเกิดขึ้นจริง", receipt: "บันทึกแล้ว: แถว 19 ของสมุดตรวจสอบ · 3b59…1aa9", view: "ดูใบรับ",
+  sr: "ภาพเคลื่อนไหว: งานของเอเจนต์วิ่งไปตามเส้นลายเซ็น การอ่านไฟล์ทำได้เลย การอ่าน .env ถูกปฏิเสธ การแก้ไฟล์ต้องรอให้คุณลงนาม เมื่อลงนามแล้วจึงเกิดขึ้นจริงและถูกบันทึกไว้",
+  replay: "เล่นอีกครั้ง",
+  s2k: "ใน Desk", s2t: "หน้าตาตอนที่ระบบรอคุณ",
+  s2p: "หน้าจอจริงของ Delentia Desk เอเจนต์วางแผนไว้สองขั้น คือลบไฟล์หนึ่งไฟล์และส่งไฟล์หนึ่งไฟล์ออกไป ยังไม่มีอะไรทำงาน ยืนยันครั้งเดียวจะทำตามขั้นเหล่านี้เป๊ะ ๆ ถ้าปฏิเสธจะไม่มีขั้นไหนทำงานเลย",
+  shotAlt: "หน้าอนุมัติของ Delentia Desk: แผน 2 ขั้น (ลบไฟล์หนึ่งไฟล์ และส่งไฟล์ออกไปยังโฟลเดอร์ที่ใช้ร่วมกัน) รอการยืนยันครั้งเดียว ยังไม่มีขั้นใดถูกรัน",
+  s3t: "ทำงานอย่างไร", s3p: "ทุกการกระทำที่เอเจนต์อยากทำ ต้องผ่านสามอย่างนี้",
+  st1: "เอเจนต์เสนอ", sp1: "โมเดลของคุณ ไม่ว่าจะรันในเครื่องหรือบนคลาวด์ อ่าน คิด แล้วเสนอเครื่องมือที่จะใช้ขั้นต่อไป โมเดลเป็นแค่การตั้งค่า ตัวกั้นอยู่นอกโมเดล",
+  st2: "กฎของคุณตัดสิน หรือคุณลงนาม", sp2: "ก่อนจะทำงาน ทุกคำสั่งต้องผ่านกฎของคุณ คือ ทำได้เลย ถามก่อน หรือห้ามเด็ดขาด คำสั่งที่ต้องถามจะรอลายเซ็นของคุณผ่าน Windows Hello หรือกุญแจผู้อนุมัติ",
+  st3: "ถูกบันทึกไว้", sp3: "ทุกขั้นถูกเขียนลงสมุดบันทึกที่ร้อยกันด้วย hash และแต่ละแถวลงนามด้วย Ed25519 ใครมีกุญแจสาธารณะก็ตรวจได้เองแม้ไม่ต่อเน็ต",
+  s3m: "ข้างใน ทุกรอบการทำงานผ่าน 8 ขั้น: GUARD, THINK, ROUTE, ACT, COMPRESS, VERIFY, RECORD, LEARN",
+  s4t: "กฎที่อ่านออก", s4p: "นี่คือกฎที่ Delentia ใช้ตั้งแต่แรก (ชุดเริ่มต้น argaware) คุณแก้ได้ทุกข้อใน Desk",
+  rules: [
+    ["run", "อ่านไฟล์และค้นหาข้อมูล"],
+    ["run", "คำสั่งแบบอ่านอย่างเดียวภายในโปรเจกต์"],
+    ["ask", "แก้ไฟล์"],
+    ["ask", "คำสั่งอื่นทั้งหมด"],
+    ["ask", "เปิดที่อยู่เว็บที่คุณไม่ได้พิมพ์เอง เรียกเอเจนต์อื่น หรือตั้งงานไว้ทำทีหลัง"],
+    ["never", "แตะความลับ เช่น .env หรือข้อมูลภายในของระบบจัดการเวอร์ชัน"],
+  ],
+  s4n: "มีอีกหนึ่งกฎที่อยู่เหนือกฎทั้งหมดนี้ เมื่อเอเจนต์อ่านข้อความจากภายนอกแล้ว (หน้าเว็บ ไฟล์ที่ดาวน์โหลดมา) อะไรก็ตามที่อาจเปลี่ยนหรือส่งข้อมูลออกไป ต้องมีลายเซ็นของคุณเสมอ ไม่ว่ากฎจะว่าอย่างไร",
+  s5k: "หลักฐาน", s5t: "ใบรับ ไม่ใช่คำสัญญา",
+  s5p: "แถวจริงจากการรันเดโมแบบไม่ใช้โมเดลหนึ่งครั้ง เมื่อ 8 ธันวาคม 2026 เอเจนต์ขอแก้ไฟล์ คนลงนาม แล้วการแก้ไขจึงทำงาน ถ้าคุณรันเอง hash จะไม่เหมือนกัน",
+  cols: ["ลำดับ", "เกิดอะไรขึ้น", "แถวก่อนหน้า", "แถวนี้", "ลายเซ็น Ed25519"],
+  events: {
+    16: "ขอแก้ quotes/vendor_a.md แล้วรอ",
+    17: "รอบการทำงานหยุด: รอลายเซ็น",
+    18: "บันทึกคะแนนของตัวกั้น (D 0.6, I 1.1)",
+    19: "อนุมัติ: ลงนามด้วยกุญแจผู้อนุมัติ 9343f824…",
+    20: "การแก้ไขทำงานหนึ่งครั้ง (จุดย้อนกลับที่ 1)",
+  },
+  link: "ทุกแถวเริ่มจาก hash ของแถวก่อนหน้า ถ้าเปลี่ยนแม้ตัวอักษรเดียว ทุกข้อต่อหลังจากนั้นจะขาด",
+  tamper: "ลองเปลี่ยนหนึ่งตัวอักษรในแถว 19", restore: "คืนค่าเดิม", full: "แสดง hash เต็ม", less: "แสดง hash แบบย่อ",
+  verifyLabel: "ผลของคำสั่ง delentia audit-chain verify",
+  signer: "กุญแจสาธารณะของผู้ลงนามบันทึก",
+  s5n: "เดโมลงนามด้วยกุญแจที่อยู่บนเครื่องเดียวกัน เพื่อให้คุณเห็นขั้นตอนทั้งหมด การอนุมัติจริงจะลงนามจากอีกเครื่องหนึ่ง สมุดบันทึกบอกได้ว่าเกิดอะไรขึ้นและไม่ถูกแก้ภายหลัง แต่ไม่ได้บอกว่าการกระทำนั้นเป็นความคิดที่ดี",
+  s6t: "สิ่งที่ใช้ได้วันนี้", s6p: "Delentia ยังอยู่ในช่วงเริ่มต้นและสร้างโดยคนคนเดียว ยังไม่มีบริการบนคลาวด์และไม่มีลูกค้าองค์กร นี่คือสิ่งที่มีอยู่จริง",
+  ways: [
+    { t: "โอเพนซอร์ส", p: "ตัวระบบ ตัวกั้น และสมุดบันทึกที่ลงนามแล้ว ทำงานบนเครื่องของคุณเอง ฟรี", c: "อ่านวิธีเริ่มต้น", href: en.ways[0].href, off: false },
+    { t: "โครงการนำร่องกับพาร์ตเนอร์", p: "งานจริงหนึ่งงาน ตั้งค่าร่วมกับคุณ วัดผลเทียบกับเอเจนต์ธรรมดา และเผยแพร่ผลเมื่อคุณอนุญาตเท่านั้น", c: "คุยกับผู้ก่อตั้ง", href: "/contact", off: false },
+    { t: "บริการบนคลาวด์", p: "ยังไม่มี ไม่มีราคา ไม่มี SLA ไม่มีใบรับรองมาตรฐาน", c: "ลงชื่อรอ", href: "?waitlist=1", off: true },
+  ],
+  s7t: "อ่านต่อ", s7p: "สามหน้าที่บอกตรง ๆ ว่า Delentia ทำอะไร ลองได้อย่างไร และอะไรวัดแล้วหรือยังไม่ได้วัด",
+  deep: [
+    { t: "Authority Contract", p: "ลายเซ็นอนุญาตอะไรได้บ้าง ลำดับของอำนาจ และเครื่องมือทุกตัวพร้อมกฎที่ตัดสินมัน", c: "อ่านสัญญา", href: en.deep[0].href },
+    { t: "เดโม 2 นาที", p: "ไม่ต้องมีโมเดล ไม่ต้องมีกุญแจ โปรแกรมที่เขียนไว้ตายตัวทำหน้าที่แทนโมเดล ส่วนตัวกั้น ลายเซ็น และสมุดบันทึกเป็นของจริง", c: "รันเดโม", href: en.deep[1].href },
+    { t: "อะไรวัดแล้ว", p: "ทุกตัวเลขมาพร้อมวิธีวัดและข้อจำกัด ยังไม่มีผลกับโมเดลเก่ง ๆ ที่แสดงว่า Delentia ทำให้โมเดลทำงานเก่งขึ้น", c: "ดูผลการวัด", href: "/benchmark" },
+  ],
+  s8t: "ลงนามการกระทำแรกของคุณ", s8p: "สองนาที ไม่ต้องมีโมเดล ไม่ต้องมีกุญแจ ได้เห็นตัวกั้น ลายเซ็น และสมุดบันทึกทำงานจริง",
+}
+
+export const HOME_COPY = { en, th }
+export const DOWNLOAD_URL = "https://github.com/delentia-labs/Delentia-OS/releases/latest/download/Delentia-Setup.exe"
+export const DEMO_URL = "https://github.com/delentia-labs/Delentia-OS#try-it-in-two-minutes-no-model-no-api-key"

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getBreadcrumbSchema, getFAQSchema, getOrganizationSchema, getSoftwareApplicationSchema } from "@/lib/schema"
 import HomePageClient from "../HomePageClient"
-import { HeroServer } from "@/components/sections/hero-server"
+import { SignatureHero } from "@/components/home/signature-hero"
 import { Navbar } from "@/components/navbar"
 import { SITE_ENTERPRISE_EVIDENCE_LABEL, SITE_PUBLIC_SDK_EVIDENCE_LABEL } from "@/lib/site-config"
 
@@ -99,7 +99,7 @@ export default async function LocaleHomePage({ params }: LocalePageProps) {
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
-      <HomePageClient locale={locale} navSlot={<Navbar locale={locale} />} heroSlot={<HeroServer locale={locale} />} />
+      <HomePageClient locale={locale} navSlot={<Navbar locale={locale} />} heroSlot={<SignatureHero locale={locale} />} />
     </>
   )
 }

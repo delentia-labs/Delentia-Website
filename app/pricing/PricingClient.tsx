@@ -66,8 +66,8 @@ export default function PricingPage() {
     <div className="min-h-screen bg-warm-cream dark:bg-[#0e1611] transition-colors duration-300">
       <Navbar />
 
-      <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-300 mx-auto text-center">
+      <section className="pt-28 md:pt-36 pb-14 md:pb-20">
+        <div className="max-w-280 mx-auto px-5 sm:px-8">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-6 bg-[#D4A85318] text-warm-amber">
             <Sparkles size={12} />
             {isTh ? "วิธีใช้ตอนนี้" : "How to use it today"}
@@ -76,7 +76,7 @@ export default function PricingPage() {
             {isTh ? "ไม่มีแพ็กเกจราคา " : "There are no price plans. "}
             <span className="font-display font-semibold text-warm-amber">{isTh ? "เพราะยังไม่มีบริการให้ขาย" : "There is no service to sell yet."}</span>
           </h1>
-          <p className="text-base max-w-2xl mx-auto text-warm-gray dark:text-[#888]">
+          <p className="text-base max-w-2xl text-warm-gray dark:text-[#93a88f]">
             {isTh
               ? "Delentia เป็นโอเพนซอร์สที่พัฒนาโดยคนคนเดียว ใช้ได้ฟรีบนเครื่องของคุณ ตอนนี้เรากำลังหา design partner กลุ่มแรก หน้านี้บอกว่ามีอะไรให้ใช้ และอะไรที่ยังไม่มี"
               : "Delentia is open source, built by one person, and free to run on your own machine. We are looking for the first design partners. This page says what you can use and what does not exist."}
@@ -84,8 +84,8 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-300 mx-auto grid gap-6 md:grid-cols-2">
+      <section className="pb-14 md:pb-20">
+        <div className="max-w-280 mx-auto grid gap-6 md:grid-cols-2 px-5 sm:px-8">
           <div className="rounded-2xl border border-warm-amber/40 bg-white p-6 dark:bg-[#1b2a21]">
             <h2 className="text-lg font-bold text-warm-charcoal dark:text-warm-light-gray mb-4">{isTh ? "ใช้ได้ตอนนี้ (ฟรี)" : "Available now (free)"}</h2>
             <ul className="space-y-3">
@@ -128,7 +128,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="px-4 sm:px-6 lg:px-8 pb-14 md:pb-20">
         <div className="max-w-250 mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6 text-center text-warm-charcoal dark:text-warm-light-gray">
             {isTh ? "คำถามที่พบบ่อย" : "Questions"}
@@ -137,19 +137,19 @@ export default function PricingPage() {
             {faq.map((item) => (
               <div key={item.q.en} className="rounded-xl border border-warm-light-gray bg-white p-5 dark:border-[#243629] dark:bg-[#1b2a21]">
                 <h3 className="text-sm font-semibold text-warm-charcoal dark:text-warm-light-gray">{isTh ? item.q.th : item.q.en}</h3>
-                <p className="mt-2 text-sm text-warm-gray dark:text-[#888]">{isTh ? item.a.th : item.a.en}</p>
+                <p className="mt-2 text-sm text-warm-gray dark:text-[#93a88f]">{isTh ? item.a.th : item.a.en}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#111c15]">
+      <section className="px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#111c15] py-14 md:py-20">
         <div className="max-w-200 mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-warm-charcoal dark:text-warm-light-gray">
             {isTh ? "อยากลองกับงานจริงของคุณ?" : "Want to try it on a real workflow?"}
           </h2>
-          <p className="text-sm mb-8 max-w-xl mx-auto text-warm-gray dark:text-[#888]">
+          <p className="text-sm mb-8 max-w-xl mx-auto text-warm-gray dark:text-[#93a88f]">
             {isTh
               ? "บอกเราว่างานของคุณคืออะไร เราจะตอบตรง ๆ ว่าเหมาะกับ Delentia หรือไม่ ก่อนที่คุณจะเสียเวลา"
               : "Tell us what the workflow is. We will tell you plainly whether Delentia fits it before you spend any time."}

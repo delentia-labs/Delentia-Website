@@ -66,6 +66,11 @@ const colorMap: Record<number, { color: string; bg: string; darkBg: string }> = 
   1: { color: "#7B9E87", bg: "#D1FAE5", darkBg: "#1E3A25" },
 }
 
+// Round 120J: text colours come from theme-aware tones (globals.css --tone-*), which pass WCAG AA on
+// light and dark surfaces; the hex colour stays for dots, bars and tints.
+const TONE: Record<string, string> = { "#6aa84f": "var(--tone-green)", "#7b9e87": "var(--tone-sage)", "#89b4c8": "var(--tone-sky)", "#b8a9c9": "var(--tone-lavender)", "#c4745b": "var(--tone-terra)" }
+const tone = (hex: string) => TONE[hex.toLowerCase()] ?? hex
+
 export default function InteractiveArchDiagram({ language = "en" }: { language?: "en" | "th" }) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
@@ -151,13 +156,13 @@ export default function InteractiveArchDiagram({ language = "en" }: { language?:
                 <div className="flex items-center gap-3 p-3.5">
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                    style={{ backgroundColor: isExpanded ? "rgba(255,255,255,0.85)" : isDark ? colors.darkBg : colors.bg, color: colors.color }}
+                    style={{ backgroundColor: isExpanded ? (isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)") : isDark ? colors.darkBg : colors.bg, color: tone(colors.color) }}
                   >
                     <LayerIcon size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="mb-0.5 flex items-center gap-2">
-                      <span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ backgroundColor: isExpanded ? "rgba(255,255,255,0.85)" : isDark ? colors.darkBg : colors.bg, color: colors.color }}>
+                      <span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ backgroundColor: isExpanded ? (isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)") : isDark ? colors.darkBg : colors.bg, color: tone(colors.color) }}>
                         L{layer.id}
                       </span>
                       <span className={`truncate text-sm font-semibold ${isDark ? "text-warm-light-gray" : "text-warm-charcoal"}`}>{layer.name}</span>
@@ -179,19 +184,19 @@ export default function InteractiveArchDiagram({ language = "en" }: { language?:
                       <div className="border-t border-white/20 px-3.5 pb-3.5 pt-2.5">
                         <p className={`mb-3 text-sm leading-relaxed ${isDark ? "text-warm-light-gray" : "text-warm-charcoal"}`}>{layer.desc}</p>
                         <div className="mb-3">
-                          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: colors.color }}>
+                          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: tone(colors.color) }}>
                             {language === "en" ? "Microservices" : "Microservices"}
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {layer.microservices.map((service) => (
-                              <span key={service} className="rounded-lg border px-2.5 py-1 text-xs font-medium" style={{ borderColor: `${colors.color}40`, backgroundColor: "rgba(255,255,255,0.76)", color: colors.color }}>
+                              <span key={service} className="rounded-lg border px-2.5 py-1 text-xs font-medium" style={{ borderColor: `${colors.color}40`, backgroundColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.76)", color: tone(colors.color) }}>
                                 {service}
                               </span>
                             ))}
                           </div>
                         </div>
                         <div>
-                          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: colors.color }}>
+                          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: tone(colors.color) }}>
                             Tech Stack
                           </div>
                           <div className="flex flex-wrap gap-1.5">

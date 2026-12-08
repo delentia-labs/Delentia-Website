@@ -235,8 +235,8 @@ export function FAQClient({ locale }: FAQClientProps) {
   return (
     <main className="min-h-screen bg-background" id="main-content">
       <Navbar locale={locale} />
-      <section className="mx-auto max-w-7xl px-4 py-20 text-center md:py-28">
-        <div className="mx-auto max-w-3xl space-y-5">
+      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
+        <div className="max-w-280 mx-auto px-5 sm:px-8 space-y-5 [&>p]:max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-warm-amber/30 bg-warm-amber/10 px-4 py-1.5 text-sm font-medium text-warm-amber">
             <HelpCircle className="h-4 w-4" />
             {isTh ? "คำถามที่พบบ่อย" : "FAQ & Knowledge Base"}
@@ -249,7 +249,7 @@ export function FAQClient({ locale }: FAQClientProps) {
           </p>
         </div>
       </section>
-      <section className="mx-auto max-w-5xl px-4 pb-24">
+      <section className="mx-auto max-w-280 pb-14 md:pb-20 px-5 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row">
           <aside className="shrink-0 md:w-48">
             <nav className="sticky top-24 space-y-1">

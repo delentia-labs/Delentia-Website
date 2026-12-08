@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import dynamic from "next/dynamic"
 import type { ReactNode } from "react"
 import { MainPageOrchestrator } from "@/components/main-page/main-page-orchestrator"
-import { MainPageSection } from "@/components/main-page/main-page-section"
 import { DeferredSection } from "@/components/performance/deferred-section"
 
 import { SignatureThread } from "@/components/home/signature-thread"
@@ -17,18 +16,13 @@ import {
   ReadFurtherSection,
   FinalSection,
 } from "@/components/home/home-sections"
+import { PartsSection, EquationSection } from "@/components/home/parts-and-equation"
 import "@/components/home/home.css"
 
 const WaitlistModal = dynamic(() => import("@/components/sections/waitlist-modal").then((mod) => mod.WaitlistModal), {
   ssr: false,
 })
 
-const CorePillarsSection = dynamic(() => import("@/components/sections/core-pillars-section"), {
-  loading: () => <div className="min-h-180 animate-pulse rounded-[28px] border border-border/60 bg-white/55 dark:bg-card/45" />,
-})
-const FDIASection = dynamic(() => import("@/components/sections/fdia-section"), {
-  loading: () => <div className="min-h-210 animate-pulse rounded-[28px] border border-border/60 bg-white/55 dark:bg-card/45" />,
-})
 const Footer = dynamic(() => import("@/components/footer").then((module) => module.Footer), {
   loading: () => <div className="min-h-130 border-t border-border/60 bg-[#f6f7f3]/50 dark:bg-card/35" />,
 })
@@ -83,21 +77,8 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
           <RulesSection locale={locale} />
           <ReceiptSection locale={locale} />
 
-          <div data-node="r" className="relative z-2">
-            <MainPageSection sectionId="core-pillars" tone="raised" continuityMode="dense">
-              <DeferredSection minHeightClassName="min-h-[720px]">
-                <CorePillarsSection locale={locale} />
-              </DeferredSection>
-            </MainPageSection>
-          </div>
-
-          <div data-node="l" className="relative z-2">
-            <MainPageSection sectionId="fdia" tone="raised" continuityMode="dense">
-              <DeferredSection minHeightClassName="min-h-[820px]">
-                <FDIASection />
-              </DeferredSection>
-            </MainPageSection>
-          </div>
+          <PartsSection locale={locale} />
+          <EquationSection locale={locale} />
 
           <WaysSection locale={locale} />
           <ReadFurtherSection locale={locale} />

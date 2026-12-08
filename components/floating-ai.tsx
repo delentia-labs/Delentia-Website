@@ -839,7 +839,7 @@ export function FloatingAI() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "chat"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
+                    : "text-[#6B6B5B] dark:text-[#93a88f] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>💬</span>
@@ -850,7 +850,7 @@ export function FloatingAI() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "analyze"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
+                    : "text-[#6B6B5B] dark:text-[#93a88f] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>🔍</span>
@@ -861,7 +861,7 @@ export function FloatingAI() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   analysisMode === "mirror"
                     ? "bg-warm-charcoal text-warm-sand dark:bg-warm-amber dark:text-warm-charcoal"
-                    : "text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
+                    : "text-[#6B6B5B] dark:text-[#93a88f] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:bg-[#EDE8E0] dark:hover:bg-[#243629]"
                 }`}
               >
                 <span>🪞</span>
@@ -1126,7 +1126,7 @@ export function FloatingAI() {
                   <button
                     key={s}
                     onClick={() => handleSuggestion(s)}
-                    className="text-xs px-2 py-1 rounded-full border border-warm-light-gray dark:border-[#243629] text-[#6B6B5B] dark:text-[#888] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:border-warm-amber/50 transition-colors truncate max-w-45"
+                    className="text-xs px-2 py-1 rounded-full border border-warm-light-gray dark:border-[#243629] text-[#6B6B5B] dark:text-[#93a88f] hover:text-warm-charcoal dark:hover:text-warm-light-gray hover:border-warm-amber/50 transition-colors truncate max-w-45"
                   >
                     {s}
                   </button>

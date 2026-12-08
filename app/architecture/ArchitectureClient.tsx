@@ -13,27 +13,27 @@ import { SITE_ENTERPRISE_EVIDENCE_LABEL, SITE_HALLUCINATION_RATE, SITE_MICROSERV
 
 const layers = {
   en: [
-    { num: "L1", name: "Hardware Abstraction", desc: "GPU/TPU management, resource allocation, and infrastructure orchestration across cloud and edge deployments.", icon: Cpu, color: "#89B4C8" },
-    { num: "L2", name: "Data Ingestion", desc: "Multi-modal data pipeline supporting text, images, audio, video, and structured datasets with real-time streaming.", icon: Database, color: "#7B9E87" },
-    { num: "L3", name: "Knowledge Engine", desc: "Semantic indexing, vector search, and knowledge graph construction for intelligent information retrieval.", icon: Brain, color: "#6aa84f" },
-    { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 with the 8-dimensional universal memory schema — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — for persistent context across sessions and agents.", icon: Database, color: "#C4745B" },
+    { num: "L1", name: "Hardware Abstraction", desc: "GPU/TPU management, resource allocation, and infrastructure orchestration across cloud and edge deployments.", icon: Cpu, color: "var(--tone-sky)" },
+    { num: "L2", name: "Data Ingestion", desc: "Multi-modal data pipeline supporting text, images, audio, video, and structured datasets with real-time streaming.", icon: Database, color: "var(--tone-sage)" },
+    { num: "L3", name: "Knowledge Engine", desc: "Semantic indexing, vector search, and knowledge graph construction for intelligent information retrieval.", icon: Brain, color: "var(--tone-green)" },
+    { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 with the 8-dimensional universal memory schema — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — for persistent context across sessions and agents.", icon: Database, color: "var(--tone-terra)" },
     { num: "L5", name: "Reasoning Core", desc: "Multi-strategy reasoning including chain-of-thought, tree-of-thought, and hybrid approaches powered by the FDIA Equation.", icon: Brain, color: "#B8A9C9" },
-    { num: "L6", name: "Multi-LLM Orchestration", desc: "The model is a setting: a local model, any model on OpenRouter, or any OpenAI-compatible endpoint, with a fast or slow path per task and backup models. The planned seven-model roster does not run.", icon: Network, color: "#6aa84f" },
-    { num: "L7", name: "Agent Framework", desc: "Autonomous agent lifecycle management with JITNA Protocol for inter-agent communication and consensus.", icon: Bot, color: "#89B4C8" },
-    { num: "L8", name: "Safety & Verification", desc: `A safety gate before tool calls, human-signed approvals, a signed audit log and an optional jury of independent models. No hallucination reduction has been measured.`, icon: Shield, color: "#7B9E87" },
-    { num: "L9", name: "Application Layer", desc: "Domain-specific assistants, enterprise workflows, and solution packages built on the shared platform core.", icon: AppWindow, color: "#C4745B" },
+    { num: "L6", name: "Multi-LLM Orchestration", desc: "The model is a setting: a local model, any model on OpenRouter, or any OpenAI-compatible endpoint, with a fast or slow path per task and backup models. The planned seven-model roster does not run.", icon: Network, color: "var(--tone-green)" },
+    { num: "L7", name: "Agent Framework", desc: "Autonomous agent lifecycle management with JITNA Protocol for inter-agent communication and consensus.", icon: Bot, color: "var(--tone-sky)" },
+    { num: "L8", name: "Safety & Verification", desc: `A safety gate before tool calls, human-signed approvals, a signed audit log and an optional jury of independent models. No hallucination reduction has been measured.`, icon: Shield, color: "var(--tone-sage)" },
+    { num: "L9", name: "Application Layer", desc: "Domain-specific assistants, enterprise workflows, and solution packages built on the shared platform core.", icon: AppWindow, color: "var(--tone-terra)" },
     { num: "L10", name: "Self-Evolving Orchestrator", desc: "Continuous self-improvement through performance monitoring, A/B testing, and adaptive algorithm selection.", icon: RefreshCw, color: "#B8A9C9" },
   ],
   th: [
-    { num: "L1", name: "Hardware Abstraction", desc: "การจัดการ GPU/TPU การจัดสรรทรัพยากร และการจัดสรร Infrastructure ทั้ง Cloud และ Edge", icon: Cpu, color: "#89B4C8" },
-    { num: "L2", name: "Data Ingestion", desc: "Data Pipeline แบบ Multi-modal รองรับ Text, Images, Audio, Video และ Structured Datasets พร้อม Real-time Streaming", icon: Database, color: "#7B9E87" },
-    { num: "L3", name: "Knowledge Engine", desc: "Semantic Indexing, Vector Search และ Knowledge Graph สำหรับการดึงข้อมูลอัจฉริยะ", icon: Brain, color: "#6aa84f" },
-    { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 พร้อม Schema หน่วยความจำ 8 มิติ — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — สำหรับการเก็บ Context ถาวรข้าม Sessions และ Agents", icon: Database, color: "#C4745B" },
+    { num: "L1", name: "Hardware Abstraction", desc: "การจัดการ GPU/TPU การจัดสรรทรัพยากร และการจัดสรร Infrastructure ทั้ง Cloud และ Edge", icon: Cpu, color: "var(--tone-sky)" },
+    { num: "L2", name: "Data Ingestion", desc: "Data Pipeline แบบ Multi-modal รองรับ Text, Images, Audio, Video และ Structured Datasets พร้อม Real-time Streaming", icon: Database, color: "var(--tone-sage)" },
+    { num: "L3", name: "Knowledge Engine", desc: "Semantic Indexing, Vector Search และ Knowledge Graph สำหรับการดึงข้อมูลอัจฉริยะ", icon: Brain, color: "var(--tone-green)" },
+    { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 พร้อม Schema หน่วยความจำ 8 มิติ — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — สำหรับการเก็บ Context ถาวรข้าม Sessions และ Agents", icon: Database, color: "var(--tone-terra)" },
     { num: "L5", name: "Reasoning Core", desc: "การให้เหตุผลหลายกลยุทธ์รวม Chain-of-Thought, Tree-of-Thought กับเคลื่อนด้วยสมการ FDIA", icon: Brain, color: "#B8A9C9" },
-    { num: "L6", name: "Multi-LLM Orchestration", desc: "โมเดลเป็นการตั้งค่า: โมเดลในเครื่อง โมเดลใดก็ได้บน OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI มีเส้นทางเร็ว/ช้าต่องานและโมเดลสำรอง รายชื่อโมเดล 7 ตัวที่วางแผนไว้ไม่ได้ทำงานอยู่", icon: Network, color: "#6aa84f" },
-    { num: "L7", name: "Agent Framework", desc: "การจัดการ Lifecycle ของ Agent อัตโนมัติพร้อม JITNA Protocol สำหรับการสื่อสารระหว่าง Agent", icon: Bot, color: "#89B4C8" },
-    { num: "L8", name: "Safety & Verification", desc: `ด่านความปลอดภัยก่อนเรียกเครื่องมือ การอนุมัติด้วยลายเซ็นของมนุษย์ บันทึกตรวจสอบที่ลงนาม และคณะลูกขุนของโมเดลอิสระแบบเลือกใช้ ยังไม่ได้วัดว่าลด hallucination ได้`, icon: Shield, color: "#7B9E87" },
-    { num: "L9", name: "Application Layer", desc: "ชั้นสำหรับ assistants, enterprise workflows และ solution packages ที่สร้างบน platform core เดียวกัน", icon: AppWindow, color: "#C4745B" },
+    { num: "L6", name: "Multi-LLM Orchestration", desc: "โมเดลเป็นการตั้งค่า: โมเดลในเครื่อง โมเดลใดก็ได้บน OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI มีเส้นทางเร็ว/ช้าต่องานและโมเดลสำรอง รายชื่อโมเดล 7 ตัวที่วางแผนไว้ไม่ได้ทำงานอยู่", icon: Network, color: "var(--tone-green)" },
+    { num: "L7", name: "Agent Framework", desc: "การจัดการ Lifecycle ของ Agent อัตโนมัติพร้อม JITNA Protocol สำหรับการสื่อสารระหว่าง Agent", icon: Bot, color: "var(--tone-sky)" },
+    { num: "L8", name: "Safety & Verification", desc: `ด่านความปลอดภัยก่อนเรียกเครื่องมือ การอนุมัติด้วยลายเซ็นของมนุษย์ บันทึกตรวจสอบที่ลงนาม และคณะลูกขุนของโมเดลอิสระแบบเลือกใช้ ยังไม่ได้วัดว่าลด hallucination ได้`, icon: Shield, color: "var(--tone-sage)" },
+    { num: "L9", name: "Application Layer", desc: "ชั้นสำหรับ assistants, enterprise workflows และ solution packages ที่สร้างบน platform core เดียวกัน", icon: AppWindow, color: "var(--tone-terra)" },
     { num: "L10", name: "Self-Evolving Orchestrator", desc: "การปรับปรุงตัวเองต่อเนื่องผ่าน Performance Monitoring, A/B Testing และ Adaptive Algorithm Selection", icon: RefreshCw, color: "#B8A9C9" },
   ],
 }
@@ -72,9 +72,9 @@ export default function ArchitecturePage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden py-20 md:py-28">
+      <section className="pt-28 md:pt-36 relative overflow-hidden pb-14 md:pb-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.18),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(137,180,200,0.18),transparent_34%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-start">
+        <div className="relative mx-auto grid max-w-280 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-start px-5 sm:px-8">
           <div className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-warm-sky/30 bg-warm-sky/10 px-4 py-1.5 text-sm font-medium text-warm-sky">
               <Layers className="h-4 w-4" /> {isTh ? "สถาปัตยกรรม" : "Architecture"}
@@ -108,17 +108,17 @@ export default function ArchitecturePage() {
                 {
                   value: SITE_PUBLIC_SDK_TESTS.toLocaleString(),
                   label: isTh ? SITE_PUBLIC_SDK_EVIDENCE_LABEL : SITE_PUBLIC_SDK_EVIDENCE_LABEL,
-                  tone: "text-warm-sage",
+                  tone: "text-[var(--tone-sage)]",
                 },
                 {
                   value: `${SITE_MICROSERVICE_COUNT}+`,
                   label: isTh ? SITE_ENTERPRISE_EVIDENCE_LABEL : SITE_ENTERPRISE_EVIDENCE_LABEL,
-                  tone: "text-warm-amber",
+                  tone: "text-[var(--tone-green)]",
                 },
                 {
                   value: SITE_HALLUCINATION_RATE,
                   label: isTh ? "Benchmark scope" : "Benchmark scope",
-                  tone: "text-warm-sky",
+                  tone: "text-[var(--tone-sky)]",
                 },
               ].map((item) => (
                 <div key={item.label} className="rounded-2xl border border-border/80 bg-background/75 p-4 backdrop-blur-sm">
@@ -176,8 +176,8 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Why 10 Layers */}
-      <section className="bg-muted/30 py-16">
-        <div className="mx-auto max-w-3xl px-4 space-y-4 text-muted-foreground text-base leading-relaxed">
+      <section className="bg-muted/30 py-14 md:py-20">
+        <div className="mx-auto max-w-280 px-5 sm:px-8 [&>*]:max-w-3xl space-y-4 text-muted-foreground text-base leading-relaxed">
           <h2 className="text-2xl font-bold text-foreground mb-6">{isTh ? "ทำไม 10 ชั้น?" : "Why 10 Layers?"}</h2>
           <p>{isTh
             ? "สถาปัตยกรรม Cognitive 10 ชั้นได้แรงบันดาลใจจากโมเดลเครือข่าย OSI แต่ออกแบบสำหรับระบบ AI แต่ละชั้นมีขอบเขตความรับผิดชอบชัดเจน ทำให้สามารถปรับขยาย ทดสอบ และพัฒนาแยกกันได้"
@@ -191,7 +191,7 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="max-w-4xl mx-auto mb-8 text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-amber/10 border border-warm-amber/30 text-warm-amber text-sm font-medium">
             <Layers className="w-4 h-4" /> {isTh ? "Interactive Explorer" : "Interactive Explorer"}
@@ -209,14 +209,14 @@ export default function ArchitecturePage() {
       </section>
 
       {/* 10 Layers List */}
-      <section className="mx-auto max-w-4xl px-4 py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <h2 className="text-2xl font-bold text-foreground text-center mb-10">{isTh ? "ภาพรวม 10 ชั้นทั้งหมด" : "All 10 Layers at a Glance"}</h2>
         <div className="space-y-3">
           {localLayers.map((l, i) => (
             <m.div key={l.num} initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={prefersReducedMotion ? undefined : { duration: 0.22, delay: i * 0.02 }}
               className="flex gap-4 p-4 rounded-xl border border-border bg-card">
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-sm font-bold px-3 py-1 rounded-lg bg-warm-sky/10 text-warm-sky whitespace-nowrap">{l.num}</span>
+                <span className="text-sm font-bold px-3 py-1 rounded-lg bg-warm-sky/10 text-[var(--tone-sky)] whitespace-nowrap">{l.num}</span>
                 <l.icon size={18} style={{ color: l.color }} />
               </div>
               <div>
@@ -229,8 +229,8 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Comparison Table */}
-      <section className="bg-muted/30 py-20">
-        <div className="mx-auto max-w-4xl px-4">
+      <section className="bg-muted/30 py-14 md:py-20">
+        <div className="mx-auto max-w-280 px-5 sm:px-8">
           <h2 className="text-2xl font-bold text-foreground text-center mb-10">{isTh ? "RCT เปรียบเทียบกับคู่แข่ง" : "How RCT Compares"}</h2>
           <div className="rounded-2xl border border-border overflow-hidden">
             <table className="w-full text-sm">
@@ -256,7 +256,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Related Pages */}
-      <section className="mx-auto max-w-5xl px-4 py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <h2 className="text-2xl font-bold text-foreground text-center mb-8">{isTh ? "สำรวจเพิ่มเติม" : "Explore More"}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
@@ -277,7 +277,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Evidence Lanes Snapshot */}
-      <section className="mx-auto max-w-4xl px-4 py-16">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <h2 className="text-2xl font-bold text-foreground text-center mb-2">{isTh ? "Evidence Lanes Snapshot" : "Evidence Lanes Snapshot"}</h2>
         <p className="text-sm text-muted-foreground text-center mb-8">
           {isTh
@@ -286,10 +286,10 @@ export default function ArchitecturePage() {
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { value: SITE_PUBLIC_SDK_TESTS.toLocaleString(), label: isTh ? SITE_PUBLIC_SDK_EVIDENCE_LABEL : SITE_PUBLIC_SDK_EVIDENCE_LABEL, color: "#7B9E87" },
-            { value: SITE_PUBLIC_SDK_COVERAGE, label: isTh ? "Coverage" : "Coverage", color: "#C4745B" },
-            { value: `${SITE_MICROSERVICE_COUNT}+`, label: isTh ? SITE_ENTERPRISE_EVIDENCE_LABEL : SITE_ENTERPRISE_EVIDENCE_LABEL, color: "#6aa84f" },
-            { value: isTh ? "Benchmark scope" : "Benchmark scope", label: isTh ? "Hallucination / SLA" : "Hallucination / SLA", color: "#89B4C8" },
+            { value: SITE_PUBLIC_SDK_TESTS.toLocaleString(), label: isTh ? SITE_PUBLIC_SDK_EVIDENCE_LABEL : SITE_PUBLIC_SDK_EVIDENCE_LABEL, color: "var(--tone-sage)" },
+            { value: SITE_PUBLIC_SDK_COVERAGE, label: isTh ? "Coverage" : "Coverage", color: "var(--tone-terra)" },
+            { value: `${SITE_MICROSERVICE_COUNT}+`, label: isTh ? SITE_ENTERPRISE_EVIDENCE_LABEL : SITE_ENTERPRISE_EVIDENCE_LABEL, color: "var(--tone-green)" },
+            { value: isTh ? "Benchmark scope" : "Benchmark scope", label: isTh ? "Hallucination / SLA" : "Hallucination / SLA", color: "var(--tone-sky)" },
           ].map((s, i) => (
             <m.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
               className="p-5 rounded-2xl border border-border bg-card text-center">
@@ -301,7 +301,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-muted/30 py-20">
+      <section className="bg-muted/30 py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center space-y-6">
           <h2 className="text-3xl font-bold text-foreground">{isTh ? "พร้อม Build ด้วย 10-Layer Stack?" : "Ready to Build on the 10-Layer Stack?"}</h2>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

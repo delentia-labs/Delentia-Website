@@ -452,7 +452,7 @@ export default async function AboutPage() {
         </div>
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative mx-auto max-w-7xl px-4 py-14 md:py-20">
+      <section className="pt-14 md:pt-20 relative mx-auto max-w-280 pb-14 md:pb-20 px-5 sm:px-8">
         <div className="relative overflow-hidden rounded-[36px] border border-[#dde3d8] bg-linear-to-b from-[#fffaf6] via-white to-[#fbf7f1] px-6 py-10 shadow-[0_18px_50px_rgba(84,61,31,0.08)] md:px-10 md:py-14 dark:border-border/70 dark:from-card dark:via-card dark:to-background">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/35 to-transparent opacity-80" />
           <div className="max-w-4xl mx-auto text-center space-y-6">
@@ -496,7 +496,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Stats Bar ────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-6 md:py-8">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="rounded-4xl border border-[#dde3d8] bg-white p-4 shadow-[0_16px_38px_rgba(84,61,31,0.05)] dark:border-border/70 dark:bg-card/90 md:p-6">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
             {stats.map((s, index) => (
@@ -510,7 +510,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 md:py-14">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {platformHighlights.map((item) => (
             <AboutPreviewCard
@@ -529,7 +529,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Origin Story ─────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="space-y-14">
           <div className="text-center space-y-4 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warm-amber/10 text-warm-amber text-xs font-semibold uppercase tracking-wider">
@@ -561,7 +561,7 @@ export default async function AboutPage() {
             ))}
           </div>
 
-          <div className="relative mx-auto max-w-5xl rounded-4xl border border-[#eadfce] bg-[#fbf7f1] p-4 md:p-6 dark:border-border/70 dark:bg-card/60">
+          <div className="relative mx-auto max-w-280 rounded-4xl border border-[#eadfce] bg-[#fbf7f1] p-4 md:p-6 dark:border-border/70 dark:bg-card/60 px-5 sm:px-8">
             <div className="space-y-5">
               {journeyPhases.map((phase, i) => (
                 <div key={i} className="grid gap-4 md:grid-cols-[92px_minmax(0,1fr)] md:gap-6">
@@ -611,7 +611,7 @@ export default async function AboutPage() {
       <AboutFDIAShowcase locale={locale} />
 
       {/* ── 7 Genome System ──────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 pb-6 md:pt-12 md:pb-8">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="space-y-12">
           <div className="text-center space-y-4 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warm-amber/10 text-warm-amber text-xs font-semibold uppercase tracking-wider">
@@ -651,8 +651,8 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Core Values ──────────────────────────────────────── */}
-      <section className="relative py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-4">
+      <section className="relative py-14 md:py-20">
+        <div className="mx-auto max-w-280 px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[36px] border border-[#dde3d8] bg-white/78 px-6 py-10 shadow-[0_20px_52px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/85 md:px-8 md:py-12">
             <div className="homepage-ambient-layer absolute inset-0 opacity-90">
               <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute -left-20 top-10 h-56 w-56 rounded-full" />
@@ -693,7 +693,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Shock Profile ────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="space-y-12">
           <div className="text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warm-amber/10 text-warm-amber text-xs font-semibold uppercase tracking-wider">
@@ -708,7 +708,7 @@ export default async function AboutPage() {
                 : "The value of this story is not difficulty for its own sake. It is the conversion of constraint into design philosophy, execution discipline, and credibility that can be externally inspected."}
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 max-w-280 mx-auto px-5 sm:px-8">
             {shockItems.map((item) => (
               <AboutPreviewCard
                 key={item.label}
@@ -727,8 +727,8 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Timeline ─────────────────────────────────────────── */}
-      <section className="relative pt-8 pb-16 md:pt-10 md:pb-20">
-        <div className="mx-auto max-w-7xl px-4 space-y-12">
+      <section className="relative py-14 md:py-20">
+        <div className="mx-auto max-w-280 space-y-12 px-5 sm:px-8">
           <div className="text-center space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warm-amber/10 text-warm-amber text-xs font-semibold uppercase tracking-wider">
               {isTh ? "วิวัฒนาการ" : "Evolution"}
@@ -742,7 +742,7 @@ export default async function AboutPage() {
                 : "This timeline is framed as capability accumulation rather than marketing milestones, so the decorative icons are removed here to keep attention on the operational layer, governance shift, and business impact of each phase."}
             </p>
           </div>
-          <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+          <div className="mx-auto grid max-w-280 gap-4 md:grid-cols-2 px-5 sm:px-8">
             {timelineItems.map((item) => (
               <div key={item.title} className="main-page-reactive-card group relative overflow-hidden rounded-[28px] border border-[#dde3d8] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
@@ -781,8 +781,8 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Architect Profile ────────────────────────────────── */}
-      <section className="relative mx-auto max-w-7xl px-4 py-16 md:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
+        <div className="mx-auto max-w-280 px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[38px] border border-[#dde3d8] bg-white/82 px-6 py-8 shadow-[0_20px_56px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/86 md:px-8 md:py-10">
             <div className="homepage-ambient-layer absolute inset-0 opacity-95">
               <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute left-0 top-0 h-72 w-72 rounded-full" />

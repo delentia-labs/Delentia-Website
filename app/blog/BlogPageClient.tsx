@@ -215,7 +215,7 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(191,160,110,0.08),transparent_55%)] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.03] pointer-events-none" />
 
-        <div className="mx-auto max-w-7xl px-4 py-24 md:py-32">
+        <div className="mx-auto max-w-280 pt-28 md:pt-36 pb-10 md:pb-14 px-5 sm:px-8">
           <div className="max-w-3xl space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-warm-amber/30 bg-warm-amber/8 text-warm-amber text-sm font-medium">
               <BookOpen className="w-4 h-4" />
@@ -248,7 +248,7 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
 
       {/* ── Filters + Search ──────────────────────────────────── */}
       <section className="sticky top-16 z-20 border-y border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <div className="mx-auto max-w-280 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3 px-5 sm:px-8">
           {/* Category pills */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <Filter className="w-3.5 h-3.5 text-warm-dim shrink-0" />
@@ -288,7 +288,7 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
       </section>
 
       {/* ── Content ───────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         {hasEnglishFallbacks ? (
           <div className="mb-8 rounded-2xl border border-warm-amber/30 bg-warm-amber/10 p-4 text-sm text-muted-foreground">
             <div className="font-semibold text-foreground">{t("blog.english.fallback")}</div>
@@ -354,7 +354,7 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
       </section>
 
       {/* ── Newsletter / CTA strip ────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="rounded-2xl border border-warm-amber/20 bg-linear-to-br from-warm-amber/8 to-transparent p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-bold text-foreground mb-2">{t("blog.cta.title")}</h2>

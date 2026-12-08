@@ -213,8 +213,8 @@ export default function BenchmarkPage() {
     <>
       <Navbar />
       <main id="main-content" className={`min-h-screen transition-colors duration-300 ${isDark ? "bg-[#111]" : "bg-warm-cream"}`}>
-        <section className={`py-20 px-4 text-center ${isDark ? "bg-[#0e1611]" : "bg-warm-cream"}`}>
-          <div className="max-w-3xl mx-auto space-y-5">
+        <section className={`pt-28 md:pt-36 pb-10 ${isDark ? "bg-[#0e1611]" : "bg-warm-cream"}`}>
+          <div className="max-w-280 mx-auto px-5 sm:px-8 space-y-5 [&>p]:max-w-3xl">
             <m.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -238,8 +238,8 @@ export default function BenchmarkPage() {
           </div>
         </section>
 
-        <section className="py-10 px-4" aria-label={isEn ? "Measured results" : "ผลที่วัดได้"}>
-          <div className="max-w-4xl mx-auto space-y-5">
+        <section className="pt-10 pb-14 md:pb-20" aria-label={isEn ? "Measured results" : "ผลที่วัดได้"}>
+          <div className="max-w-280 mx-auto space-y-5 px-5 sm:px-8">
             {results.map((r) => (
               <article key={r.id} id={r.id} className={`rounded-2xl border p-6 ${card}`}>
                 <h2 className={`text-lg font-semibold mb-2 ${strong}`}>{isEn ? r.titleEn : r.titleTh}</h2>
@@ -265,7 +265,7 @@ export default function BenchmarkPage() {
           </div>
         </section>
 
-        <section className="py-10 px-4" aria-label={isEn ? "Not measured" : "ยังไม่ได้วัด"}>
+        <section className="px-4 py-14 md:py-20" aria-label={isEn ? "Not measured" : "ยังไม่ได้วัด"}>
           <div className={`max-w-4xl mx-auto rounded-2xl border p-6 ${card}`}>
             <h2 className={`text-xl font-semibold mb-3 ${strong}`}>{isEn ? "Not measured yet" : "ยังไม่ได้วัด"}</h2>
             <ul className={`list-disc pl-5 space-y-2 text-sm ${muted}`}>
@@ -276,7 +276,7 @@ export default function BenchmarkPage() {
           </div>
         </section>
 
-        <section className="py-10 px-4 pb-20" aria-label={isEn ? "Reproduce" : "ทำซ้ำเอง"}>
+        <section className="px-4 py-14 md:py-20" aria-label={isEn ? "Reproduce" : "ทำซ้ำเอง"}>
           <div className={`max-w-4xl mx-auto rounded-2xl border p-6 ${card}`}>
             <h2 className={`text-xl font-semibold mb-3 ${strong}`}>{isEn ? "Check it yourself" : "ตรวจสอบด้วยตัวเอง"}</h2>
             <p className={`text-sm mb-3 ${muted}`}>

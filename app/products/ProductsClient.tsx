@@ -94,8 +94,8 @@ export default function ProductsPage() {
     <main className="min-h-screen bg-background" id="main-content">
       <Navbar />
 
-      <section className="pt-28 pb-10 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
+      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
+        <div className="mx-auto max-w-280 px-5 sm:px-8">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
             {isTh ? "สิ่งที่ติดตั้งและใช้ได้ตอนนี้" : "What you can install and use today"}
           </h1>
@@ -107,8 +107,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-3">
+      <section className="pb-14 md:pb-20">
+        <div className="mx-auto grid max-w-280 gap-6 lg:grid-cols-3 px-5 sm:px-8">
           {products.map((product) => (
             <div key={product.id} className="flex flex-col rounded-2xl border border-border bg-card p-6">
               <h2 className="text-lg font-bold text-foreground">{product.title}</h2>
@@ -132,8 +132,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row">
+      <section className="pb-14 md:pb-20">
+        <div className="mx-auto flex max-w-280 flex-col gap-3 sm:flex-row px-5 sm:px-8">
           <Link href={`${localePrefix}/pricing`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors">
             {isTh ? "วิธีใช้และสิ่งที่ยังไม่มี" : "How to use it, and what does not exist"}
             <ArrowRight size={14} />

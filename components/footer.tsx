@@ -178,7 +178,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                 className="h-8 w-auto object-contain dark:brightness-0 dark:invert"
               />
             </Link>
-            <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mt-2 text-center text-warm-secondary dark:text-[#888] ${isTh ? "subtitle-th" : ""}`}>
+            <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mt-2 text-center text-warm-secondary dark:text-[#93a88f] ${isTh ? "subtitle-th" : ""}`}>
               {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 mt-2">

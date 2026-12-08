@@ -126,6 +126,11 @@ const roadmapData = {
   ],
 }
 
+// Text colour: the pastel brand hex reads below 4.5:1 on its tinted badge, so text uses the theme
+// tone of the same hue (defined in globals.css for light and dark).
+const TONE: Record<string, string> = { "#7B9E87": "var(--tone-sage)", "#6aa84f": "var(--tone-green)", "#C4745B": "var(--tone-terra)", "#89B4C8": "var(--tone-sky)", "#B8A9C9": "var(--tone-lavender)" }
+const tone = (hex: string) => TONE[hex] ?? hex
+
 const statusIcons = { done: CheckCircle2, "in-progress": Clock, planned: Circle }
 const statusLabelsData = {
   en: { done: "Completed", "in-progress": "In Progress", planned: "Planned" },
@@ -221,8 +226,8 @@ export default function RoadmapSection() {
             return (
               <div key={item.phase} className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5 rounded-lg px-3 py-1.5" style={{ backgroundColor: isDark ? item.darkBg : item.bg }}>
-                  <StatusIcon size={14} style={{ color: item.color }} />
-                  <span className="text-xs font-semibold" style={{ color: item.color }}>{item.phase.replace("Phase ", "P")}</span>
+                  <StatusIcon size={14} style={{ color: tone(item.color) }} />
+                  <span className="text-xs font-semibold" style={{ color: tone(item.color) }}>{item.phase.replace("Phase ", "P")}</span>
                 </div>
                 {index < roadmap.length - 1 && <ArrowRight size={14} className={isDark ? "text-warm-subtle" : "text-muted-foreground/40"} />}
               </div>
@@ -268,7 +273,7 @@ export default function RoadmapSection() {
             const statusTone = item.status === "done"
               ? isDark ? "border-warm-sage/30 bg-warm-sage/10 text-warm-sage" : "border-warm-sage/25 bg-warm-sage/10 text-warm-sage"
               : item.status === "in-progress"
-                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#9a6d1e]"
+                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#7a5410]"
                 : isDark ? "border-[#27445a] bg-[#162633] text-[#89B4C8]" : "border-[#d8e5ee] bg-[#f4f9fc] text-[#4f7284]"
 
             return (
@@ -285,7 +290,7 @@ export default function RoadmapSection() {
                 <div className="pointer-events-none absolute inset-0 bg-radial from-warm-amber/6 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div className="mb-5 flex items-start justify-between gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]" style={{ backgroundColor: isDark ? item.darkBg : item.bg, color: item.color, borderColor: `${item.color}33` }}>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]" style={{ backgroundColor: isDark ? item.darkBg : item.bg, color: tone(item.color), borderColor: `${item.color}33` }}>
                     {item.phase.replace("Phase ", "P")}
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] ${statusTone}`}>
@@ -303,7 +308,7 @@ export default function RoadmapSection() {
                   <p className={`mt-3 text-sm leading-7 ${isDark ? "text-warm-dim" : "text-warm-secondary"}`}>
                     {item.summary}
                   </p>
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium" style={{ color: item.color, borderColor: `${item.color}2E`, backgroundColor: isDark ? `${item.color}14` : `${item.color}10` }}>
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium" style={{ color: tone(item.color), borderColor: `${item.color}2E`, backgroundColor: isDark ? `${item.color}14` : `${item.color}10` }}>
                     <StatusIcon size={12} />
                     <span>{item.phase}</span>
                   </div>
@@ -366,7 +371,7 @@ export default function RoadmapSection() {
             {factors.map((factor, index) => {
               const Icon = factor.icon
               const badgeTone = factor.impactType === "positive"
-                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#9a6d1e]"
+                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#7a5410]"
                 : isDark ? "border-border bg-background/60 text-warm-dim" : "border-[#dde3d8] bg-[#fffaf6] text-warm-gray"
               return (
                 <m.div

@@ -81,13 +81,13 @@ export default async function DownloadsPage() {
   return (
     <main className="relative min-h-screen bg-background" id="main-content">
       <Navbar locale={locale} />
-      <div className="max-w-4xl mx-auto px-6 py-16 space-y-16">
+      <div className="max-w-280 mx-auto pt-28 md:pt-36 pb-14 md:pb-20 space-y-16 px-5 sm:px-8">
         {/* Header */}
-        <div className="text-center space-y-3">
+        <div className="space-y-3">
           <h1 className="text-4xl font-bold tracking-tight">
             {isTH ? "ดาวน์โหลด" : "Downloads"}
           </h1>
-          <p className="text-lg text-gray-500 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-xl">
             {isTH
               ? "Delentia Desk GUI, SDK TypeScript, และ CLI ครบทุก platform"
               : "Delentia Desk GUI, TypeScript SDK, Python SDK, and CLI — all platforms."}
@@ -95,7 +95,7 @@ export default async function DownloadsPage() {
         </div>
 
       {/* GUI Releases */}
-      <section className="space-y-6">
+      <section className="space-y-6 pb-14 md:pb-20">
         <h2 className="text-2xl font-semibold">
           {isTH ? "Delentia Desk GUI" : "Delentia Desk GUI"}
         </h2>
@@ -111,10 +111,10 @@ export default async function DownloadsPage() {
                   Latest Stable
                 </span>
               )}
-              <span className="text-sm text-gray-500 ml-auto">{rel.date}</span>
+              <span className="text-sm text-muted-foreground ml-auto">{rel.date}</span>
             </div>
 
-            <ul className="text-sm text-gray-500 space-y-1 list-disc list-inside">
+            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
               {rel.changelog.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -132,7 +132,7 @@ export default async function DownloadsPage() {
                     <p className="text-sm font-medium group-hover:text-blue-600 dark:group-hover:text-blue-400 transition truncate">
                       {asset.label}
                     </p>
-                    <p className="text-[11px] text-gray-400 font-mono truncate">{asset.filename}</p>
+                    <p className="text-[11px] text-muted-foreground font-mono truncate">{asset.filename}</p>
                   </div>
                   <span className="ml-auto text-gray-400 group-hover:text-blue-500">↓</span>
                 </a>
@@ -143,7 +143,7 @@ export default async function DownloadsPage() {
       </section>
 
       {/* SDK packages */}
-      <section className="space-y-6">
+      <section className="space-y-6 pb-14 md:pb-20">
         <h2 className="text-2xl font-semibold">
           {isTH ? "SDK และ Package" : "SDK Packages"}
         </h2>
@@ -155,7 +155,7 @@ export default async function DownloadsPage() {
             >
               <div className="flex-1 space-y-1">
                 <p className="font-semibold font-mono text-sm">{pkg.name}</p>
-                <p className="text-sm text-gray-500">{pkg.description}</p>
+                <p className="text-sm text-muted-foreground">{pkg.description}</p>
                 <code className="block text-xs font-mono bg-gray-100 dark:bg-gray-900 px-3 py-1.5 rounded-lg text-gray-700 dark:text-gray-300">
                   {pkg.install}
                 </code>
@@ -174,9 +174,9 @@ export default async function DownloadsPage() {
       </section>
 
       {/* CLI */}
-      <section className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-3">
+      <section className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-3 pb-14 md:pb-20">
         <h2 className="text-xl font-semibold">CLI</h2>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           {isTH
             ? "ติดตั้ง CLI สำหรับรัน JITNA workflow, deploy adapter, และจัดการ Delentia OS"
             : "Install the CLI to run JITNA workflows, deploy adapters, and manage Delentia OS."}
@@ -184,7 +184,7 @@ export default async function DownloadsPage() {
         <code className="block text-sm font-mono bg-gray-100 dark:bg-gray-900 px-4 py-3 rounded-xl text-gray-700 dark:text-gray-300">
           pip install delentia-os[cli]
         </code>
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-muted-foreground">
           {isTH
             ? "รองรับ Python 3.11+ บน Windows, macOS, Linux"
             : "Requires Python 3.11+ on Windows, macOS, Linux."}

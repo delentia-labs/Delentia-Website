@@ -310,7 +310,6 @@
   --color-warm-sand: #eef1ea;
   --color-warm-amber: var(--brand);
   --color-warm-amber-light: var(--brand-soft);
-  --color-warm-terracotta: #C4745B;
   --color-warm-sage: var(--sage);
   --color-warm-sage-light: #A3C4AE;
   --color-warm-charcoal: #141a15;
@@ -321,7 +320,27 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-ink: var(--brand-ink);
+
+  /* Round 120J: these names were used by ~40 class names (dark:bg-dark-950, border-dark-border, ...)
+     but never defined, so the classes did nothing and some cards stayed white in dark mode.
+     Values are the Desk palette. */
+  --color-dark-950: #0a110d;
+  --color-dark-900: #142019;
+  --color-dark-deep: #0e1611;
+  --color-dark-surface: #142019;
+  --color-dark-border: #2b3f31;
+  --color-dark-border-hard: #3a5442;
+  --color-dark-border-subtle: #1f2e24;
+  --color-dark-amber-bg: #1c2a17;
+  --color-dark-terra-bg: #2a1a14;
+  --color-dark-sage-bg: #17261d;
+  --color-warm-terracotta: var(--tone-terra);
 }
+
+/* Text tones that pass WCAG AA (4.5:1) on both themes' surfaces; used where a component colours
+   its own labels (diagram layers, demo modes). */
+:root { --tone-green: #2f6b1f; --tone-sage: #3d6951; --tone-sky: #2b5a78; --tone-lavender: #5e4b78; --tone-terra: #93492f; }
+.dark { --tone-green: #80c961; --tone-sage: #9cc0a8; --tone-sky: #a7cde0; --tone-lavender: #c9bcdb; --tone-terra: #e08f74; }
 
 @layer base {
   *,

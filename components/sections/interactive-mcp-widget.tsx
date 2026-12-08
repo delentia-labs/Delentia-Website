@@ -227,7 +227,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
   return (
     <section className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
       {/* Background glow */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(212,168,83,0.06),transparent_70%)] pointer-events-none" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(104,176,74,0.06),transparent_70%)] pointer-events-none" />
 
       {/* Section Header */}
       <div className="text-center mb-8">
@@ -326,7 +326,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
 
           {/* Evaluation Dashboard */}
           {evaluationResult && (
-            <div className="rounded-xl border border-neutral-800 bg-[#14151b] p-5 space-y-4 font-mono text-xs">
+            <div className="rounded-xl border border-neutral-800 bg-[#142019] p-5 space-y-4 font-mono text-xs">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-800 pb-4">
                 <div>
                   <div className="text-neutral-400 mb-1">CORD Entropy H(X)</div>

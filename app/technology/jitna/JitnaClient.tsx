@@ -15,7 +15,7 @@ const jitnaLanguageFields = [
     nameTh: "เจตนา / เป้าหมายหลัก",
     descEn: "The primary objective — what the agent ultimately wants to achieve. Structured as an IntentObject with goal, constraints, and priority.",
     descTh: "เป้าหมายหลัก — สิ่งที่ Agent ต้องการบรรลุ แสดงเป็น IntentObject พร้อม goal, constraints และ priority",
-    color: "#D4A853",
+    color: "#6aa84f",
   },
   {
     symbol: "D",
@@ -73,7 +73,7 @@ const threeLayerArchitecture = [
     roleTh: "รูปแบบการสื่อสาร AI-to-AI",
     descEn: "The JITNAPacket — header + intent + payload + validation. Secured by Ed25519 signatures (RFC 8032) and governed by The 9 Codex safety rules.",
     descTh: "JITNAPacket — header + intent + payload + validation รักษาความปลอดภัยด้วยลายเซ็น Ed25519 (RFC 8032) และอยู่ภายใต้กฎ The 9 Codex",
-    color: "#D4A853",
+    color: "#6aa84f",
     file: "rct_control_plane/jitna_protocol.py",
   },
   {
@@ -101,7 +101,7 @@ const threeLayerArchitecture = [
 ]
 
 const negotiationSteps = [
-  { msg: "PROPOSE", fromEn: "Agent A → Agent B", descEn: '"I need you to analyze this dataset"', descTh: '"ขอให้ช่วยวิเคราะห์ Dataset นี้"', color: "#D4A853" },
+  { msg: "PROPOSE", fromEn: "Agent A → Agent B", descEn: '"I need you to analyze this dataset"', descTh: '"ขอให้ช่วยวิเคราะห์ Dataset นี้"', color: "#6aa84f" },
   { msg: "COUNTER", fromEn: "Agent B → Agent A", descEn: '"I can do it, but I need the schema first"', descTh: '"ทำได้ แต่ต้องการ Schema ก่อน"', color: "#7B9E87" },
   { msg: "ACCEPT", fromEn: "Agent A → Agent B", descEn: '"Here is the schema" [attaches schema]', descTh: '"นี่คือ Schema" [แนบ Schema]', color: "#89B4C8" },
   { msg: "COMPLETE", fromEn: "Agent B → Agent A", descEn: '"Analysis complete" [results + Ed25519 signature]', descTh: '"วิเคราะห์เสร็จแล้ว" [ผลลัพธ์ + ลายเซ็น Ed25519]', color: "#B8A9C9" },
@@ -135,7 +135,7 @@ export default function JitnaClient({ locale: propLocale }: { locale?: string })
           <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
             JITNA Protocol
           </h1>
-          <p className="text-xl font-semibold" style={{ color: "#D4A853" }}>
+          <p className="text-xl font-semibold" style={{ color: "#6aa84f" }}>
             {isTh ? '"HTTP ของ Agentic AI"' : '"The HTTP of Agentic AI"'}
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">
@@ -172,7 +172,7 @@ export default function JitnaClient({ locale: propLocale }: { locale?: string })
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium mb-4"
-            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#D4A853" }}>
+            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#6aa84f" }}>
             <Layers className="w-3 h-3" /> Three-Layer Architecture
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -288,7 +288,7 @@ export default function JitnaClient({ locale: propLocale }: { locale?: string })
                 <tr className="border-b border-border">
                   <th className="text-left p-3 text-muted-foreground font-medium">{isTh ? "มิติ" : "Dimension"}</th>
                   <th className="text-left p-3 text-muted-foreground font-medium">Tool-Calling APIs</th>
-                  <th className="text-left p-3 font-bold" style={{ color: "#D4A853" }}>JITNA Protocol</th>
+                  <th className="text-left p-3 font-bold" style={{ color: "#6aa84f" }}>JITNA Protocol</th>
                 </tr>
               </thead>
               <tbody>
@@ -309,7 +309,7 @@ export default function JitnaClient({ locale: propLocale }: { locale?: string })
       <section className="mx-auto max-w-4xl px-4 py-16">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { value: "3", label: isTh ? "ชั้น Architecture" : "Architecture Layers", color: "#D4A853" },
+            { value: "3", label: isTh ? "ชั้น Architecture" : "Architecture Layers", color: "#6aa84f" },
             { value: "Ed25519", label: isTh ? "ลายเซ็นรักษาความปลอดภัย" : "Packet Security", color: "#7B9E87" },
             { value: "9", label: isTh ? "กฎ The 9 Codex" : "Codex Safety Rules", color: "#C4745B" },
             { value: "Apache 2.0", label: isTh ? "สัญญาอนุญาต" : "Open License", color: "#89B4C8" },
@@ -336,7 +336,7 @@ export default function JitnaClient({ locale: propLocale }: { locale?: string })
               : "RFC-001 is the open specification defining: JITNAPacket structure, message types (PROPOSE/COUNTER/ACCEPT/REJECT/COMPLETE), Ed25519 security mechanism, The 9 Codex rules, and Adapter Interface requirements for integration with other systems."}
           </p>
           <div className="flex gap-3">
-            <Link href="/open-protocol" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-warm-amber text-white text-xs font-semibold">
+            <Link href="/open-protocol" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-warm-amber text-brand-ink text-xs font-semibold">
               {isTh ? "Open Protocol" : "Open Protocol"} <ArrowRight size={12} />
             </Link>
             <Link href="/technology/signed-ai" className="inline-flex items-center px-4 py-2 rounded-lg border border-border text-foreground text-xs font-semibold">

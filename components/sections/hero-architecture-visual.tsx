@@ -10,14 +10,14 @@ import { useIdleActivation } from "@/hooks/use-idle-activation"
 import { getLocalePrefix, resolveLocale } from "@/lib/i18n"
 
 const orbitNodes = [
-  { id: "intent", en: "Intent", th: "Intent", short: "I", positionClass: "left-1/2 top-[17%] sm:top-[16%]", accent: "#D4A853", target: "#overview" },
+  { id: "intent", en: "Intent", th: "Intent", short: "I", positionClass: "left-1/2 top-[17%] sm:top-[16%]", accent: "#6aa84f", target: "#overview" },
   { id: "verify", en: "Verify", th: "Verify", short: "V", positionClass: "left-[79%] top-1/2 sm:left-[84%]", accent: "#fd9b6b", target: "#fdia" },
   { id: "memory", en: "Memory", th: "Memory", short: "M", positionClass: "left-1/2 top-[78%] sm:top-[82%]", accent: "#89B4C8", target: "#core-pillars" },
   { id: "kernel", en: "Kernel", th: "Kernel", short: "K", positionClass: "left-[21%] top-1/2 sm:left-[16%]", accent: "#7B9E87", target: "#evidence" },
 ] as const
 
 const microBadges = [
-  { id: "algorithms", label: "41A", positionClass: "left-[11%] top-[24%] sm:left-[12%] sm:top-[20%]", accent: "#D4A853", lightAccent: "#7A5910", href: "/algorithms" },
+  { id: "algorithms", label: "41A", positionClass: "left-[11%] top-[24%] sm:left-[12%] sm:top-[20%]", accent: "#6aa84f", lightAccent: "#7A5910", href: "/algorithms" },
   { id: "layers", label: "L10", positionClass: "right-[10%] top-[16%] sm:top-[14%]", accent: "#7B9E87", lightAccent: "#2E5E3A", href: "/architecture" },
   { id: "genomes", label: "G7", positionClass: "bottom-[24%] right-[10%] sm:bottom-[21%] sm:right-[12%]", accent: "#89B4C8", lightAccent: "#1E5572", href: "/genome" },
 ] as const
@@ -170,7 +170,7 @@ function HeroArchitectureVisual() {
                 onClick={() => setActiveTab("map")}
                 className={`px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold transition-all duration-300 cursor-pointer ${
                   activeTab === "map"
-                    ? "bg-warm-amber text-white shadow-sm"
+                    ? "bg-warm-amber text-brand-ink shadow-sm"
                     : "text-warm-gray hover:text-warm-amber dark:text-warm-subtle"
                 }`}
               >
@@ -186,7 +186,7 @@ function HeroArchitectureVisual() {
                 }}
                 className={`px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold transition-all duration-300 cursor-pointer ${
                   activeTab === "terminal"
-                    ? "bg-warm-amber text-white shadow-sm"
+                    ? "bg-warm-amber text-brand-ink shadow-sm"
                     : "text-warm-gray hover:text-warm-amber dark:text-warm-subtle"
                 }`}
               >
@@ -208,14 +208,14 @@ function HeroArchitectureVisual() {
                     className="hero-architecture-aura absolute inset-[31%] rounded-full"
                     style={{
                       background: isDark
-                        ? "radial-gradient(circle, rgba(212,168,83,0.18), rgba(212,168,83,0.02) 62%, transparent 78%)"
-                        : "radial-gradient(circle, rgba(212,168,83,0.24), rgba(212,168,83,0.04) 62%, transparent 78%)",
+                        ? "radial-gradient(circle, rgba(104,176,74,0.18), rgba(104,176,74,0.02) 62%, transparent 78%)"
+                        : "radial-gradient(circle, rgba(104,176,74,0.24), rgba(104,176,74,0.04) 62%, transparent 78%)",
                     }}
                   />
 
                   <Link
                     href={`${localePrefix}/fdia`}
-                    className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-white/80 bg-white/78 dark:border-warm-amber/25 dark:bg-[#161616]/88 sm:h-32 sm:w-32 hero-architecture-core z-20 overflow-hidden shadow-[0_0_34px_rgba(212,168,83,0.18)] backdrop-blur-md outline-none transition-colors hover:border-warm-amber/45"
+                    className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-white/80 bg-white/78 dark:border-warm-amber/25 dark:bg-[#161616]/88 sm:h-32 sm:w-32 hero-architecture-core z-20 overflow-hidden shadow-[0_0_34px_rgba(104,176,74,0.18)] backdrop-blur-md outline-none transition-colors hover:border-warm-amber/45"
                   >
                     <div className="hero-architecture-core__body flex h-full w-full flex-col items-center justify-center">
                       <div className="text-[9px] font-medium text-warm-gray dark:text-warm-subtle sm:text-[10px]">FDIA</div>

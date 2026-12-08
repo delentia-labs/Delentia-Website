@@ -15,10 +15,10 @@ const layers = {
   en: [
     { num: "L1", name: "Hardware Abstraction", desc: "GPU/TPU management, resource allocation, and infrastructure orchestration across cloud and edge deployments.", icon: Cpu, color: "#89B4C8" },
     { num: "L2", name: "Data Ingestion", desc: "Multi-modal data pipeline supporting text, images, audio, video, and structured datasets with real-time streaming.", icon: Database, color: "#7B9E87" },
-    { num: "L3", name: "Knowledge Engine", desc: "Semantic indexing, vector search, and knowledge graph construction for intelligent information retrieval.", icon: Brain, color: "#D4A853" },
+    { num: "L3", name: "Knowledge Engine", desc: "Semantic indexing, vector search, and knowledge graph construction for intelligent information retrieval.", icon: Brain, color: "#6aa84f" },
     { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 with the 8-dimensional universal memory schema — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — for persistent context across sessions and agents.", icon: Database, color: "#C4745B" },
     { num: "L5", name: "Reasoning Core", desc: "Multi-strategy reasoning including chain-of-thought, tree-of-thought, and hybrid approaches powered by the FDIA Equation.", icon: Brain, color: "#B8A9C9" },
-    { num: "L6", name: "Multi-LLM Orchestration", desc: "The model is a setting: a local model, any model on OpenRouter, or any OpenAI-compatible endpoint, with a fast or slow path per task and backup models. The planned seven-model roster does not run.", icon: Network, color: "#D4A853" },
+    { num: "L6", name: "Multi-LLM Orchestration", desc: "The model is a setting: a local model, any model on OpenRouter, or any OpenAI-compatible endpoint, with a fast or slow path per task and backup models. The planned seven-model roster does not run.", icon: Network, color: "#6aa84f" },
     { num: "L7", name: "Agent Framework", desc: "Autonomous agent lifecycle management with JITNA Protocol for inter-agent communication and consensus.", icon: Bot, color: "#89B4C8" },
     { num: "L8", name: "Safety & Verification", desc: `A safety gate before tool calls, human-signed approvals, a signed audit log and an optional jury of independent models. No hallucination reduction has been measured.`, icon: Shield, color: "#7B9E87" },
     { num: "L9", name: "Application Layer", desc: "Domain-specific assistants, enterprise workflows, and solution packages built on the shared platform core.", icon: AppWindow, color: "#C4745B" },
@@ -27,10 +27,10 @@ const layers = {
   th: [
     { num: "L1", name: "Hardware Abstraction", desc: "การจัดการ GPU/TPU การจัดสรรทรัพยากร และการจัดสรร Infrastructure ทั้ง Cloud และ Edge", icon: Cpu, color: "#89B4C8" },
     { num: "L2", name: "Data Ingestion", desc: "Data Pipeline แบบ Multi-modal รองรับ Text, Images, Audio, Video และ Structured Datasets พร้อม Real-time Streaming", icon: Database, color: "#7B9E87" },
-    { num: "L3", name: "Knowledge Engine", desc: "Semantic Indexing, Vector Search และ Knowledge Graph สำหรับการดึงข้อมูลอัจฉริยะ", icon: Brain, color: "#D4A853" },
+    { num: "L3", name: "Knowledge Engine", desc: "Semantic Indexing, Vector Search และ Knowledge Graph สำหรับการดึงข้อมูลอัจฉริยะ", icon: Brain, color: "#6aa84f" },
     { num: "L4", name: "Memory & Context", desc: "RCTDB v2.0 พร้อม Schema หน่วยความจำ 8 มิติ — Identity, Sovereignty, Context, Payload, Value, Social, Delta, Verification — สำหรับการเก็บ Context ถาวรข้าม Sessions และ Agents", icon: Database, color: "#C4745B" },
     { num: "L5", name: "Reasoning Core", desc: "การให้เหตุผลหลายกลยุทธ์รวม Chain-of-Thought, Tree-of-Thought กับเคลื่อนด้วยสมการ FDIA", icon: Brain, color: "#B8A9C9" },
-    { num: "L6", name: "Multi-LLM Orchestration", desc: "โมเดลเป็นการตั้งค่า: โมเดลในเครื่อง โมเดลใดก็ได้บน OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI มีเส้นทางเร็ว/ช้าต่องานและโมเดลสำรอง รายชื่อโมเดล 7 ตัวที่วางแผนไว้ไม่ได้ทำงานอยู่", icon: Network, color: "#D4A853" },
+    { num: "L6", name: "Multi-LLM Orchestration", desc: "โมเดลเป็นการตั้งค่า: โมเดลในเครื่อง โมเดลใดก็ได้บน OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI มีเส้นทางเร็ว/ช้าต่องานและโมเดลสำรอง รายชื่อโมเดล 7 ตัวที่วางแผนไว้ไม่ได้ทำงานอยู่", icon: Network, color: "#6aa84f" },
     { num: "L7", name: "Agent Framework", desc: "การจัดการ Lifecycle ของ Agent อัตโนมัติพร้อม JITNA Protocol สำหรับการสื่อสารระหว่าง Agent", icon: Bot, color: "#89B4C8" },
     { num: "L8", name: "Safety & Verification", desc: `ด่านความปลอดภัยก่อนเรียกเครื่องมือ การอนุมัติด้วยลายเซ็นของมนุษย์ บันทึกตรวจสอบที่ลงนาม และคณะลูกขุนของโมเดลอิสระแบบเลือกใช้ ยังไม่ได้วัดว่าลด hallucination ได้`, icon: Shield, color: "#7B9E87" },
     { num: "L9", name: "Application Layer", desc: "ชั้นสำหรับ assistants, enterprise workflows และ solution packages ที่สร้างบน platform core เดียวกัน", icon: AppWindow, color: "#C4745B" },
@@ -73,7 +73,7 @@ export default function ArchitecturePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden py-20 md:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.18),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(137,180,200,0.18),transparent_34%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.18),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(137,180,200,0.18),transparent_34%)]" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-start">
           <div className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-warm-sky/30 bg-warm-sky/10 px-4 py-1.5 text-sm font-medium text-warm-sky">
@@ -288,7 +288,7 @@ export default function ArchitecturePage() {
           {[
             { value: SITE_PUBLIC_SDK_TESTS.toLocaleString(), label: isTh ? SITE_PUBLIC_SDK_EVIDENCE_LABEL : SITE_PUBLIC_SDK_EVIDENCE_LABEL, color: "#7B9E87" },
             { value: SITE_PUBLIC_SDK_COVERAGE, label: isTh ? "Coverage" : "Coverage", color: "#C4745B" },
-            { value: `${SITE_MICROSERVICE_COUNT}+`, label: isTh ? SITE_ENTERPRISE_EVIDENCE_LABEL : SITE_ENTERPRISE_EVIDENCE_LABEL, color: "#D4A853" },
+            { value: `${SITE_MICROSERVICE_COUNT}+`, label: isTh ? SITE_ENTERPRISE_EVIDENCE_LABEL : SITE_ENTERPRISE_EVIDENCE_LABEL, color: "#6aa84f" },
             { value: isTh ? "Benchmark scope" : "Benchmark scope", label: isTh ? "Hallucination / SLA" : "Hallucination / SLA", color: "#89B4C8" },
           ].map((s, i) => (
             <m.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
@@ -305,7 +305,7 @@ export default function ArchitecturePage() {
         <div className="mx-auto max-w-3xl px-4 text-center space-y-6">
           <h2 className="text-3xl font-bold text-foreground">{isTh ? "พร้อม Build ด้วย 10-Layer Stack?" : "Ready to Build on the 10-Layer Stack?"}</h2>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href={`${localePrefix}/contact`} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-white font-medium text-sm hover:bg-[#C49A48] transition-colors">
+            <Link href={`${localePrefix}/contact`} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-brand-ink font-medium text-sm hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ติดต่อทีม" : "Contact Us"} <ArrowRight size={16} />
             </Link>
             <Link href={`${localePrefix}/docs`} className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-muted transition-colors">

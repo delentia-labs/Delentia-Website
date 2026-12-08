@@ -22,7 +22,7 @@ interface TimelineWindow {
 }
 
 const milestoneTypeColors: Record<Milestone["type"], { color: string; bg: string; darkBg: string }> = {
-  launch:    { color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15" },
+  launch:    { color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15" },
   feature:   { color: "#C4745B", bg: "#FEE2E2", darkBg: "#3A1E15" },
   community: { color: "#89B4C8", bg: "#DBEAFE", darkBg: "#152A3A" },
   product:   { color: "#B8A9C9", bg: "#EDE9FE", darkBg: "#2A1E3A" },
@@ -161,8 +161,8 @@ export default function RoadmapMilestoneCalendar() {
               className={`relative flex h-full flex-col rounded-[22px] border p-4 transition-colors
                 ${month.isCurrent
                   ? isDark
-                    ? "border-warm-amber/50 bg-dark-amber-bg shadow-[0_8px_28px_rgba(212,168,83,0.12)]"
-                    : "border-warm-amber/40 bg-amber-50/60 shadow-[0_8px_28px_rgba(212,168,83,0.10)]"
+                    ? "border-warm-amber/50 bg-dark-amber-bg shadow-[0_8px_28px_rgba(104,176,74,0.12)]"
+                    : "border-warm-amber/40 bg-amber-50/60 shadow-[0_8px_28px_rgba(104,176,74,0.10)]"
                   : isDark
                     ? "border-border bg-warm-charcoal/50 hover:border-warm-amber/25"
                     : "border-warm-light-gray bg-white hover:border-warm-amber/20"

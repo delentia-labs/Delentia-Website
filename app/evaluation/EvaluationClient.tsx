@@ -68,7 +68,7 @@ export default function EvaluationClient({ localePrefix, isTh }: EvaluationClien
             key={item.title}
             {...cardSpotlight}
             whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.006 }}
-            className="main-page-reactive-card rounded-2xl border border-[#e6ddd0] bg-white p-6 shadow-[0_12px_28px_rgba(84,61,31,0.045)] dark:border-border dark:bg-card"
+            className="main-page-reactive-card rounded-2xl border border-[#dde3d8] bg-white p-6 shadow-[0_12px_28px_rgba(84,61,31,0.045)] dark:border-border dark:bg-card"
           >
             <h2 className="text-xl font-semibold text-foreground">{isTh ? item.titleTh : item.title}</h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{isTh ? item.textTh : item.text}</p>
@@ -79,13 +79,13 @@ export default function EvaluationClient({ localePrefix, isTh }: EvaluationClien
         ))}
       </div>
 
-      <div className="main-page-reactive-surface mt-10 rounded-2xl border border-[#e6ddd0] bg-white p-8 shadow-[0_16px_34px_rgba(84,61,31,0.05)] dark:border-border dark:bg-card">
+      <div className="main-page-reactive-surface mt-10 rounded-2xl border border-[#dde3d8] bg-white p-8 shadow-[0_16px_34px_rgba(84,61,31,0.05)] dark:border-border dark:bg-card">
         <h2 className="text-2xl font-bold text-foreground">{isTh ? "เส้นทางการประเมินที่แนะนำ" : "Recommended evaluation path"}</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-4">
-          <Link {...linkSpotlight} href={`${localePrefix}/methodology`} className="main-page-reactive-card rounded-xl border border-[#e6ddd0] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "วิธีวิทยา" : "Methodology"}</div></Link>
-          <Link {...linkSpotlight} href={`${localePrefix}/benchmark-summary`} className="main-page-reactive-card rounded-xl border border-[#e6ddd0] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "สรุป Benchmark" : "Benchmark Summary"}</div></Link>
-          <Link {...linkSpotlight} href={`${localePrefix}/pricing`} className="main-page-reactive-card rounded-xl border border-[#e6ddd0] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "ราคา" : "Pricing"}</div></Link>
-          <Link {...linkSpotlight} href={`${localePrefix}/contact`} className="main-page-reactive-card rounded-xl border border-[#e6ddd0] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "ติดต่อทีมงาน" : "Contact"}</div></Link>
+          <Link {...linkSpotlight} href={`${localePrefix}/methodology`} className="main-page-reactive-card rounded-xl border border-[#dde3d8] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "วิธีวิทยา" : "Methodology"}</div></Link>
+          <Link {...linkSpotlight} href={`${localePrefix}/benchmark-summary`} className="main-page-reactive-card rounded-xl border border-[#dde3d8] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "สรุป Benchmark" : "Benchmark Summary"}</div></Link>
+          <Link {...linkSpotlight} href={`${localePrefix}/pricing`} className="main-page-reactive-card rounded-xl border border-[#dde3d8] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "ราคา" : "Pricing"}</div></Link>
+          <Link {...linkSpotlight} href={`${localePrefix}/contact`} className="main-page-reactive-card rounded-xl border border-[#dde3d8] bg-[#fffaf6] p-5 transition hover:border-accent/50 dark:border-border/70 dark:bg-background/60"><div className="font-semibold text-foreground">{isTh ? "ติดต่อทีมงาน" : "Contact"}</div></Link>
         </div>
       </div>
     </section>

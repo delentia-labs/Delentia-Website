@@ -86,7 +86,7 @@ function temporarilyDisableTransitions() {
 export function ThemeProvider({
   children,
   attribute = DEFAULT_ATTRIBUTES,
-  defaultTheme = 'light',
+  defaultTheme = 'dark',
   enableSystem = true,
   disableTransitionOnChange = false,
   forcedTheme,

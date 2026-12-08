@@ -171,7 +171,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
   return (
     <>
       <footer
-        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f7f1eb] dark:bg-[#151515] border-warm-light-gray dark:border-[#2A2A2A]"
+        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f6f7f3] dark:bg-[#151515] border-warm-light-gray dark:border-[#2A2A2A]"
         role="contentinfo"
       >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -203,7 +203,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
             </p>
             <div className="flex items-center gap-2 mt-2">
               <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-sage dark:bg-[rgba(123,158,135,0.12)] dark:text-warm-sage">{SITE_VERSION}</span>
-              <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-amber dark:bg-[rgba(212,168,83,0.1)] dark:text-warm-amber">
+              <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-amber dark:bg-[rgba(104,176,74,0.1)] dark:text-warm-amber">
                 {isTh ? "สแนปช็อตสถานะสาธารณะ" : "Public Status Snapshot"}
               </span>
             </div>

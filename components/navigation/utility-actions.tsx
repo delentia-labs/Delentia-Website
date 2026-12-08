@@ -23,7 +23,7 @@ export function UtilityActions({ mode, onOpenSearch, onTrackedAction, isOnDarkHe
   const { resolvedTheme, setTheme } = useTheme()
   const mounted = useMounted()
 
-  const isDark = (mounted ? resolvedTheme : "light") === "dark"
+  const isDark = (mounted ? resolvedTheme : "dark") === "dark"
   const surface = mode === "desktop" ? "desktop" : "mobile"
 
   const baseText = isOnDarkHero && mode === "desktop"

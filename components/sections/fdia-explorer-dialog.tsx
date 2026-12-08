@@ -131,7 +131,7 @@ const nodes: FDIANode[] = [
     chipTh: "ผลลัพธ์เชิงกลยุทธ์",
     relationship: "Future is the consequence, never the starting assumption.",
     relationshipTh: "Future คือผลตามมา ไม่ใช่สมมติฐานตั้งต้น",
-    color: "#D4A853",
+    color: "#6aa84f",
     icon: Sparkles,
   },
 ]
@@ -209,7 +209,7 @@ export function FDIAExplorerDialog({ language, trigger }: FDIAExplorerDialogProp
         showCloseButton={false}
         className="w-[min(980px,calc(100vw-1rem))] max-w-[min(980px,calc(100vw-1rem))] gap-0 overflow-hidden border border-[rgba(176,150,111,0.18)] bg-[linear-gradient(180deg,rgba(29,26,24,0.985),rgba(18,17,16,0.995))] p-0 text-[#f4ede3] shadow-[0_32px_108px_rgba(0,0,0,0.46)] sm:max-w-[min(980px,calc(100vw-2rem))]"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.14),transparent_28%),radial-gradient(circle_at_88%_18%,rgba(137,180,200,0.09),transparent_24%),radial-gradient(circle_at_80%_82%,rgba(123,158,135,0.08),transparent_22%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.14),transparent_28%),radial-gradient(circle_at_88%_18%,rgba(137,180,200,0.09),transparent_24%),radial-gradient(circle_at_80%_82%,rgba(123,158,135,0.08),transparent_22%)]" />
 
         <div className="relative z-10 flex max-h-[86vh] flex-col">
           <DialogHeader className="border-b border-[rgba(176,150,111,0.12)] px-4 py-3.5 text-left sm:px-5 sm:py-4.5">
@@ -270,7 +270,7 @@ export function FDIAExplorerDialog({ language, trigger }: FDIAExplorerDialogProp
               </div>
 
               <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
-                <div className="rounded-3xl border border-[rgba(212,168,83,0.14)] bg-[linear-gradient(180deg,rgba(29,31,35,0.94),rgba(22,24,29,0.98))] px-4 py-3.5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
+                <div className="rounded-3xl border border-[rgba(104,176,74,0.14)] bg-[linear-gradient(180deg,rgba(29,31,35,0.94),rgba(22,24,29,0.98))] px-4 py-3.5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
                   <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#a89f92]">
                     {isEn ? "Equation Core" : "แกนของสมการ"}
                   </div>

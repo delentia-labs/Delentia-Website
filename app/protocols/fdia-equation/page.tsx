@@ -45,7 +45,7 @@ const components = [
     }
   },
   {
-    letter: "I", color: "#D4A853", icon: Target,
+    letter: "I", color: "#6aa84f", icon: Target,
     name: { en: "Intent", th: "เจตนา" },
     role: { en: "Exponent (amplifier)", th: "เลขชี้กำลัง (ตัวขยาย)" },
     formula: "I = Exponent",
@@ -86,7 +86,7 @@ const examples = [
 const gradeColor = (grade: string) => {
   if (grade === "A+") return "#7B9E87"
   if (grade === "A") return "#2DD4BF"
-  if (grade === "B") return "#D4A853"
+  if (grade === "B") return "#6aa84f"
   if (grade === "C") return "#C4745B"
   return "#999"
 }
@@ -104,7 +104,7 @@ const principles = [
     titleTh: "Intent คือคันโยกทวีคูณ",
     descEn: "Intent acts as an exponent on Data. High intent with good data = explosive growth in outcome quality. This is why clear specifications matter.",
     descTh: "Intent ทำหน้าที่เป็นเลขชี้กำลังของข้อมูล Intent สูง + ข้อมูลดี = การเติบโตของคุณภาพผลลัพธ์อย่างก้าวกระโดด นี่คือเหตุผลว่าทำไม Spec ที่ชัดเจนจึงสำคัญ",
-    color: "#D4A853"
+    color: "#6aa84f"
   },
   {
     titleEn: "The Architect Is Non-Negotiable",
@@ -194,7 +194,7 @@ export default function FDIAEquationPage() {
               <span className="text-3xl text-muted-foreground">=</span>
               <span className="text-3xl text-muted-foreground">(</span>
               <span className="text-5xl sm:text-6xl font-bold" style={{ color: "#2DD4BF" }}>D</span>
-              <sup className="text-2xl font-bold -mt-6" style={{ color: "#D4A853" }}>I</sup>
+              <sup className="text-2xl font-bold -mt-6" style={{ color: "#6aa84f" }}>I</sup>
               <span className="text-3xl text-muted-foreground">)</span>
               <span className="text-3xl text-muted-foreground">×</span>
               <span className="text-5xl sm:text-6xl font-bold" style={{ color: "#89B4C8" }}>A</span>
@@ -330,7 +330,7 @@ export default function FDIAEquationPage() {
                 style={{ background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)", borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"}` }}>
                 <div className="col-span-2 text-muted-foreground">{isEn ? "Scenario" : "สถานการณ์"}</div>
                 <div className="text-center" style={{ color: "#2DD4BF" }}>D</div>
-                <div className="text-center" style={{ color: "#D4A853" }}>I</div>
+                <div className="text-center" style={{ color: "#6aa84f" }}>I</div>
                 <div className="text-center" style={{ color: "#89B4C8" }}>A</div>
                 <div className="text-center" style={{ color: "#C4745B" }}>F / Grade</div>
               </div>
@@ -350,7 +350,7 @@ export default function FDIAEquationPage() {
                     <div className="text-xs text-muted-foreground mt-0.5">{isEn ? ex.note.en : ex.note.th}</div>
                   </div>
                   <div className="text-center text-sm font-mono font-semibold" style={{ color: "#2DD4BF" }}>{ex.d}%</div>
-                  <div className="text-center text-sm font-mono font-semibold" style={{ color: "#D4A853" }}>{ex.i}%</div>
+                  <div className="text-center text-sm font-mono font-semibold" style={{ color: "#6aa84f" }}>{ex.i}%</div>
                   <div className="text-center text-sm font-mono font-semibold" style={{ color: "#89B4C8" }}>{ex.a}%</div>
                   <div className="text-center">
                     <span className="text-sm font-mono font-bold" style={{ color: gradeColor(ex.grade) }}>

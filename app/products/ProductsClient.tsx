@@ -134,7 +134,7 @@ export default function ProductsPage() {
 
       <section className="px-4 pb-20 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row">
-          <Link href={`${localePrefix}/pricing`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors">
+          <Link href={`${localePrefix}/pricing`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors">
             {isTh ? "วิธีใช้และสิ่งที่ยังไม่มี" : "How to use it, and what does not exist"}
             <ArrowRight size={14} />
           </Link>

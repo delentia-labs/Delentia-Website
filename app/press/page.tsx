@@ -138,7 +138,7 @@ export default async function PressPage() {
             <div className="inline-flex flex-col sm:flex-row gap-3">
               <a
                 href="mailto:founder@delentia.com"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-background font-semibold text-sm hover:bg-warm-amber/90 transition"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-brand-ink font-semibold text-sm hover:bg-warm-amber/90 transition"
               >
                 <Mail className="w-4 h-4" /> founder@delentia.com
               </a>

@@ -365,7 +365,7 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
           <div className="flex gap-3 shrink-0">
             <Link
               href={`${localePrefix}/authors/ittirit-saengow`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-background font-semibold text-sm hover:bg-warm-amber/90 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-brand-ink font-semibold text-sm hover:bg-warm-amber/90 transition"
             >
               {t("blog.cta.button")} <ArrowRight className="w-4 h-4" />
             </Link>

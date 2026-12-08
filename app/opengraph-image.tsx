@@ -24,7 +24,7 @@ export default async function OgImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0D0D0D 0%, #161210 50%, #1a1510 100%)",
+          background: "linear-gradient(135deg, #0e1611 0%, #161210 50%, #1a1510 100%)",
           fontFamily: "system-ui, sans-serif",
         }}
       >

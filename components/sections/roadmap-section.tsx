@@ -39,7 +39,7 @@ const roadmapData = {
     },
     {
       phase: "Phase 5", title: "First measurements with strong hosted models", status: "in-progress" as const,
-      color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15",
+      color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15",
       summary: "No strong hosted model has driven the runtime yet; this phase changes that.",
       tasks: ["A capability screen of models from many vendors against rules written before the run", "Every result goes into a public register, whether good or poor"],
     },
@@ -95,7 +95,7 @@ const roadmapData = {
     },
     {
       phase: "Phase 5", title: "วัดผลกับโมเดลโฮสต์ที่เก่งเป็นครั้งแรก", status: "in-progress" as const,
-      color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15",
+      color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15",
       summary: "ยังไม่มีโมเดลโฮสต์ที่เก่งขับรันไทม์นี้ ระยะนี้คือการเปลี่ยนข้อนั้น",
       tasks: ["คัดกรองความสามารถของโมเดลจากหลายค่ายด้วยกฎที่เขียนไว้ก่อนรัน", "ทุกผลลงทะเบียนสาธารณะ ไม่ว่าดีหรือไม่ดี"],
     },
@@ -278,7 +278,7 @@ export default function RoadmapSection() {
                 className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-6 sm:p-7 transition-all duration-300 ${
                   isDark
                     ? "border-border/80 bg-card/90 shadow-[0_14px_36px_rgba(0,0,0,0.2)] hover:border-warm-amber/20 hover:shadow-[0_22px_48px_rgba(0,0,0,0.26)]"
-                    : "border-[#e6ddd0] bg-white shadow-[0_12px_32px_rgba(84,61,31,0.05)] hover:border-warm-amber/30 hover:shadow-[0_20px_44px_rgba(84,61,31,0.08)]"
+                    : "border-[#dde3d8] bg-white shadow-[0_12px_32px_rgba(84,61,31,0.05)] hover:border-warm-amber/30 hover:shadow-[0_20px_44px_rgba(84,61,31,0.08)]"
                 } ${item.status === "in-progress" ? "ring-1 ring-warm-amber/25" : ""}`}
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
@@ -367,7 +367,7 @@ export default function RoadmapSection() {
               const Icon = factor.icon
               const badgeTone = factor.impactType === "positive"
                 ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#9a6d1e]"
-                : isDark ? "border-border bg-background/60 text-warm-dim" : "border-[#e6ddd0] bg-[#fffaf6] text-warm-gray"
+                : isDark ? "border-border bg-background/60 text-warm-dim" : "border-[#dde3d8] bg-[#fffaf6] text-warm-gray"
               return (
                 <m.div
                   key={index}
@@ -375,7 +375,7 @@ export default function RoadmapSection() {
                   className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 sm:p-6 transition-all duration-300 ${
                     isDark
                       ? "border-border/80 bg-card/90 shadow-[0_12px_30px_rgba(0,0,0,0.18)] hover:border-warm-amber/20 hover:shadow-[0_18px_38px_rgba(0,0,0,0.24)]"
-                      : "border-[#e6ddd0] bg-white shadow-[0_12px_28px_rgba(84,61,31,0.045)] hover:border-warm-amber/30 hover:shadow-[0_18px_36px_rgba(84,61,31,0.075)]"
+                      : "border-[#dde3d8] bg-white shadow-[0_12px_28px_rgba(84,61,31,0.045)] hover:border-warm-amber/30 hover:shadow-[0_18px_36px_rgba(84,61,31,0.075)]"
                   } ${factor.highlight ? "ring-1 ring-warm-amber/25" : ""}`}
                 >
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
@@ -431,8 +431,8 @@ export default function RoadmapSection() {
         >
           <div className={`relative overflow-hidden rounded-3xl border p-7 sm:p-8 ${
             isDark
-              ? "bg-warm-charcoal border-warm-amber/20 shadow-[0_0_60px_rgba(212,168,83,0.06)]"
-              : "bg-white border-warm-amber/30 shadow-[0_8px_40px_rgba(212,168,83,0.08)]"
+              ? "bg-warm-charcoal border-warm-amber/20 shadow-[0_0_60px_rgba(104,176,74,0.06)]"
+              : "bg-white border-warm-amber/30 shadow-[0_8px_40px_rgba(104,176,74,0.08)]"
           }`}>
             {/* Amber left accent bar */}
             <div className="absolute bottom-0 left-0 top-0 w-1 rounded-l-3xl bg-linear-to-b from-warm-amber/80 via-warm-amber to-warm-amber/40" />

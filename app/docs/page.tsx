@@ -316,7 +316,7 @@ const result = await client.execute({
               : "Explore the full architecture, review the RFCs, or contact our team for enterprise support."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-white">
+            <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-brand-ink">
               <Link href={`${localePrefix}/platform`}>
                 {isTh ? "ดูแพลตฟอร์ม" : "View Platform"} <ArrowRight className="w-4 h-4" />
               </Link>

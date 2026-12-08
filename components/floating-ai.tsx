@@ -1171,7 +1171,7 @@ export function FloatingAI() {
               <Button
                 type="submit"
                 size="icon"
-                className="h-9 w-9 bg-warm-charcoal hover:bg-[#333] dark:bg-warm-amber dark:hover:bg-[#C49A48] text-warm-sand dark:text-warm-charcoal shrink-0"
+                className="h-9 w-9 bg-warm-charcoal hover:bg-[#333] dark:bg-warm-amber dark:hover:bg-warm-amber/90 text-warm-sand dark:text-warm-charcoal shrink-0"
                 disabled={loading || !input.trim()}
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

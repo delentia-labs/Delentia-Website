@@ -30,7 +30,7 @@ const EvidenceSection = dynamic(() => import("@/components/sections/evidence-sec
   loading: () => <div className="min-h-235 animate-pulse rounded-[28px] border border-border/60 bg-white/55 dark:bg-card/45" />,
 })
 const Footer = dynamic(() => import("@/components/footer").then((module) => module.Footer), {
-  loading: () => <div className="min-h-130 border-t border-border/60 bg-[#f7f1eb]/50 dark:bg-card/35" />,
+  loading: () => <div className="min-h-130 border-t border-border/60 bg-[#f6f7f3]/50 dark:bg-card/35" />,
 })
 
 type HomePageClientProps = {
@@ -121,7 +121,7 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
               className="main-page-reactive-card main-page-reactive-surface relative overflow-hidden rounded-2xl border border-border bg-white/90 p-10 md:p-16 dark:bg-card/90 transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.004]"
             >
               <div className="absolute inset-0 grid-background opacity-30" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,241,235,0.2),transparent_32%,rgba(212,168,83,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.035),transparent_32%,rgba(212,168,83,0.03)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,247,243,0.2),transparent_32%,rgba(104,176,74,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.035),transparent_32%,rgba(104,176,74,0.03)_100%)]" />
               <div className="relative z-10 mx-auto max-w-2xl space-y-6 text-center">
                 <h2 className={`text-foreground ${locale === "th" ? "font-thai" : ""}`}>
                   {locale === "en" ? "Run it in two minutes" : "ลองรันได้ใน 2 นาที"}
@@ -134,7 +134,7 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
                 <div className="flex flex-col justify-center gap-4 sm:flex-row">
                   <Link
                     href={`${localePrefix}/whitepaper`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 font-medium text-warm-charcoal transition-colors hover:bg-[#C49A48]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 font-medium text-brand-ink transition-colors hover:bg-warm-amber/90"
                   >
                     {locale === "en" ? "Read the Whitepaper" : "อ่านเอกสาร Whitepaper"}
                     <ArrowRight className="h-4 w-4" />

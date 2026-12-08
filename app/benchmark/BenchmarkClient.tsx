@@ -213,7 +213,7 @@ export default function BenchmarkPage() {
     <>
       <Navbar />
       <main id="main-content" className={`min-h-screen transition-colors duration-300 ${isDark ? "bg-[#111]" : "bg-warm-cream"}`}>
-        <section className={`py-20 px-4 text-center ${isDark ? "bg-[#0D0D0D]" : "bg-warm-cream"}`}>
+        <section className={`py-20 px-4 text-center ${isDark ? "bg-[#0e1611]" : "bg-warm-cream"}`}>
           <div className="max-w-3xl mx-auto space-y-5">
             <m.h1
               initial={{ opacity: 0, y: 24 }}

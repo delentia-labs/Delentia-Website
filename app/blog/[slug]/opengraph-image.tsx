@@ -53,7 +53,7 @@ export default async function BlogOgImage({ params }: OgImageProps) {
             width: 400,
             height: 400,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(212,168,83,0.18) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(104,176,74,0.18) 0%, transparent 70%)",
           }}
         />
 

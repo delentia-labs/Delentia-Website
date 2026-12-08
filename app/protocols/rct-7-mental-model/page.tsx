@@ -22,7 +22,7 @@ const genomes = [
     descTh: "วิธีที่ AI รับรู้และตีความข้อมูลที่เข้ามา — การประมวลผลทางประสาทสัมผัส การจดจำรูปแบบ และการรับรู้สิ่งแวดล้อม",
   },
   {
-    id: 2, icon: Heart, color: "#D4A853",
+    id: 2, icon: Heart, color: "#6aa84f",
     nameEn: "Empathy", nameTh: "Empathy",
     descEn: "Emotional intelligence and user understanding — tone matching, sentiment analysis, and contextual sensitivity.",
     descTh: "ความฉลาดทางอารมณ์และความเข้าใจผู้ใช้ — การจับคู่น้ำเสียง การวิเคราะห์ความรู้สึก และความอ่อนไหวต่อบริบท",
@@ -52,7 +52,7 @@ const genomes = [
     descTh: "การวางแผน Task และการดำเนินการ — แบ่งเป้าหมายซับซ้อนเป็นขั้นตอน การจัดสรรทรัพยากร และการประกันคุณภาพ",
   },
   {
-    id: 7, icon: RefreshCw, color: "#D4A853",
+    id: 7, icon: RefreshCw, color: "#6aa84f",
     nameEn: "Evolution", nameTh: "Evolution",
     descEn: "Self-improvement and adaptation — learning from outcomes, updating mental models, and evolving capabilities over time.",
     descTh: "การปรับปรุงตัวเองและการปรับตัว — เรียนรู้จากผลลัพธ์ อัปเดต Mental Models และพัฒนาความสามารถตามเวลา",
@@ -81,7 +81,7 @@ export default function RCT7MentalModelPage() {
   ])
 
   const bg = isDark ? "#141414" : "#ffffff"
-  const bg2 = isDark ? "#1A1A1A" : "#FAF6F0"
+  const bg2 = isDark ? "#1A1A1A" : "#f6f7f3"
   const cardBorder = isDark ? "#2A2A2A" : "#E8E3DC"
   const textPrimary = isDark ? "#E8E3DC" : "#1A1A1A"
   const textSecondary = isDark ? "#999" : "#4A4A4A"

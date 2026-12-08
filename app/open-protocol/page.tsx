@@ -99,7 +99,7 @@ export default function ProtocolPage() {
       icon: ShieldCheck,
       title: isTh ? "Verifiable Delivery" : "Verifiable Delivery",
       description: isTh ? "แต่ละขั้นมี quality gates, reflection และ auditability ลดความคลาดเคลื่อนก่อนส่งมอบ" : "Each stage includes quality gates, reflection, and auditability before output reaches the user.",
-      color: "#D4A853",
+      color: "#6aa84f",
     },
     {
       icon: Code2,

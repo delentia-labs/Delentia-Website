@@ -18,12 +18,12 @@ interface Node {
 }
 
 const nodes: Node[] = [
-  { id: "fdia", label: "FDIA Equation", labelTh: "สมการ FDIA", color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15", desc: "F = D^I × A — The core equation governing all system behavior", descTh: "F = D^I × A — สมการหลักที่กำกับพฤติกรรมทั้งหมดของระบบ", angle: 0 },
+  { id: "fdia", label: "FDIA Equation", labelTh: "สมการ FDIA", color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15", desc: "F = D^I × A — The core equation governing all system behavior", descTh: "F = D^I × A — สมการหลักที่กำกับพฤติกรรมทั้งหมดของระบบ", angle: 0 },
   { id: "arch", label: "10-Layer Stack", labelTh: "10 Layers", color: "#7B9E87", bg: "#D1FAE5", darkBg: "#1E3A25", desc: "Hierarchical cognitive architecture with a multi-service runtime graph", descTh: "สถาปัตยกรรมเชิงปัญญาแบบลำดับชั้นพร้อม runtime graph แบบหลายบริการ", angle: 60 },
   { id: "genome", label: "7 Genomes", labelTh: "7 Genomes", color: "#C4745B", bg: "#FEE2E2", darkBg: "#3A1E15", desc: "DNA of the ecosystem — WHY, WHAT, HOW, PROOF, MEASURE, LEARN, IMPROVE", descTh: "DNA ของ Ecosystem — WHY, WHAT, HOW, PROOF, MEASURE, LEARN, IMPROVE", angle: 120 },
   { id: "jitna", label: "JITNA Protocol", labelTh: "JITNA Protocol", color: "#89B4C8", bg: "#DBEAFE", darkBg: "#152A3A", desc: "Just-In-Time Neuro-Adaptive — AI-to-AI negotiation protocol", descTh: "Just-In-Time Neuro-Adaptive — Protocol สำหรับ AI-to-AI Negotiation", angle: 180 },
   { id: "analysearch", label: "Analysearch", labelTh: "Analysearch", color: "#B8A9C9", bg: "#EDE9FE", darkBg: "#2A1E3A", desc: "4-mode research engine: Quick, Standard, Deep, Mirror", descTh: "Research Engine 4 โหมด: Quick, Standard, Deep, Mirror", angle: 240 },
-  { id: "algorithms", label: "41 Algorithms", labelTh: "41 Algorithms", color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15", desc: "9 tiers from foundational processing to autonomous evolution", descTh: "9 Tiers ตั้งแต่การประมวลผลพื้นฐานถึง Autonomous Evolution", angle: 300 },
+  { id: "algorithms", label: "41 Algorithms", labelTh: "41 Algorithms", color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15", desc: "9 tiers from foundational processing to autonomous evolution", descTh: "9 Tiers ตั้งแต่การประมวลผลพื้นฐานถึง Autonomous Evolution", angle: 300 },
 ]
 
 const cx = 250
@@ -114,7 +114,7 @@ export default function EcosystemOverviewDiagram() {
           transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
           style={{ transformOrigin: `${cx}px ${cy}px` }}
         >
-          <circle cx={cx} cy={cy - orbitR} r="5" fill="#D4A853" opacity="0.9" />
+          <circle cx={cx} cy={cy - orbitR} r="5" fill="#6aa84f" opacity="0.9" />
           <circle cx={cx + 8} cy={cy - orbitR + 26} r="3" fill="#89B4C8" opacity="0.65" />
           <circle cx={cx - 10} cy={cy - orbitR + 52} r="2.5" fill="#C4745B" opacity="0.45" />
         </m.g>
@@ -123,8 +123,8 @@ export default function EcosystemOverviewDiagram() {
           <m.line key={`line-${node.id}`} x1={cx} y1={cy} x2={node.x} y2={node.y} stroke={hovered === node.id ? node.color : isDark ? "#333" : "#D4D0C8"} strokeWidth={hovered === node.id ? 2.5 : 1.5} strokeDasharray={hovered === node.id ? "none" : "6 4"} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} />
         ))}
 
-        <m.circle cx={cx} cy={cy} r={centerR} fill={isDark ? "#222" : "#FAF6F0"} stroke="#D4A853" strokeWidth={2.5} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, type: "spring" }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
-        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill="#D4A853" fontFamily="monospace">RCT</text>
+        <m.circle cx={cx} cy={cy} r={centerR} fill={isDark ? "#222" : "#f6f7f3"} stroke="#6aa84f" strokeWidth={2.5} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, type: "spring" }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
+        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill="#6aa84f" fontFamily="monospace">RCT</text>
         <text x={cx} y={cy + 8} textAnchor="middle" fontSize={9} fontWeight={500} fill={isDark ? "#888" : "#6B6B6B"}>Ecosystem</text>
 
         {nodePositions.map((node, index) => {
@@ -179,7 +179,7 @@ export default function EcosystemOverviewDiagram() {
               />
               {/* Title */}
               <text x={tx + tooltipW / 2} y={ty + padding + 12} textAnchor="middle"
-                fontSize={11} fontWeight={700} fill="#D4A853" fontFamily="var(--font-sans)">
+                fontSize={11} fontWeight={700} fill="#6aa84f" fontFamily="var(--font-sans)">
                 {isEn ? node.label : node.labelTh}
               </text>
               {/* Description — pure SVG tspan lines, no foreignObject */}

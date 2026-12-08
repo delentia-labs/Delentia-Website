@@ -112,23 +112,23 @@ export default function VersionTimelineGraph() {
         })}
 
         {/* Planned zone background */}
-        <rect x={nowX} y={padT} width={svgW - padR - nowX} height={chartH} fill={isDark ? "rgba(212,168,83,0.03)" : "rgba(212,168,83,0.04)"} />
+        <rect x={nowX} y={padT} width={svgW - padR - nowX} height={chartH} fill={isDark ? "rgba(104,176,74,0.03)" : "rgba(104,176,74,0.04)"} />
 
         {/* Area fills — historical only */}
-        <m.path d={featureArea} fill={isDark ? "rgba(212,168,83,0.08)" : "rgba(212,168,83,0.06)"} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
+        <m.path d={featureArea} fill={isDark ? "rgba(104,176,74,0.08)" : "rgba(104,176,74,0.06)"} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
         <m.path d={testArea} fill={isDark ? "rgba(123,158,135,0.08)" : "rgba(123,158,135,0.06)"} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} />
 
         {/* Historical solid paths */}
-        <m.path d={featurePathHist} fill="none" stroke="#D4A853" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut" }} />
+        <m.path d={featurePathHist} fill="none" stroke="#6aa84f" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut" }} />
         <m.path d={testPathHist} fill="none" stroke="#7B9E87" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut", delay: 0.15 }} />
 
         {/* Planned dashed paths */}
-        <m.path d={featurePathPlan} fill="none" stroke="#D4A853" strokeWidth={1.5} strokeDasharray="6 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.6} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut", delay: 0.3 }} />
+        <m.path d={featurePathPlan} fill="none" stroke="#6aa84f" strokeWidth={1.5} strokeDasharray="6 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.6} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut", delay: 0.3 }} />
         <m.path d={testPathPlan} fill="none" stroke="#7B9E87" strokeWidth={1.5} strokeDasharray="6 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.6} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.0, ease: "easeOut", delay: 0.45 }} />
 
         {/* NOW vertical divider */}
-        <line x1={nowX} y1={padT - 4} x2={nowX} y2={padT + chartH} stroke="#D4A853" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7} />
-        <rect x={nowX - 16} y={padT - 16} width={32} height={14} rx={4} fill="#D4A853" opacity={0.9} />
+        <line x1={nowX} y1={padT - 4} x2={nowX} y2={padT + chartH} stroke="#6aa84f" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7} />
+        <rect x={nowX - 16} y={padT - 16} width={32} height={14} rx={4} fill="#6aa84f" opacity={0.9} />
         <text x={nowX} y={padT - 5} textAnchor="middle" fontSize={8} fontWeight={700} fontFamily="monospace" fill="#0a0a0a">NOW</text>
 
         {/* Data points */}
@@ -148,8 +148,8 @@ export default function VersionTimelineGraph() {
               <m.circle
                 cx={x} cy={fY}
                 r={isHov ? 5 : 3}
-                fill={isPlanned ? bgFill : "#D4A853"}
-                stroke="#D4A853"
+                fill={isPlanned ? bgFill : "#6aa84f"}
+                stroke="#6aa84f"
                 strokeWidth={isPlanned ? 1.5 : 2}
                 opacity={isPlanned ? 0.75 : 1}
                 initial={{ opacity: 0 }}
@@ -172,14 +172,14 @@ export default function VersionTimelineGraph() {
               />
 
               {/* Version labels */}
-              <text x={x} y={padT + chartH + 16} textAnchor="middle" fontSize={isPlanned ? 8 : 9} fontWeight={isHov ? 700 : 500} fontFamily="monospace" fill={isHov ? "#D4A853" : isPlanned ? (isDark ? "#555" : "#BBB") : (isDark ? "#666" : "#999")}>{`v${version.ver}`}</text>
+              <text x={x} y={padT + chartH + 16} textAnchor="middle" fontSize={isPlanned ? 8 : 9} fontWeight={isHov ? 700 : 500} fontFamily="monospace" fill={isHov ? "#6aa84f" : isPlanned ? (isDark ? "#555" : "#BBB") : (isDark ? "#666" : "#999")}>{`v${version.ver}`}</text>
               <text x={x} y={padT + chartH + 27} textAnchor="middle" fontSize={7} fill={isDark ? "#444" : "#BBB"}>{version.date}</text>
 
               {/* Status dot */}
               <circle
                 cx={x} cy={padT + chartH + 40}
                 r={isPlanned ? 2.5 : 3}
-                fill={isPlanned ? "none" : version.status === "latest" ? "#22C55E" : version.status === "public-alpha" ? "#60A5FA" : version.status === "production" ? "#D4A853" : (isDark ? "#555" : "#CCC")}
+                fill={isPlanned ? "none" : version.status === "latest" ? "#22C55E" : version.status === "public-alpha" ? "#60A5FA" : version.status === "production" ? "#6aa84f" : (isDark ? "#555" : "#CCC")}
                 stroke={isPlanned ? (isDark ? "#555" : "#CCC") : "none"}
                 strokeWidth={isPlanned ? 1 : 0}
                 strokeDasharray={isPlanned ? "2 2" : "0"}
@@ -189,9 +189,9 @@ export default function VersionTimelineGraph() {
               {isHov && (
                 <g>
                   <rect x={Math.max(5, Math.min(x - 65, svgW - 135))} y={Math.min(fY, tY) - 58} width={130} height={isPlanned ? 54 : 48} rx={6} fill={isDark ? "#333" : "#1A1A1A"} opacity={0.95} />
-                  <text x={Math.max(70, Math.min(x, svgW - 70))} y={Math.min(fY, tY) - 40} textAnchor="middle" fontSize={10} fontWeight={700} fill="#D4A853" fontFamily="monospace">{`v${version.ver} — ${version.name}`}</text>
+                  <text x={Math.max(70, Math.min(x, svgW - 70))} y={Math.min(fY, tY) - 40} textAnchor="middle" fontSize={10} fontWeight={700} fill="#6aa84f" fontFamily="monospace">{`v${version.ver} — ${version.name}`}</text>
                   <text x={Math.max(70, Math.min(x, svgW - 70))} y={Math.min(fY, tY) - 24} textAnchor="middle" fontSize={9} fill="#CCC">{`${version.scope} ${isEn ? "scope" : "ขอบเขต"} · ${version.verification.toLocaleString()} ${isEn ? "verified" : "ยืนยันแล้ว"}`}</text>
-                  {isPlanned && <text x={Math.max(70, Math.min(x, svgW - 70))} y={Math.min(fY, tY) - 10} textAnchor="middle" fontSize={8} fill="#D4A853" fontFamily="monospace">{isEn ? "⬡ planned" : "⬡ แผนงาน"}</text>}
+                  {isPlanned && <text x={Math.max(70, Math.min(x, svgW - 70))} y={Math.min(fY, tY) - 10} textAnchor="middle" fontSize={8} fill="#6aa84f" fontFamily="monospace">{isEn ? "⬡ planned" : "⬡ แผนงาน"}</text>}
                 </g>
               )}
             </g>

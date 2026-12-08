@@ -63,7 +63,7 @@ export default function PricingPage() {
   const waitlistHref = buildContactHref(language, "pricing:hosted-waitlist")
 
   return (
-    <div className="min-h-screen bg-warm-cream dark:bg-[#0D0D0D] transition-colors duration-300">
+    <div className="min-h-screen bg-warm-cream dark:bg-[#0e1611] transition-colors duration-300">
       <Navbar />
 
       <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8">
@@ -100,7 +100,7 @@ export default function PricingPage() {
               href={SOCIAL_LINKS.platformDocs}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-warm-amber px-5 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-warm-amber px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors"
             >
               {isTh ? "อ่าน Quickstart" : "Read the quickstart"}
               <ArrowRight size={14} />
@@ -156,7 +156,7 @@ export default function PricingPage() {
           </p>
           <Link
             href={contactHref}
-            className="inline-flex items-center gap-2 bg-warm-amber text-white px-8 py-3.5 rounded-xl text-sm font-semibold hover:bg-[#C49A48] transition-colors shadow-md"
+            className="inline-flex items-center gap-2 bg-warm-amber text-brand-ink px-8 py-3.5 rounded-xl text-sm font-semibold hover:bg-warm-amber/90 transition-colors shadow-md"
           >
             {isTh ? "คุยกับผู้ก่อตั้ง" : "Talk to the founder"}
             <ArrowRight size={16} />

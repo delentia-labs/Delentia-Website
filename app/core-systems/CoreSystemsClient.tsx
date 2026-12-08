@@ -13,7 +13,7 @@ const systems = {
       name: "Model choice and failover",
       stat: "a setting, not a roster",
       description: "You choose the model (local, OpenRouter or any OpenAI-compatible endpoint). A fast or slow path is picked per task, and a backup model can take over under data-exposure and budget guards. The planned seven-model HexaCore roster does not run.",
-      accent: "#D4A853",
+      accent: "#6aa84f",
       icon: Network,
     },
     {
@@ -43,7 +43,7 @@ const systems = {
       name: "การเลือกโมเดลและการสลับสำรอง",
       stat: "เป็นการตั้งค่า ไม่ใช่รายชื่อตายตัว",
       description: "คุณเลือกโมเดลเอง (ในเครื่อง OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI) ระบบเลือกเส้นทางเร็วหรือช้าต่องาน และโมเดลสำรองรับช่วงได้ภายใต้เงื่อนไขการเปิดเผยข้อมูลและงบ รายชื่อ HexaCore 7 โมเดลที่วางแผนไว้ไม่ได้ทำงานอยู่",
-      accent: "#D4A853",
+      accent: "#6aa84f",
       icon: Network,
     },
     {
@@ -173,7 +173,7 @@ export default function CoreSystemsClient() {
               : "Continue to architecture for the full system stack, pricing for commercial evaluation, or contact the team to map a real enterprise workflow."}
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/architecture" className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C49A48]">
+            <Link href="/architecture" className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-warm-amber/90">
               {isTh ? "ดู Architecture" : "View Architecture"}
               <ArrowRight className="h-4 w-4" />
             </Link>

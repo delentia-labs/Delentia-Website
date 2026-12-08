@@ -37,7 +37,7 @@ function NavbarShell({ locale }: { locale: "en" | "th" }) {
               <Link href={`${localePrefix}/docs`} className="text-[13px] font-medium text-warm-gray hover:text-warm-charcoal dark:text-warm-light-gray/85 dark:hover:text-white">{isThai ? "เอกสาร" : "Docs"}</Link>
             </div>
 
-            <div className="h-9 w-9 rounded-full border border-[#e6ddd0] bg-white/82 dark:border-border dark:bg-card/70" aria-hidden="true" />
+            <div className="h-9 w-9 rounded-full border border-[#dde3d8] bg-white/82 dark:border-border dark:bg-card/70" aria-hidden="true" />
           </div>
         </div>
       </nav>

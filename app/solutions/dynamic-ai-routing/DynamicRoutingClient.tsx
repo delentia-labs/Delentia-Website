@@ -78,7 +78,7 @@ export default function DynamicAIRoutingPage() {
 
       <section className="pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-250 mx-auto flex flex-col gap-3 sm:flex-row">
-          <Link href={`${localePrefix}/solutions/regional-ai`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors">
+          <Link href={`${localePrefix}/solutions/regional-ai`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors">
             {isTh ? "AI ระดับชาติและนโยบายที่เก็บข้อมูล" : "National AI and the data-residency policy"}
             <ArrowRight size={14} />
           </Link>

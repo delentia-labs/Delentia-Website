@@ -20,9 +20,9 @@ const protocols = [
     id: "jitna",
     href: "/protocols/jitna-rfc-001",
     icon: FileText,
-    color: "#D4A853",
-    bgLight: "rgba(212,168,83,0.1)",
-    bgDark: "rgba(212,168,83,0.12)",
+    color: "#6aa84f",
+    bgLight: "rgba(104,176,74,0.1)",
+    bgDark: "rgba(104,176,74,0.12)",
     titleEn: "JITNA RFC-001",
     titleTh: "JITNA RFC-001",
     tagEn: "Communication Protocol",
@@ -88,7 +88,7 @@ export default function ProtocolsPage() {
   const isEn = locale === "en"
 
   const bg = isDark ? "#141414" : "#ffffff"
-  const bg2 = isDark ? "#0D0D0D" : "#FAF6F0"
+  const bg2 = isDark ? "#0e1611" : "#f6f7f3"
   const cardBorder = isDark ? "#2A2A2A" : "#E8E3DC"
   const textPrimary = isDark ? "#E8E3DC" : "#1A1A1A"
   const textSecondary = isDark ? "#999" : "#4A4A4A"
@@ -187,7 +187,7 @@ export default function ProtocolsPage() {
           <div className="max-w-4xl mx-auto">
             <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               className="p-6 sm:p-8 rounded-2xl border flex flex-col md:flex-row items-center gap-6"
-              style={{ background: isDark ? "#1E1E1E" : "#FAF6F0", borderColor: cardBorder }}>
+              style={{ background: isDark ? "#1E1E1E" : "#f6f7f3", borderColor: cardBorder }}>
               <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
                 style={{ background: "rgba(196,116,91,0.1)" }}>
                 <BookOpen size={28} style={{ color: "#C4745B" }} />
@@ -207,7 +207,7 @@ export default function ProtocolsPage() {
         </section>
 
         {/* Protocol Cards */}
-        <section className="py-12 px-4" style={{ background: isDark ? "#1A1A1A" : "#FAF6F0" }}>
+        <section className="py-12 px-4" style={{ background: isDark ? "#1A1A1A" : "#f6f7f3" }}>
           <div className="max-w-4xl mx-auto">
             <div className="space-y-5">
               {protocols.map((protocol, i) => {

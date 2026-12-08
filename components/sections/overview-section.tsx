@@ -49,7 +49,7 @@ const deepDiveCards = [
     description: "An overview of model choice, Intent Loop, Analysearch, and Delta Memory.",
     descriptionTh: "ภาพรวมของการเลือกโมเดล, Intent Loop, Analysearch และ Delta Memory",
     href: "/core-systems",
-    color: "#D4A853",
+    color: "#6aa84f",
     bg: "#FEF3C7",
   },
   {
@@ -92,7 +92,7 @@ const PIPELINE = [
   },
   {
     Icon: Network,
-    color: "#D4A853",
+    color: "#6aa84f",
     badge: "JITNA",
     titleEn: "Smart Route",
     titleTh: "จัดเส้นทาง",
@@ -192,7 +192,7 @@ export default function OverviewSection({ locale }: OverviewSectionProps) {
                   >
                     {/* Gradient overlay — visible on hover */}
                     <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/pipeline:opacity-100" aria-hidden="true">
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,168,83,0.13),transparent_45%)]" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(104,176,74,0.13),transparent_45%)]" />
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.18),transparent_30%)]" />
                     </div>
                     {/* Step number badge — top-right */}

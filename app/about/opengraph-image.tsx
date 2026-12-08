@@ -28,7 +28,7 @@ export default function AboutOgImage() {
             width: 360,
             height: 360,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(212,168,83,0.15) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(104,176,74,0.15) 0%, transparent 70%)",
           }}
         />
         {/* Sage glow bottom right */}

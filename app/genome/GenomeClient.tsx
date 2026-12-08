@@ -11,7 +11,7 @@ import InteractiveGenomeExplorer from "@/components/diagrams/interactive-genome-
 
 const genomes = {
   en: [
-    { id: "G1", name: "Architect's Genome", color: "#D4A853", desc: "The master blueprint of the RCT Ecosystem. Defines the foundational knowledge scaffold — mapping every domain, concept, and relationship that the system understands. All other genomes derive their structure from G1.", link: "/genome/architect" },
+    { id: "G1", name: "Architect's Genome", color: "#6aa84f", desc: "The master blueprint of the RCT Ecosystem. Defines the foundational knowledge scaffold — mapping every domain, concept, and relationship that the system understands. All other genomes derive their structure from G1.", link: "/genome/architect" },
     { id: "G2", name: "RCT Codex Genome", color: "#89B4C8", desc: "The living knowledge base of Reverse Component Thinking methodology. Encodes the 41 proprietary algorithms, the FDIA equation, decision trees, and the full reasoning framework that powers RCT's intelligence layer.", link: "/genome/codex" },
     { id: "G3", name: "JITNA Genome", color: "#C4745B", desc: "Just-in-Time Neural Architecture — the dynamic routing engine. In the design it selects the model, algorithm tier and processing path for each task. What runs today: the model is a setting you choose, with a fast or slow path per task and backup models.", link: "/genome/jitna" },
     { id: "G4", name: "ARTENT Genome", color: "#7B9E87", desc: "The Personal Agent OS genome. Powers the Intent Omnibox (classify any input), Memory Timeline (persistent cross-session recall), and Sovereignty Vault (user-owned memory). Drives L1 Chatbot through L5 Evolution intelligence.", link: "/genome/artent" },
@@ -20,7 +20,7 @@ const genomes = {
     { id: "G7", name: "RCT-7 Genome", color: "#C4745B", desc: "The Mental OS and self-evolution genome. Runs the 7-state IntentLoop (IDLE → RECEIVE → PARSE → ROUTE → EXECUTE → VERIFY → ADAPT), feeds performance signals back to G1, and drives the continuous improvement cycle.", link: "/genome/rct-7" },
   ],
   th: [
-    { id: "G1", name: "Architect's Genome", color: "#D4A853", desc: "พิมพ์เขียวหลักของ RCT Ecosystem กำหนด Knowledge Scaffold พื้นฐาน — แมปทุก Domain, Concept และความสัมพันธ์ที่ระบบเข้าใจ Genomes อื่นทั้งหมดได้รับโครงสร้างจาก G1", link: "/genome/architect" },
+    { id: "G1", name: "Architect's Genome", color: "#6aa84f", desc: "พิมพ์เขียวหลักของ RCT Ecosystem กำหนด Knowledge Scaffold พื้นฐาน — แมปทุก Domain, Concept และความสัมพันธ์ที่ระบบเข้าใจ Genomes อื่นทั้งหมดได้รับโครงสร้างจาก G1", link: "/genome/architect" },
     { id: "G2", name: "RCT Codex Genome", color: "#89B4C8", desc: "ฐานความรู้ที่มีชีวิตของ Reverse Component Thinking เข้ารหัส 41 Algorithms, สมการ FDIA, Decision Trees และ Reasoning Framework ที่ขับเคลื่อน Intelligence Layer", link: "/genome/codex" },
     { id: "G3", name: "JITNA Genome", color: "#C4745B", desc: "Just-in-Time Neural Architecture — Routing Engine แบบ Dynamic เลือก LLM, Algorithm Tier และเส้นทางประมวลผลที่เหมาะสมที่สุดสำหรับทุก Task แบบ Real-time สมดุลความเร็ว ความแม่นยำ และต้นทุน", link: "/genome/jitna" },
     { id: "G4", name: "ARTENT Genome", color: "#7B9E87", desc: "Personal Agent OS Genome ขับเคลื่อน Intent Omnibox (จำแนก Input ทุกประเภท), Memory Timeline (จดจำข้ามเซสชัน) และ Sovereignty Vault (ความจำที่เจ้าของเป็นผู้ครอบครอง) สร้างระดับปัญญา L1 ถึง L5", link: "/genome/artent" },
@@ -94,7 +94,7 @@ export default function GenomePage() {
         <div className="space-y-5">
           {localGenomes.map((g, i) => (
             <m.div key={g.id} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="p-6 rounded-2xl border border-border bg-card hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(212,168,83,0.09)] hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-300">
+              className="p-6 rounded-2xl border border-border bg-card hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(104,176,74,0.09)] hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-300">
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold font-mono" style={{ backgroundColor: `${g.color}15`, color: g.color }}>{g.id}</span>
                 <h3 className="text-lg font-bold text-foreground">{g.name}</h3>
@@ -155,7 +155,7 @@ export default function GenomePage() {
         <div className="mx-auto max-w-3xl px-4 text-center space-y-6">
           <h2 className="text-3xl font-bold text-foreground">{isTh ? "สนใจระบบ 7 Genome?" : "Interested in the 7 Genome System?"}</h2>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-white font-medium text-sm hover:bg-[#C49A48] transition-colors">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-brand-ink font-medium text-sm hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ติดต่อเรา" : "Contact Us"} <ArrowRight size={16} />
             </Link>
             <Link href="/architecture" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-muted transition-colors">

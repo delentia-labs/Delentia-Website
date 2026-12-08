@@ -7,9 +7,9 @@
 
 :root {
   /* ═══ Brand Colors ═══ */
-  --rct-gold: #D4A853;
-  --rct-gold-light: #E8C97A;
-  --rct-gold-dark: #C49A48;
+  --rct-gold: var(--brand);
+  --rct-gold-light: var(--brand-soft);
+  --rct-gold-dark: var(--brand);
   
   --rct-sage: #7B9E87;
   --rct-sage-light: #A3C4AE;
@@ -27,7 +27,7 @@
   --rct-purple-light: #CFC4D9;
   --rct-purple-dark: #A798B8;
   
-  --rct-amber-bg: rgba(212, 168, 83, 0.06);
+  --rct-amber-bg: rgba(104,176,74, 0.06);
   --rct-sage-bg: rgba(123, 158, 135, 0.06);
   --rct-terra-bg: rgba(196, 116, 91, 0.06);
   --rct-blue-bg: rgba(137, 180, 200, 0.06);
@@ -51,7 +51,7 @@
   --rct-warm-border-hard: #E8E0D4;
   --rct-warm-taupe: #B0A898;
   --rct-warm-bronze: #8B7355;
-  --rct-warm-amber-hover: #C49A48;
+  --rct-warm-amber-hover: var(--brand-soft);
   --rct-warm-amber-active: #C09843;
   --rct-warm-amber-accent: #C5A572;
   --rct-warm-sage-hover: #6A8D76;
@@ -73,19 +73,19 @@
   --rct-tag-terracotta-text: #8B4A3A;
   
   /* ═══ Neutrals - Light Mode ═══ */
-  --rct-bg-primary: #F7F1EB;
-  --rct-bg-secondary: #F8F3ED;
+  --rct-bg-primary: #f6f7f3;
+  --rct-bg-secondary: #f1f4ee;
   --rct-bg-tertiary: #FFFFFF;
   --rct-bg-elevated: #FFFFFF;
   
-  --rct-text-primary: #1A1A1A;
+  --rct-text-primary: #141a15;
   --rct-text-secondary: #4A4A4A;
-  --rct-text-muted: #6B6B6B;
+  --rct-text-muted: #5b665c;
   --rct-text-disabled: #999999;
   
-  --rct-border-primary: #E6DDD2;
-  --rct-border-secondary: #D8CEBF;
-  --rct-border-focus: #D4A853;
+  --rct-border-primary: #dde3d8;
+  --rct-border-secondary: #cdd6c7;
+  --rct-border-focus: #2f6b1f;
   
   /* Input - Light Mode */
   --rct-input-bg: #FFFFFF;
@@ -179,31 +179,31 @@
   --rct-hero-grid-opacity: 0.082;
   --rct-hero-rail-opacity: 0.3;
   --rct-hero-node-opacity: 0.42;
-  --rct-hero-field-wash: radial-gradient(circle at 18% 24%, rgba(212, 168, 83, 0.22), transparent 34%), radial-gradient(circle at 76% 58%, rgba(123, 158, 135, 0.16), transparent 32%), linear-gradient(135deg, rgba(255,255,255,0.05), transparent 28%, rgba(212,168,83,0.045) 62%, transparent 100%);
-  --rct-hero-grid-lines: linear-gradient(to right, rgba(212,168,83,0.44) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,168,83,0.32) 1px, transparent 1px);
+  --rct-hero-field-wash: radial-gradient(circle at 18% 24%, rgba(104,176,74, 0.22), transparent 34%), radial-gradient(circle at 76% 58%, rgba(123, 158, 135, 0.16), transparent 32%), linear-gradient(135deg, rgba(255,255,255,0.05), transparent 28%, rgba(104,176,74,0.045) 62%, transparent 100%);
+  --rct-hero-grid-lines: linear-gradient(to right, rgba(104,176,74,0.44) 1px, transparent 1px), linear-gradient(to bottom, rgba(104,176,74,0.32) 1px, transparent 1px);
   --rct-hero-guide-rail: linear-gradient(to right, transparent, rgba(255,255,255,0.64), transparent);
-  --rct-hero-signal-trace: linear-gradient(to right, transparent, rgba(212,168,83,1), transparent);
+  --rct-hero-signal-trace: linear-gradient(to right, transparent, rgba(104,176,74,1), transparent);
   --rct-hero-vertical-guide: linear-gradient(to bottom, transparent, rgba(255,255,255,0.46), transparent);
   --rct-hero-horizontal-guide: linear-gradient(to right, transparent, rgba(123,158,135,0.72), transparent);
-  --rct-hero-anchor-shadow: 0 0 20px rgba(212,168,83,0.42);
+  --rct-hero-anchor-shadow: 0 0 20px rgba(104,176,74,0.42);
 
   --rct-global-field-opacity: 0.44;
   --rct-global-grid-opacity: 0.032;
   --rct-global-rail-opacity: 0.16;
   --rct-global-node-opacity: 0.18;
 
-  --rct-main-surface-base: linear-gradient(180deg, rgba(247,241,235,0.78) 0%, rgba(247,241,235,0.7) 100%);
-  --rct-main-surface-raised: linear-gradient(180deg, rgba(247,241,235,0.82) 0%, rgba(247,241,235,0.74) 100%);
-  --rct-main-surface-elevated: linear-gradient(180deg, rgba(249,244,238,0.86) 0%, rgba(247,241,235,0.78) 100%);
-  --rct-main-surface-settle: linear-gradient(180deg, rgba(247,241,235,0.88) 0%, rgba(246,239,232,0.8) 100%);
-  --rct-main-continuity-border: linear-gradient(90deg, transparent, rgba(212,168,83,0.1), transparent);
-  --rct-main-field-wash: radial-gradient(circle at 16% 16%, rgba(212,168,83,0.1), transparent 32%), radial-gradient(circle at 82% 58%, rgba(123,158,135,0.09), transparent 28%), linear-gradient(180deg, rgba(255,250,246,0.12), transparent 34%, rgba(212,168,83,0.02) 100%);
-  --rct-main-field-grid: linear-gradient(to right, rgba(212,168,83,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,168,83,0.12) 1px, transparent 1px);
+  --rct-main-surface-base: linear-gradient(180deg, rgba(246,247,243,0.78) 0%, rgba(246,247,243,0.7) 100%);
+  --rct-main-surface-raised: linear-gradient(180deg, rgba(246,247,243,0.82) 0%, rgba(246,247,243,0.74) 100%);
+  --rct-main-surface-elevated: linear-gradient(180deg, rgba(246,247,243,0.86) 0%, rgba(246,247,243,0.78) 100%);
+  --rct-main-surface-settle: linear-gradient(180deg, rgba(246,247,243,0.88) 0%, rgba(241,244,238,0.8) 100%);
+  --rct-main-continuity-border: linear-gradient(90deg, transparent, rgba(104,176,74,0.1), transparent);
+  --rct-main-field-wash: radial-gradient(circle at 16% 16%, rgba(104,176,74,0.1), transparent 32%), radial-gradient(circle at 82% 58%, rgba(123,158,135,0.09), transparent 28%), linear-gradient(180deg, rgba(255,250,246,0.12), transparent 34%, rgba(104,176,74,0.02) 100%);
+  --rct-main-field-grid: linear-gradient(to right, rgba(104,176,74,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(104,176,74,0.12) 1px, transparent 1px);
   --rct-main-field-rail: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
-  --rct-main-field-beam: linear-gradient(to right, transparent, rgba(212,168,83,0.24), transparent);
+  --rct-main-field-beam: linear-gradient(to right, transparent, rgba(104,176,74,0.24), transparent);
   --rct-main-field-guide-vertical: linear-gradient(to bottom, transparent, rgba(255,255,255,0.24), transparent);
   --rct-main-field-guide-horizontal: linear-gradient(to right, transparent, rgba(123,158,135,0.28), transparent);
-  --rct-main-field-node-shadow: 0 0 18px rgba(212,168,83,0.16);
+  --rct-main-field-node-shadow: 0 0 18px rgba(104,176,74,0.16);
   
   /* ═══ Z-Index Scale ═══ */
   --rct-z-base: 0;
@@ -230,10 +230,10 @@
 [data-theme="dark"],
 .dark {
   /* Neutrals - Dark Mode */
-  --rct-bg-primary: #1A1A1A;
-  --rct-bg-secondary: #151515;
-  --rct-bg-tertiary: #222222;
-  --rct-bg-elevated: #2A2A2A;
+  --rct-bg-primary: #0e1611;
+  --rct-bg-secondary: #111c15;
+  --rct-bg-tertiary: #142019;
+  --rct-bg-elevated: #1b2a21;
   
   --rct-dark-900: #0D0D0D;
   --rct-dark-800: #141414;
@@ -244,14 +244,14 @@
   --rct-dark-raised: #222222;
   --rct-dark-card: #252525;
   
-  --rct-text-primary: #E8E3DC;
-  --rct-text-secondary: #AAAAAA;  /* Contrast 5.2:1 ✅ */
-  --rct-text-muted: #888888;      /* Contrast 4.6:1 ✅ */
+  --rct-text-primary: #e4eedd;
+  --rct-text-secondary: #b9c8b4;  /* Contrast 5.2:1 ✅ */
+  --rct-text-muted: #93a88f;      /* Contrast 4.6:1 ✅ */
   --rct-text-disabled: #555555;
   
-  --rct-border-primary: #2A2A2A;
-  --rct-border-secondary: #333333;
-  --rct-border-focus: #E0B96A;
+  --rct-border-primary: #2b3f31;
+  --rct-border-secondary: #355040;
+  --rct-border-focus: #80c961;
   
   --rct-dark-border: #2A2A2A;
   --rct-dark-border-subtle: #333333;
@@ -266,7 +266,7 @@
   --rct-dark-input: #0F0F0F;
   
   /* Brand Color Backgrounds – Dark Mode */
-  --rct-amber-bg: rgba(212, 168, 83, 0.08);
+  --rct-amber-bg: rgba(104,176,74, 0.08);
   --rct-sage-bg: rgba(123, 158, 135, 0.08);
   --rct-terra-bg: rgba(196, 116, 91, 0.08);
   --rct-blue-bg: rgba(137, 180, 200, 0.08);
@@ -298,11 +298,11 @@
   --rct-hero-grid-opacity: 0.066;
   --rct-hero-rail-opacity: 0.26;
   --rct-hero-node-opacity: 0.34;
-  --rct-hero-field-wash: radial-gradient(circle at 18% 24%, rgba(212,168,83,0.16), transparent 34%), radial-gradient(circle at 76% 58%, rgba(123,158,135,0.12), transparent 30%), linear-gradient(135deg, rgba(255,255,255,0.03), transparent 32%, rgba(212,168,83,0.025) 66%, transparent 100%);
+  --rct-hero-field-wash: radial-gradient(circle at 18% 24%, rgba(104,176,74,0.16), transparent 34%), radial-gradient(circle at 76% 58%, rgba(123,158,135,0.12), transparent 30%), linear-gradient(135deg, rgba(255,255,255,0.03), transparent 32%, rgba(104,176,74,0.025) 66%, transparent 100%);
   --rct-hero-guide-rail: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
   --rct-hero-vertical-guide: linear-gradient(to bottom, transparent, rgba(255,255,255,0.34), transparent);
   --rct-hero-horizontal-guide: linear-gradient(to right, transparent, rgba(123,158,135,0.5), transparent);
-  --rct-hero-anchor-shadow: 0 0 18px rgba(212,168,83,0.3);
+  --rct-hero-anchor-shadow: 0 0 18px rgba(104,176,74,0.3);
 
   --rct-global-field-opacity: 0.38;
   --rct-global-grid-opacity: 0.026;
@@ -313,14 +313,14 @@
   --rct-main-surface-raised: linear-gradient(180deg, rgba(23,23,23,0.92) 0%, rgba(20,20,20,0.94) 100%);
   --rct-main-surface-elevated: linear-gradient(180deg, rgba(27,27,27,0.94) 0%, rgba(22,22,22,0.94) 100%);
   --rct-main-surface-settle: linear-gradient(180deg, rgba(25,23,20,0.95) 0%, rgba(18,18,18,0.96) 100%);
-  --rct-main-continuity-border: linear-gradient(90deg, transparent, rgba(212,168,83,0.18), transparent);
-  --rct-main-field-wash: radial-gradient(circle at 16% 16%, rgba(212,168,83,0.08), transparent 34%), radial-gradient(circle at 82% 58%, rgba(123,158,135,0.07), transparent 30%), linear-gradient(180deg, rgba(255,255,255,0.016), transparent 36%, rgba(212,168,83,0.016) 100%);
-  --rct-main-field-grid: linear-gradient(to right, rgba(212,168,83,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,168,83,0.12) 1px, transparent 1px);
+  --rct-main-continuity-border: linear-gradient(90deg, transparent, rgba(104,176,74,0.18), transparent);
+  --rct-main-field-wash: radial-gradient(circle at 16% 16%, rgba(104,176,74,0.08), transparent 34%), radial-gradient(circle at 82% 58%, rgba(123,158,135,0.07), transparent 30%), linear-gradient(180deg, rgba(255,255,255,0.016), transparent 36%, rgba(104,176,74,0.016) 100%);
+  --rct-main-field-grid: linear-gradient(to right, rgba(104,176,74,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(104,176,74,0.12) 1px, transparent 1px);
   --rct-main-field-rail: linear-gradient(to right, transparent, rgba(255,255,255,0.34), transparent);
-  --rct-main-field-beam: linear-gradient(to right, transparent, rgba(212,168,83,0.2), transparent);
+  --rct-main-field-beam: linear-gradient(to right, transparent, rgba(104,176,74,0.2), transparent);
   --rct-main-field-guide-vertical: linear-gradient(to bottom, transparent, rgba(255,255,255,0.18), transparent);
   --rct-main-field-guide-horizontal: linear-gradient(to right, transparent, rgba(123,158,135,0.24), transparent);
-  --rct-main-field-node-shadow: 0 0 16px rgba(212,168,83,0.16);
+  --rct-main-field-node-shadow: 0 0 16px rgba(104,176,74,0.16);
 }
 
 /* ═══════════════════════════════════════════════════════════════

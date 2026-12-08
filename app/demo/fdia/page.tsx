@@ -98,7 +98,7 @@ function calculateFDIA(data: number, intent: number, architect: number): FDIARes
 
   const breakdown = [
     { label: "Data Quality (D)", labelTh: "คุณภาพข้อมูล (D)", value: data, color: "#2DD4BF" },
-    { label: "Intent Clarity (I)", labelTh: "ความชัดเจนของ Intent (I)", value: intent, color: "#D4A853" },
+    { label: "Intent Clarity (I)", labelTh: "ความชัดเจนของ Intent (I)", value: intent, color: "#6aa84f" },
     { label: "Architect Oversight (A)", labelTh: "การกำกับดูแล Architect (A)", value: architect, color: "#C4745B" },
     { label: "Future Score (F)", labelTh: "คะแนน Future (F)", value: score, color: "#7B9E87" },
   ]
@@ -127,7 +127,7 @@ function AnimatedScore({ value, grade, isDark }: { value: number; grade: string;
     requestAnimationFrame(animate)
   }, [value])
 
-  const gradeColor = grade === "A+" ? "#7B9E87" : grade === "A" ? "#2DD4BF" : grade === "B" ? "#D4A853" : "#C4745B"
+  const gradeColor = grade === "A+" ? "#7B9E87" : grade === "A" ? "#2DD4BF" : grade === "B" ? "#6aa84f" : "#C4745B"
 
   return (
     <div className="flex items-end gap-3">
@@ -253,7 +253,7 @@ export default function FDIADemoPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6 border"
-              style={{ borderColor: "#D4A853", color: "#D4A853", background: "rgba(212,168,83,0.08)" }}
+              style={{ borderColor: "#6aa84f", color: "#6aa84f", background: "rgba(104,176,74,0.08)" }}
             >
               {isEn ? "Interactive Playground" : "ทดลองแบบอินเทอร์แอคทีฟ"}
             </m.div>
@@ -264,7 +264,7 @@ export default function FDIADemoPage() {
               className="text-4xl sm:text-5xl font-bold mb-6"
             >
               {isEn ? "FDIA Equation " : "ทดลอง "}
-              <span style={{ color: "#D4A853" }}>{isEn ? "Demo" : "สมการ FDIA"}</span>
+              <span style={{ color: "#6aa84f" }}>{isEn ? "Demo" : "สมการ FDIA"}</span>
             </m.h1>
             <m.p
               initial={{ opacity: 0, y: 20 }}
@@ -289,7 +289,7 @@ export default function FDIADemoPage() {
               <span className="text-xl text-muted-foreground">=</span>
               <span className="text-xl text-muted-foreground">(</span>
               <span className="text-3xl sm:text-4xl font-bold" style={{ color: "#2DD4BF" }}>D</span>
-              <sup className="text-lg font-bold -mt-4" style={{ color: "#D4A853" }}>I</sup>
+              <sup className="text-lg font-bold -mt-4" style={{ color: "#6aa84f" }}>I</sup>
               <span className="text-xl text-muted-foreground">)</span>
               <span className="text-xl text-muted-foreground">×</span>
               <span className="text-3xl sm:text-4xl font-bold" style={{ color: "#C4745B" }}>A</span>
@@ -321,8 +321,8 @@ export default function FDIADemoPage() {
                     onClick={() => loadPreset(i)}
                     className="p-3 rounded-xl border text-left transition-all duration-200"
                     style={{
-                      borderColor: activePreset === i ? "#D4A853" : (isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"),
-                      background: activePreset === i ? "rgba(212,168,83,0.1)" : (isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.01)"),
+                      borderColor: activePreset === i ? "#6aa84f" : (isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"),
+                      background: activePreset === i ? "rgba(104,176,74,0.1)" : (isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.01)"),
                     }}
                   >
                     <span className="text-2xl block mb-1">{p.icon}</span>
@@ -382,7 +382,7 @@ export default function FDIADemoPage() {
                   <div className="border-t" style={{ borderColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)" }} />
                   <FDIASlider
                     label="I — Intent Clarity" labelTh="I — ความชัดเจนของ Intent"
-                    icon="🎯" value={intent} onChange={setIntent} color="#D4A853"
+                    icon="🎯" value={intent} onChange={setIntent} color="#6aa84f"
                     description="How well-defined the user's intent is — acts as the exponent amplifier"
                     descriptionTh="Intent ที่ชัดเจนทำหน้าที่เป็นตัวยกกำลัง ยิ่งชัดเจนยิ่งขยายผลลัพธ์"
                     isEn={isEn} isDark={isDark}
@@ -523,7 +523,7 @@ export default function FDIADemoPage() {
                   descTh: "รากฐาน คือคุณภาพ ความสมบูรณ์ และความเกี่ยวข้องของข้อมูลทั้งหมดที่ป้อนเข้าระบบ AI",
                 },
                 {
-                  letter: "I", color: "#D4A853", icon: "🎯",
+                  letter: "I", color: "#6aa84f", icon: "🎯",
                   titleEn: "Intent", titleTh: "Intent (เจตนา)",
                   descEn: "The exponent — intent amplifies data exponentially. Clear intent makes good data great; vague intent wastes perfect data.",
                   descTh: "ตัวยกกำลัง Intent ขยายข้อมูลแบบทวีคูณ Intent ที่ชัดเจนทำให้ข้อมูลดีกลายเป็นยอดเยี่ยม",
@@ -565,7 +565,7 @@ export default function FDIADemoPage() {
               <Link
                 href={`${localePrefix}/protocols/fdia-equation`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all"
-                style={{ borderColor: "rgba(212,168,83,0.4)", color: "#D4A853" }}
+                style={{ borderColor: "rgba(104,176,74,0.4)", color: "#6aa84f" }}
               >
                 {isEn ? "Read Full FDIA Equation Docs" : "อ่านเอกสาร FDIA Equation เต็มรูปแบบ"}
                 <ArrowRight size={16} />

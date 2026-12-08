@@ -130,7 +130,7 @@ export default async function RCTDBvsVectorDBs() {
         </section>
 
         <section className="mx-auto max-w-4xl px-4 pb-20">
-          <Link href={`${localePrefix}/solutions/enterprise-ai-memory`} className="inline-flex items-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors">
+          <Link href={`${localePrefix}/solutions/enterprise-ai-memory`} className="inline-flex items-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors">
             {isTh ? "ดูหน่วยความจำของ agent โดยละเอียด" : "The agent memory in detail"}
             <ArrowRight className="w-4 h-4" />
           </Link>

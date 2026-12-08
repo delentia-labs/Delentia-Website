@@ -49,7 +49,7 @@ export default function FDIASection() {
         language === "en"
           ? "The ultimate outcome — the Future that is created and shaped by the entire FDIA pipeline."
           : "ผลลัพธ์สุดท้าย — Future ที่ถูกสร้างและกำหนดโดย FDIA Pipeline ทั้งหมด",
-      color: "#D4A853",
+      color: "#6aa84f",
       toneClass: "bg-amber-500/15 text-amber-500 border border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-400 dark:border-amber-500/40",
     },
     {
@@ -240,9 +240,9 @@ export default function FDIASection() {
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                     animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], x: [0, 5, 0] }}
                     transition={prefersReducedMotion ? undefined : { duration: 6.4, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
-                    className="group relative flex w-full flex-col overflow-hidden rounded-[30px] border border-warm-amber/25 bg-[linear-gradient(180deg,rgba(255,251,245,0.96),rgba(255,246,233,0.92))] p-5 text-left shadow-[0_20px_48px_rgba(212,168,83,0.18)] transition-[border-color,box-shadow,transform] dark:bg-[linear-gradient(180deg,rgba(38,30,20,0.96),rgba(28,23,18,0.94))]"
+                    className="group relative flex w-full flex-col overflow-hidden rounded-[30px] border border-warm-amber/25 bg-[linear-gradient(180deg,rgba(255,251,245,0.96),rgba(255,246,233,0.92))] p-5 text-left shadow-[0_20px_48px_rgba(104,176,74,0.18)] transition-[border-color,box-shadow,transform] dark:bg-[linear-gradient(180deg,rgba(38,30,20,0.96),rgba(28,23,18,0.94))]"
                   >
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(123,158,135,0.16),transparent_34%)] opacity-80" />
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(123,158,135,0.16),transparent_34%)] opacity-80" />
                     <div className="relative z-10">
                       <div className="flex items-center justify-between gap-3">
                         <div className="inline-flex items-center gap-2 rounded-full border border-warm-amber/25 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5910] dark:text-warm-amber dark:bg-black/12">
@@ -255,7 +255,7 @@ export default function FDIASection() {
                       </div>
 
                       <div className="mt-5 flex items-center justify-center">
-                        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-warm-amber/30 bg-[radial-gradient(circle,rgba(255,255,255,0.94),rgba(255,247,236,0.72))] shadow-[0_26px_54px_rgba(212,168,83,0.18)] dark:bg-[radial-gradient(circle,rgba(31,26,22,0.98),rgba(22,18,16,0.88))]">
+                        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-warm-amber/30 bg-[radial-gradient(circle,rgba(255,255,255,0.94),rgba(255,247,236,0.72))] shadow-[0_26px_54px_rgba(104,176,74,0.18)] dark:bg-[radial-gradient(circle,rgba(31,26,22,0.98),rgba(22,18,16,0.88))]">
                           <div className="absolute inset-[12%] rounded-full border border-warm-amber/18" />
                           <div className="absolute inset-[25%] rounded-full border border-warm-sage/20" />
                           <div className="font-mono text-[38px] font-bold tracking-[0.04em] text-foreground transition-transform duration-300 group-hover:scale-[1.04]">

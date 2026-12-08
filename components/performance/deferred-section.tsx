@@ -57,7 +57,7 @@ export function DeferredSection({
           aria-hidden="true"
           className={`relative overflow-hidden rounded-[28px] border border-border/60 bg-white/55 dark:bg-card/45 ${minHeightClassName}`}
         >
-          <div className="absolute inset-0 animate-pulse bg-[linear-gradient(135deg,rgba(255,255,255,0.58),rgba(247,241,235,0.2))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))]" />
+          <div className="absolute inset-0 animate-pulse bg-[linear-gradient(135deg,rgba(255,255,255,0.58),rgba(246,247,243,0.2))] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))]" />
         </div>
       )}
     </div>

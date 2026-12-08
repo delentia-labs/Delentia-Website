@@ -35,7 +35,7 @@ function PillarCard({ locale, pillar, index }: PillarCardProps) {
   const cardSpotlight = useCardSpotlight<HTMLAnchorElement>()
   const glowX = useSpring(82, { stiffness: 180, damping: 22, mass: 0.4 })
   const glowY = useSpring(16, { stiffness: 180, damping: 22, mass: 0.4 })
-  const glow = useMotionTemplate`radial-gradient(circle at ${glowX}% ${glowY}%, rgba(212,168,83,0.16), transparent 38%)`
+  const glow = useMotionTemplate`radial-gradient(circle at ${glowX}% ${glowY}%, rgba(104,176,74,0.16), transparent 38%)`
   const iconSurfaceStyle = {
     "--pillar-icon-bg": pillar.bg,
     "--pillar-icon-bg-dark": pillar.darkBg,
@@ -131,7 +131,7 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
         locale === "en"
           ? "A local model, any model on OpenRouter, or any OpenAI-compatible endpoint. The model is a setting, and the safety gate sits outside it."
           : "โมเดลในเครื่อง โมเดลใดก็ได้บน OpenRouter หรือ endpoint ที่เข้ากันได้กับ OpenAI โมเดลเป็นการตั้งค่า และด่านความปลอดภัยอยู่นอกโมเดล",
-      color: "#D4A853",
+      color: "#6aa84f",
       statClass: "text-[#8A6914] dark:text-warm-amber",
       bg: "#FEF3C7",
       darkBg: "#3D2E0A",
@@ -191,7 +191,7 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
         <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute -left-24 top-8 h-60 w-60 rounded-full" />
         <div className="homepage-ambient-orb homepage-ambient-orb--sage homepage-ambient-orb--slow absolute -right-20 bottom-6 h-72 w-72 rounded-full" />
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-[#fbf7f2]/42 to-transparent dark:from-white/6" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,241,235,0.22),transparent_24%,rgba(212,168,83,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_28%,rgba(212,168,83,0.028)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,247,243,0.22),transparent_24%,rgba(104,176,74,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_28%,rgba(104,176,74,0.028)_100%)]" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

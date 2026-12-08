@@ -134,7 +134,7 @@ export default function SignedAIPage() {
             href={SOCIAL_LINKS.platformGithub}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors"
           >
             {isTh ? "ดูโค้ดบน GitHub" : "See the code on GitHub"}
             <ArrowRight size={14} />

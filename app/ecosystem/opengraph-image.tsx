@@ -81,8 +81,8 @@ export default function Image() {
               <div
                 key={layer}
                 style={{
-                  background: idx === 0 ? "rgba(212,168,83,0.15)" : "rgba(255,255,255,0.03)",
-                  border: idx === 0 ? "1px solid #d4a853" : "1px solid rgba(255,255,255,0.08)",
+                  background: idx === 0 ? "rgba(104,176,74,0.15)" : "rgba(255,255,255,0.03)",
+                  border: idx === 0 ? "1px solid #6aa84f" : "1px solid rgba(255,255,255,0.08)",
                   borderRadius: 12,
                   padding: "12px 20px",
                   fontSize: 15,

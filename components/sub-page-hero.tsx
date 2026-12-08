@@ -19,7 +19,7 @@ interface SubPageHeroProps {
 }
 
 const tagColors: Record<string, { bg: string; text: string; border: string; darkBg: string }> = {
-  gold:       { bg: "#FEF3C7", text: "#D4A853", border: "#D4A853", darkBg: "#3A2E15" },
+  gold:       { bg: "#FEF3C7", text: "#6aa84f", border: "#6aa84f", darkBg: "#3A2E15" },
   terracotta: { bg: "#FEE2E2", text: "#C4745B", border: "#C4745B", darkBg: "#3A1E15" },
   sage:       { bg: "#D1FAE5", text: "#7B9E87", border: "#7B9E87", darkBg: "#1E3A25" },
   blue:       { bg: "#DBEAFE", text: "#89B4C8", border: "#89B4C8", darkBg: "#152A3A" },

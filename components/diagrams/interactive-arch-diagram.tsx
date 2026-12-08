@@ -56,9 +56,9 @@ const layersData: Record<"en" | "th", LayerItem[]> = {
 const colorMap: Record<number, { color: string; bg: string; darkBg: string }> = {
   10: { color: "#C4745B", bg: "#FEE2E2", darkBg: "#3A1E15" },
   9: { color: "#C4745B", bg: "#FEE2E2", darkBg: "#3A1E15" },
-  8: { color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15" },
-  7: { color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15" },
-  6: { color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15" },
+  8: { color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15" },
+  7: { color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15" },
+  6: { color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15" },
   5: { color: "#89B4C8", bg: "#DBEAFE", darkBg: "#152A3A" },
   4: { color: "#89B4C8", bg: "#DBEAFE", darkBg: "#152A3A" },
   3: { color: "#7B9E87", bg: "#D1FAE5", darkBg: "#1E3A25" },

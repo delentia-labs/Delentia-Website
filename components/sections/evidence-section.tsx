@@ -51,7 +51,7 @@ const evidenceCards = [
       "Context only. This survey says nothing about Delentia, which is an early, one-person open-source project with no customers yet.",
     relevanceTh:
       "เป็นบริบทเท่านั้น แบบสำรวจนี้ไม่ได้พูดถึง Delentia ซึ่งเป็นโปรเจกต์โอเพนซอร์สระยะเริ่มต้นที่พัฒนาโดยคนเดียวและยังไม่มีลูกค้า",
-    color: "#D4A853",
+    color: "#6aa84f",
     stat: "$1.5T",
     statLabelEn: "Survey figure",
     statLabelTh: "ตัวเลขจากแบบสำรวจ",
@@ -212,7 +212,7 @@ export default function EvidenceSection() {
                 className="main-page-reactive-card group relative flex h-full flex-col rounded-3xl border border-border bg-white/90 p-6 transition-[transform,border-color,box-shadow,background-color] duration-300 hover:border-warm-amber/30 hover:bg-white dark:bg-card/90 dark:hover:bg-card"
               >
                 <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,168,83,0.12),transparent_40%)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(104,176,74,0.12),transparent_40%)]" />
                 </div>
 
                 <div className="relative z-10 mb-5 flex items-start justify-between gap-4">

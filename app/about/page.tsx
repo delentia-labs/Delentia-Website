@@ -190,7 +190,7 @@ export default async function AboutPage() {
       label: isTh ? "Operating pillar" : "Operating pillar",
       footer: isTh ? "ดู logic การบีบอัดเชิง runtime" : "Inspect runtime compression logic",
       iconSrc: pixelIcons.formula,
-      color: "#D4A853",
+      color: "#6aa84f",
       bg: "#FEF3C7",
     },
   ]
@@ -204,7 +204,7 @@ export default async function AboutPage() {
       label: isTh ? "Systems origin" : "Systems origin",
       footer: isTh ? "ต้นทางของ systems discipline" : "Origin of systems discipline",
       iconSrc: pixelIcons.target,
-      color: "#D4A853",
+      color: "#6aa84f",
       bg: "#FEF3C7",
     },
     {
@@ -360,7 +360,7 @@ export default async function AboutPage() {
       label: isTh ? "Trust lane" : "Trust lane",
       footer: isTh ? "วาง narrative สำหรับสื่อและ publication" : "Shape the narrative for media and publication",
       iconSrc: pixelIcons.document,
-      color: "#D4A853",
+      color: "#6aa84f",
       bg: "#FEF3C7",
     },
   ]
@@ -382,7 +382,7 @@ export default async function AboutPage() {
 
   const shockItems = [
     { label: "Language Paradox", title: isTh ? "ข้อจำกัดด้านภาษา กลายเป็น protocol สากล" : "Language constraint turned into a universal protocol", value: isTh ? "ไม่ได้ใช้ภาษาอังกฤษเป็นหลัก — แต่สร้างภาษา Intent สากล (JITNA)" : "Doesn't primarily use English — yet created a universal intent language (JITNA)", iconSrc: pixelIcons.jitna, color: "#7B9E87", bg: "#D1FAE5", footer: isTh ? "เปลี่ยนข้อจำกัดด้านภาษาเป็น protocol" : "Turns language constraint into protocol" },
-    { label: "Resource Paradox", title: isTh ? "ทรัพยากรน้อย แต่ discipline สูง" : "Low-resource conditions, high execution discipline", value: isTh ? "สร้าง AI-grade System ผ่านมือถือ Android เครื่องเดียว" : "Built an AI-grade system through a single Android mobile phone", iconSrc: pixelIcons.brain, color: "#D4A853", bg: "#FEF3C7", footer: isTh ? "เปลี่ยนข้อจำกัดทรัพยากรเป็น discipline" : "Turns resource limits into discipline" },
+    { label: "Resource Paradox", title: isTh ? "ทรัพยากรน้อย แต่ discipline สูง" : "Low-resource conditions, high execution discipline", value: isTh ? "สร้าง AI-grade System ผ่านมือถือ Android เครื่องเดียว" : "Built an AI-grade system through a single Android mobile phone", iconSrc: pixelIcons.brain, color: "#6aa84f", bg: "#FEF3C7", footer: isTh ? "เปลี่ยนข้อจำกัดทรัพยากรเป็น discipline" : "Turns resource limits into discipline" },
     { label: "Constitution Shift", title: isTh ? "จากผู้ใช้ AI สู่ผู้ออกแบบกรอบของมัน" : "From AI user to framework author", value: isTh ? "จากผู้ใช้ AI → ผู้กำหนดกรอบ Constitutional AI ของตนเอง" : "From AI user to defining an original Constitutional AI framework", iconSrc: pixelIcons.shield, color: "#89B4C8", bg: "#DBEAFE", footer: isTh ? "จากผู้ใช้สู่ผู้ออกแบบกรอบ" : "Moves from user to framework author" },
     { label: "Scale Achievement", title: isTh ? "ระบบโตจาก narrative สู่ evidence ที่แยกชั้นชัดขึ้น" : "Scale is moving from narrative into clearly separated evidence", value: isTh ? `public SDK ตอนนี้ยืนยันได้ ${SITE_PUBLIC_SDK_TESTS.toLocaleString()} tests ขณะที่ enterprise runtime footprint ${SITE_MICROSERVICE_COUNT} components และ ${SITE_TEST_COUNT.toLocaleString()} tests ถูกจัดเป็น private snapshot พร้อม benchmark notes ที่แยก scope` : `The public SDK now verifies ${SITE_PUBLIC_SDK_TESTS.toLocaleString()} tests, while the ${SITE_MICROSERVICE_COUNT}-component runtime and ${SITE_TEST_COUNT.toLocaleString()} enterprise tests are framed as a private snapshot with separately scoped benchmark notes.`, iconSrc: pixelIcons.chart, color: "#C4745B", bg: "#FEE2E2", footer: isTh ? "จาก claim ปนกัน ไปสู่ evidence lanes" : "Moves from blended claims into evidence lanes" },
   ]
@@ -453,7 +453,7 @@ export default async function AboutPage() {
 
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative mx-auto max-w-7xl px-4 py-14 md:py-20">
-        <div className="relative overflow-hidden rounded-[36px] border border-[#e6ddd0] bg-linear-to-b from-[#fffaf6] via-white to-[#fbf7f1] px-6 py-10 shadow-[0_18px_50px_rgba(84,61,31,0.08)] md:px-10 md:py-14 dark:border-border/70 dark:from-card dark:via-card dark:to-background">
+        <div className="relative overflow-hidden rounded-[36px] border border-[#dde3d8] bg-linear-to-b from-[#fffaf6] via-white to-[#fbf7f1] px-6 py-10 shadow-[0_18px_50px_rgba(84,61,31,0.08)] md:px-10 md:py-14 dark:border-border/70 dark:from-card dark:via-card dark:to-background">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/35 to-transparent opacity-80" />
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-warm-amber/30 bg-warm-amber/10 px-4 py-1.5 text-sm font-medium text-warm-amber">
@@ -497,7 +497,7 @@ export default async function AboutPage() {
 
       {/* ── Stats Bar ────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-6 md:py-8">
-        <div className="rounded-4xl border border-[#e6ddd0] bg-white p-4 shadow-[0_16px_38px_rgba(84,61,31,0.05)] dark:border-border/70 dark:bg-card/90 md:p-6">
+        <div className="rounded-4xl border border-[#dde3d8] bg-white p-4 shadow-[0_16px_38px_rgba(84,61,31,0.05)] dark:border-border/70 dark:bg-card/90 md:p-6">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
             {stats.map((s, index) => (
               <div key={s.label} className={`rounded-3xl border border-[#eee2d6] bg-[#fffaf6] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:border-border/70 dark:bg-background/30 ${index === stats.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
@@ -566,15 +566,15 @@ export default async function AboutPage() {
               {journeyPhases.map((phase, i) => (
                 <div key={i} className="grid gap-4 md:grid-cols-[92px_minmax(0,1fr)] md:gap-6">
                   <div className="relative hidden md:flex md:flex-col md:items-center">
-                    <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-[22px] border border-[#e6ddd0] bg-white text-2xl shadow-[0_10px_24px_rgba(84,61,31,0.06)] dark:border-border/70 dark:bg-background/50">
+                    <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-[22px] border border-[#dde3d8] bg-white text-2xl shadow-[0_10px_24px_rgba(84,61,31,0.06)] dark:border-border/70 dark:bg-background/50">
                       {phase.icon}
                     </div>
                     {i < journeyPhases.length - 1 ? <div className="mt-3 w-px flex-1 bg-linear-to-b from-warm-amber via-orange-300 to-warm-sage" /> : null}
                   </div>
 
-                  <div className="group overflow-hidden rounded-[28px] border border-[#e6ddd0] bg-white p-5 shadow-[0_12px_28px_rgba(84,61,31,0.04)] transition hover:border-warm-amber/40 hover:shadow-[0_18px_38px_rgba(84,61,31,0.07)] dark:border-border/70 dark:bg-card/90 md:p-6">
+                  <div className="group overflow-hidden rounded-[28px] border border-[#dde3d8] bg-white p-5 shadow-[0_12px_28px_rgba(84,61,31,0.04)] transition hover:border-warm-amber/40 hover:shadow-[0_18px_38px_rgba(84,61,31,0.07)] dark:border-border/70 dark:bg-card/90 md:p-6">
                     <div className="flex items-start gap-4 md:hidden">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border border-[#e6ddd0] bg-[#fffaf6] text-2xl shadow-[0_8px_18px_rgba(84,61,31,0.05)] dark:border-border/70 dark:bg-background/50">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border border-[#dde3d8] bg-[#fffaf6] text-2xl shadow-[0_8px_18px_rgba(84,61,31,0.05)] dark:border-border/70 dark:bg-background/50">
                         {phase.icon}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -626,7 +626,7 @@ export default async function AboutPage() {
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {genomeBands.map((band) => (
-              <div key={band.title} className="group relative overflow-hidden rounded-[28px] border border-[#e6ddd0] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90">
+              <div key={band.title} className="group relative overflow-hidden rounded-[28px] border border-[#dde3d8] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-warm-amber">{band.label}</div>
                 <h3 className="mt-3 text-2xl font-bold leading-tight text-foreground transition group-hover:text-warm-amber">{band.title}</h3>
@@ -653,7 +653,7 @@ export default async function AboutPage() {
       {/* ── Core Values ──────────────────────────────────────── */}
       <section className="relative py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="relative overflow-hidden rounded-[36px] border border-[#e6ddd0] bg-white/78 px-6 py-10 shadow-[0_20px_52px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/85 md:px-8 md:py-12">
+          <div className="relative overflow-hidden rounded-[36px] border border-[#dde3d8] bg-white/78 px-6 py-10 shadow-[0_20px_52px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/85 md:px-8 md:py-12">
             <div className="homepage-ambient-layer absolute inset-0 opacity-90">
               <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute -left-20 top-10 h-56 w-56 rounded-full" />
               <div className="homepage-ambient-orb homepage-ambient-orb--terra absolute left-1/3 top-1/2 h-48 w-48 rounded-full" />
@@ -744,7 +744,7 @@ export default async function AboutPage() {
           </div>
           <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
             {timelineItems.map((item) => (
-              <div key={item.title} className="main-page-reactive-card group relative overflow-hidden rounded-[28px] border border-[#e6ddd0] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90">
+              <div key={item.title} className="main-page-reactive-card group relative overflow-hidden rounded-[28px] border border-[#dde3d8] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
                 <div
                   className={[
@@ -783,7 +783,7 @@ export default async function AboutPage() {
       {/* ── Architect Profile ────────────────────────────────── */}
       <section className="relative mx-auto max-w-7xl px-4 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="relative overflow-hidden rounded-[38px] border border-[#e6ddd0] bg-white/82 px-6 py-8 shadow-[0_20px_56px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/86 md:px-8 md:py-10">
+          <div className="relative overflow-hidden rounded-[38px] border border-[#dde3d8] bg-white/82 px-6 py-8 shadow-[0_20px_56px_rgba(84,61,31,0.07)] backdrop-blur-[2px] dark:border-border/70 dark:bg-card/86 md:px-8 md:py-10">
             <div className="homepage-ambient-layer absolute inset-0 opacity-95">
               <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute left-0 top-0 h-72 w-72 rounded-full" />
               <div className="homepage-ambient-orb homepage-ambient-orb--blue absolute right-0 top-12 h-72 w-72 rounded-full" />
@@ -794,7 +794,7 @@ export default async function AboutPage() {
             <div className="relative space-y-8">
               <div className="grid items-center gap-8 xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
                 <div className="rounded-4xl border border-[#eadfce] bg-white/94 p-8 text-center shadow-[0_14px_36px_rgba(84,61,31,0.045)] dark:border-border/70 dark:bg-card/92">
-                  <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-warm-amber/35 bg-linear-to-br from-warm-amber/30 via-white to-warm-sage/22 text-4xl shadow-[0_10px_24px_rgba(212,168,83,0.14)]">
+                  <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-warm-amber/35 bg-linear-to-br from-warm-amber/30 via-white to-warm-sage/22 text-4xl shadow-[0_10px_24px_rgba(104,176,74,0.14)]">
                     🏗️
                   </div>
                   <div className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-warm-amber">The Architect</div>

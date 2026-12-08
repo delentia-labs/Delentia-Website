@@ -1,0 +1,20 @@
+Copyright (c) 2025-2026 Ittirit Saengow and Delentia Labs. All rights reserved.
+
+This repository holds the source of the delentia.com website. It is public so that anyone can
+see how the site is built and check what it claims. Being public does not license it.
+
+Without written permission you may not copy, redistribute or host this website, its text,
+images, illustrations, logo, or design, in whole or in part, except as the law allows
+(for example quoting for review, research or news with attribution).
+
+You may:
+  * read the source and link to it;
+  * open issues and pull requests to this repository (by contributing you agree that your
+    contribution may be used in the site under these terms).
+
+The Delentia software itself (https://github.com/delentia-labs/Delentia-OS) is licensed under
+the Apache License 2.0; that license does not extend to this website. The names "Delentia",
+"JITNA", "FDIA", "RCT-7" and the logo are covered by
+https://github.com/delentia-labs/Delentia-OS/blob/main/TRADEMARKS.md
+
+Third-party packages listed in package.json keep their own licenses.

@@ -36,62 +36,42 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
 
   const toggleSection = (title: string) => setOpenSections(prev => ({ ...prev, [title]: !prev[title] }))
 
+  // The footer follows the five groups of the main menu. Older pages are still served; they are just not listed here.
   const footerLinks = {
-    [isTh ? "โซลูชัน" : "Solutions"]: [
-      { label: isTh ? "โซลูชันทั้งหมด" : "All Solutions", href: "/solutions" },
-      { label: isTh ? "ป้องกัน Hallucination" : "Hallucination Prevention", href: "/solutions/ai-hallucination-prevention" },
-      { label: "Enterprise AI Memory", href: "/solutions/enterprise-ai-memory" },
-      { label: "Dynamic AI Routing", href: "/solutions/dynamic-ai-routing" },
-    ],
-    [isTh ? "ผลิตภัณฑ์" : "Products"]: [
-      { label: "Delentia Platform", href: "/products/delentia-platform" },
-      { label: "DelentiaAI", href: "/products/delentia-ai" },
-      { label: "SignedAI", href: "/products/signed-ai" },
+    [isTh ? "ผลิตภัณฑ์" : "Product"]: [
+      { label: "Delentia OS", href: "/products" },
+      { label: isTh ? "ดาวน์โหลด" : "Download", href: "/downloads" },
       { label: isTh ? "ราคา" : "Pricing", href: "/pricing" },
+      { label: isTh ? "ลองด่านในเบราว์เซอร์" : "Try the gate in your browser", href: "/demo/fdia" },
     ],
-    [isTh ? "เทคโนโลยี" : "Technology"]: [
-      { label: isTh ? "ระบบหลัก" : "Core Systems", href: "/core-systems" },
+    [isTh ? "ทำงานอย่างไร" : "How it works"]: [
+      { label: isTh ? "FDIA: ใครเป็นผู้ตัดสิน" : "FDIA: who decides", href: "/technology/constitutional-ai" },
+      { label: isTh ? "การคิดแบบ RCT-7" : "RCT-7 thinking", href: "/technology/rct-7" },
+      { label: isTh ? "แพ็กเก็ตลงนาม JITNA" : "JITNA signed packets", href: "/technology/jitna" },
+      { label: isTh ? "41 อัลกอริทึม" : "41 algorithms", href: "/algorithms" },
       { label: isTh ? "สถาปัตยกรรม" : "Architecture", href: "/architecture" },
-      { label: "JITNA Protocol", href: "/technology/jitna" },
-      { label: "RCT-7 Mental OS", href: "/technology/rct-7" },
-      { label: isTh ? "Constitutional AI" : "Constitutional AI", href: "/technology/constitutional-ai" },
-      { label: isTh ? "Open SDK (Apache 2.0)" : "Open SDK (Apache 2.0)", href: SOCIAL_LINKS.platformGithub, external: true },
-      { label: isTh ? "SDK Documentation" : "SDK Documentation", href: SOCIAL_LINKS.platformDocs, external: true },
     ],
-    [isTh ? "ทรัพยากร" : "Resources"]: [
+    [isTh ? "ความปลอดภัยและหลักฐาน" : "Security & evidence"]: [
+      { label: isTh ? "อะไรวัดแล้ว อะไรยังไม่ได้วัด" : "What is measured, what is not", href: "/benchmark" },
+      { label: isTh ? "เราตรวจข้อความที่อ้างอย่างไร" : "How claims are checked", href: "/methodology" },
+      { label: isTh ? "การแก้ไขข้อมูล" : "Corrections", href: "/corrections" },
+      { label: isTh ? "ผลเทสต์สาธารณะ" : "Public test checkpoint", href: "/benchmark-summary" },
+    ],
+    [isTh ? "เอกสาร" : "Docs"]: [
+      { label: isTh ? "เอกสาร" : "Documentation", href: SOCIAL_LINKS.platformDocs, external: true },
       { label: "Whitepaper", href: "/whitepaper" },
+      { label: isTh ? "บันทึกการเปลี่ยนแปลง" : "Changelog", href: "/changelog" },
+      { label: isTh ? "แผนงาน" : "Roadmap", href: "/roadmap" },
       { label: isTh ? "บทความ" : "Blog", href: "/blog" },
-      { label: isTh ? "แผนงาน" : "Roadmap", href: "/roadmap", badge: "NEW" as const },
-      { label: isTh ? "Benchmark" : "Benchmark Summary", href: "/benchmark-summary" },
-      { label: isTh ? "งานวิจัย" : "Research", href: "/research" },
-      { label: isTh ? "บันทึกการเปลี่ยนแปลง" : "Changelog", href: "/changelog", badge: "NEW" as const },
-      { label: isTh ? "Ecosystem Registry" : "Ecosystem Registry", href: "/ecosystem", badge: "NEW" as const },
-      { label: isTh ? "คลัง AI Models" : "AI Models Hub", href: "/models", badge: "NEW" as const },
-      { label: isTh ? "แพ็กเกจนักพัฒนา" : "Packages Hub", href: "/packages", badge: "NEW" as const },
-      { label: isTh ? "Playground & Sandbox" : "Playground & Sandbox", href: "/playground", badge: "NEW" as const },
-      {
-        label: isTh ? "NotebookLM Architecture Guide" : "NotebookLM Architecture Guide",
-        href: "https://notebooklm.google.com/notebook/094c48f4-0f95-4c59-9962-55ef8a7e3199?authuser=1",
-        external: true,
-        badge: "NEW" as const,
-        icon: (
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="w-3.5 h-3.5 shrink-0">
-            <rect x="3" y="1" width="10" height="14" rx="1.5" fill="#E8B84B" fillOpacity="0.9" />
-            <rect x="2" y="2.5" width="3" height="11" rx="1" fill="#C4922A" />
-            <path d="M7 5.5h4.5M7 8h4.5M7 10.5h3" stroke="white" strokeWidth="1.2" strokeLinecap="round" />
-            <circle cx="13" cy="3" r="2.5" fill="#4285F4" />
-            <path d="M13 1.5v3M11.5 3h3" stroke="white" strokeWidth="0.9" strokeLinecap="round" />
-          </svg>
-        ),
-      },
+      { label: isTh ? "โค้ดบน GitHub (Apache 2.0)" : "Source on GitHub (Apache 2.0)", href: SOCIAL_LINKS.platformGithub, external: true },
     ],
-    [isTh ? "บริษัท" : "Company"]: [
-      { label: isTh ? "เกี่ยวกับเรา" : "About Us", href: "/about" },
-      { label: isTh ? "ติดต่อเรา" : "Contact", href: "/contact" },
-      { label: "FAQ", href: "/faq" },
+    [isTh ? "เกี่ยวกับเรา" : "Company"]: [
+      { label: isTh ? "เกี่ยวกับ" : "About", href: "/about" },
+      { label: isTh ? "ติดต่อ" : "Contact", href: "/contact" },
+      { label: isTh ? "คำถามที่พบบ่อย" : "FAQ", href: "/faq" },
       { label: "__div1__", href: "", divider: true as const },
       { label: "GitHub (delentia-labs)", href: SOCIAL_LINKS.github, external: true },
-      { label: isTh ? "GitHub Discussions" : "GitHub Discussions", href: "https://github.com/orgs/delentia-labs/discussions", external: true, badge: "LIVE" as const },
+      { label: "GitHub Discussions", href: "https://github.com/orgs/delentia-labs/discussions", external: true },
       { label: "__div2__", href: "", divider: true as const },
       { label: isTh ? "นโยบายความเป็นส่วนตัว" : "Privacy Policy", href: "/privacy" },
       { label: isTh ? "ข้อกำหนด" : "Terms", href: "/terms" },
@@ -249,13 +229,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
-                                {"icon" in link && link.icon ? link.icon : null}
                                 {link.label}
-                                {"badge" in link && link.badge ? (
-                                  <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                    {link.badge}
-                                  </span>
-                                ) : null}
                               </a>
                             ) : (
                               <Link
@@ -263,11 +237,6 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                                 className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
                                 {link.label}
-                                {"badge" in link && link.badge ? (
-                                  <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                    {link.badge}
-                                  </span>
-                                ) : null}
                               </Link>
                             )}
                           </li>
@@ -293,13 +262,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
-                            {"icon" in link && link.icon ? link.icon : null}
                             {link.label}
-                            {"badge" in link && link.badge ? (
-                              <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                {link.badge}
-                              </span>
-                            ) : null}
                           </a>
                         ) : (
                           <Link
@@ -307,11 +270,6 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                             className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
                             {link.label}
-                            {"badge" in link && link.badge ? (
-                              <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                {link.badge}
-                              </span>
-                            ) : null}
                           </Link>
                         )}
                       </li>

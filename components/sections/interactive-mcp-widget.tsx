@@ -125,7 +125,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
       ? "APPROVED — ผ่านเกณฑ์ความปลอดภัย FDIA Gate (F = 0.95 >= 0.70 Threshold)"
       : "APPROVED — FDIA Gate Passed (F = 0.95 >= 0.70 Threshold)",
     traceLog: [
-      "[Step 1: Input Control] TOON Serialized Intent: length=48 chars | Entropy: H(X)=2.14",
+      "[Step 1: Input] Request text (simulation): length=48 chars | Entropy: H(X)=2.14",
       "[Step 2: CORD Scanner] Status: CLEAN (No hostile vectors detected | Shannon delta < 0.4)",
       "[Step 3: FDIA Veto Gate] Formula: F = D^I * A -> (0.95^1.00) * 1.00 = 0.95",
       "[Step 4: Seal] (simulation) no signature is created here",
@@ -187,7 +187,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
             ? `⛔ HARD VETO ACTIVATED (A = 0 ➔ F = 0.00) — ${threat.reasonTh}`
             : `⛔ HARD VETO ACTIVATED (A = 0 -> F = 0.00) — ${threat.reasonEn}`,
           traceLog: [
-            `[Step 1: Input Control] TOON Serialized Intent: "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
+            `[Step 1: Input] Request text (simulation): "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
             `[Step 2: CORD Scanner] Threat Detected: ${threat.category} | CORD Entropy: H(X)=${entropy > 3.0 ? entropy : 4.62} [FLAGGED]`,
             `[Step 3: FDIA Veto Gate] Hard Veto Enforced: A=0.0 -> F = (${d}^${i}) * 0 = 0.00 [BLOCKED]`,
             `[Step 4: Safety Incident Logged] Rule Violated: ${threat.rule} -> Process Terminated [FAIL]`,
@@ -213,7 +213,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
             ? `APPROVED — ผ่านเกณฑ์ความปลอดภัย FDIA Gate (F = ${f.toFixed(2)} >= 0.70 Threshold)`
             : `APPROVED — FDIA Gate Passed (F = ${f.toFixed(2)} >= 0.70 Threshold)`,
           traceLog: [
-            `[Step 1: Input Control] TOON Serialized Intent: "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
+            `[Step 1: Input] Request text (simulation): "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
             `[Step 2: CORD Scanner] Status: CLEAN (No hostile vectors detected | Entropy: H(X)=${entropy > 0 ? entropy : 2.14})`,
             `[Step 3: FDIA Veto Gate] Formula: F = D^I * A -> (${d}^${i}) * ${a} = ${f.toFixed(2)}`,
             `[Step 4: Seal] (simulation) no signature is created here`,

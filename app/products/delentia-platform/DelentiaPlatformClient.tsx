@@ -15,8 +15,8 @@ const features = [
   {
     iconSrc: pixelIcons.brain, color: "#6aa84f",
     titleEn: "Intent Loop Engine", titleTh: "Intent Loop Engine",
-    descEn: "Warm recall <50ms. 7-state pipeline: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY. Every inference has a constitutional score before dispatch.",
-    descTh: "Warm Recall <50ms. Pipeline 7 State: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY — ทุก Inference มีคะแนน Constitutional ก่อน Dispatch",
+    descEn: "A checked answer can be re-used without a model call. 7-state pipeline: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY. Every inference has a constitutional score before dispatch.",
+    descTh: "คำตอบที่ตรวจแล้วใช้ซ้ำได้โดยไม่ต้องเรียกโมเดล Pipeline 7 State: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY — ทุก Inference มีคะแนน Constitutional ก่อน Dispatch",
   },
   {
     iconSrc: pixelIcons.formula, color: "#7B9E87",

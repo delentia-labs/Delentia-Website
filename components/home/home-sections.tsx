@@ -143,12 +143,17 @@ export function FinalSection({ locale }: P) {
           </a>
           <a className={`sg-btn ${th(locale)}`} href={DEMO_URL} target="_blank" rel="noopener noreferrer">{t.demo}</a>
         </div>
-        <div className="sg-seal" aria-hidden="true">
-          <i>
+        {/* where the page's signature ends: the pen writes these words last (Round 120K) */}
+        <p className={`sg-end ${th(locale)}`} data-thread-end>
+          <span className="sg-end-seal" aria-hidden="true">
             <svg viewBox="0 0 40 40"><rect x="9" y="18" width="22" height="14" rx="1.5" fill="#0e1611" /><rect x="9" y="23" width="22" height="3.5" fill="#80c961" /><circle cx="16" cy="13" r="3.6" fill="none" stroke="#0e1611" strokeWidth="2.4" /><circle cx="24" cy="13" r="3.6" fill="none" stroke="#0e1611" strokeWidth="2.4" /></svg>
-          </i>
-          <span className={th(locale)}>{t.signed}</span>
-        </div>
+          </span>
+          <span className="sg-end-words" data-end-words>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("open-waitlist"))}>{t.endRegister}</button>
+            <span className="or"> {t.endOr} </span>
+            <a href={DOWNLOAD_URL}>{t.endDownload}</a>
+          </span>
+        </p>
       </div>
     </section>
   )

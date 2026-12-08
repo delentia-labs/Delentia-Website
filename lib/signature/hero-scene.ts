@@ -8,6 +8,9 @@
 import * as THREE from "three"
 
 export type HeroTexts = { run: string; never: string; ask: string }
+import { HERO_LAYOUT_EVENT, HERO_SIGNED_EVENT } from "./hero-scene-events"
+import { PEN } from "./pen-spec"
+export { HERO_SIGNED_EVENT }
 export type HeroScene = { rebuild: (texts: HeroTexts) => void; replay: () => void; destroy: () => void }
 
 const C = { leaf: 0x80c961, fern: 0x519037, rust: 0xd9785a, text: 0xe4eedd }
@@ -15,7 +18,9 @@ const CSS: Record<string, string> = { run: "#80c961", never: "#d9785a", ask: "#e
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-const easeOutBack = (t: number) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2)
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+// a DOM write only when the value changes: an unchanged write still makes the browser restyle
+const setData = (el: HTMLElement, k: string, v: string) => { if (el.dataset[k] !== v) el.dataset[k] = v }
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 // story time in seconds; the clock stops at waitEnd until someone signs
 const TL = { chips: 0.15, draw: [0.2, 2.7] as const, token: [2.7, 4.7] as const, waitEnd: 5.0, sign: 1.5, seal: [0.25, 0.8] as const, autoAfter: 3.2 }
@@ -65,11 +70,12 @@ function inkTube(curve: THREE.Curve<THREE.Vector3>, radius: number, segs: number
 const showRange = (m: THREE.Mesh, a: number, b: number) => { const s = m.userData.segs as number; const i0 = Math.floor(clamp(a) * s), i1 = Math.floor(clamp(b) * s); m.geometry.setDrawRange(i0 * 60, Math.max(0, i1 - i0) * 60) }
 
 function makePen() {
-  const g = new THREE.Group(), inner = new THREE.Group()
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 78, 24), new THREE.MeshStandardMaterial({ color: C.text, roughness: 0.35 })); body.position.y = 53
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 8, 24), new THREE.MeshStandardMaterial({ color: C.leaf, roughness: 0.4 })); band.position.y = 24
-  const nib = new THREE.Mesh(new THREE.ConeGeometry(4.2, 14, 24), new THREE.MeshStandardMaterial({ color: 0xc9d6c2, roughness: 0.2, metalness: 0.8 })); nib.rotation.x = Math.PI; nib.position.y = 7
-  inner.add(body, band, nib); inner.rotation.z = -0.55; inner.rotation.x = 0.45; g.add(inner); return g
+  // the same pen as the page thread's: sizes, colours and tilt come from PEN
+  const g = new THREE.Group(), inner = new THREE.Group(), { nib: N, body: B, band: D } = PEN
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(B.r, B.r, B.to - B.from, 24), new THREE.MeshStandardMaterial({ color: PEN.color.body, roughness: 0.35 })); body.position.y = (B.from + B.to) / 2
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(D.r, D.r, D.to - D.from, 24), new THREE.MeshStandardMaterial({ color: PEN.color.band, roughness: 0.4 })); band.position.y = (D.from + D.to) / 2
+  const nib = new THREE.Mesh(new THREE.ConeGeometry(N.r, N.len, 24), new THREE.MeshStandardMaterial({ color: PEN.color.nib, roughness: 0.2, metalness: 0.8 })); nib.rotation.x = Math.PI; nib.position.y = N.len / 2
+  inner.add(body, band, nib); inner.rotation.z = PEN.tilt.z; inner.rotation.x = PEN.tilt.x; g.add(inner); return g
 }
 
 // a chip's face, drawn at 3x and unlit so it stays sharp in flight
@@ -121,9 +127,9 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
 
   // cards sit next to their point, inside the hero, never on top of each other
   function placeCards() {
-    if (L.narrow) return
+    if (L.narrow) { Object.values(cards).forEach((c) => { c.style.cssText = "" }); return }   // a phone lists them in the page flow
     const pad = 16
-    const R = (k: string, x: number, y: number) => { const el = cards[k]; el.style.top = ""; el.style.bottom = ""; return { k, el, w: el.offsetWidth, h: el.offsetHeight, x, y } }
+    const R = (k: string, x: number, y: number) => { const el = cards[k]; el.style.top = ""; el.style.bottom = ""; el.style.transform = ""; return { k, el, w: el.offsetWidth, h: el.offsetHeight, x, y } }
     const pRun = G.curve.getPointAt(G.U.run), pAsk = G.curve.getPointAt(G.U.ask), pNev = (G.branch as THREE.CatmullRomCurve3).getPointAt(1)
     const list = [R("run", pRun.x - 40, -pRun.y + 26), R("ask", pAsk.x - 18, -pAsk.y - 22), R("never", pNev.x + 14, -pNev.y - 6)]
     list[1].x -= list[1].w; list[1].y -= list[1].h
@@ -171,10 +177,10 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
     o.ink = inkTube(G.curve, 3.4, 700, C.leaf, { pressure: true }); o.world.add(o.ink)
     o.token = new THREE.Mesh(new THREE.SphereGeometry(6.5, 24, 16), new THREE.MeshStandardMaterial({ color: 0xdff5d2, emissive: C.leaf, emissiveIntensity: 0.9 })); o.world.add(o.token)
     o.pen = makePen(); o.world.add(o.pen)
-    const n = L.narrow ? 700 : 2400, base: { u: number; off: THREE.Vector3; ph: number; s: number }[] = []
+    const n = L.narrow ? 700 : 2400, base: { p: THREE.Vector3; u: number; off: THREE.Vector3; ph: number; s: number }[] = []
     for (let i = 0; i < n; i++) {
       const u = Math.random(), r = 6 + Math.pow(Math.random(), 1.7) * 44, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1)
-      base.push({ u, off: new THREE.Vector3(r * Math.sin(b) * Math.cos(a), r * Math.sin(b) * Math.sin(a), r * Math.cos(b)), ph: Math.random() * 6.28, s: 0.45 + Math.random() * 0.55 })
+      base.push({ p: G.curve.getPointAt(u), u, off: new THREE.Vector3(r * Math.sin(b) * Math.cos(a), r * Math.sin(b) * Math.sin(a), r * Math.cos(b)), ph: Math.random() * 6.28, s: 0.45 + Math.random() * 0.55 })
     }
     const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)); dg.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3))
     o.dust = new THREE.Points(dg, new THREE.PointsMaterial({ size: 7, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); o.base = base; o.world.add(o.dust)
@@ -201,6 +207,7 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
     // where the page's signature thread starts: the end of this line
     const last = L.pts[L.pts.length - 1]
     if (start) { start.style.left = last[0] + "px"; start.style.top = last[1] + "px" }
+    dispatchEvent(new Event(HERO_LAYOUT_EVENT))   // the page thread rebuilds from this point
   }
 
   const clock: { t0: number | null; signAt: number | null; holdStart: number | null } = { t0: null, signAt: null, holdStart: null }
@@ -233,7 +240,7 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
 
   const tmp = new THREE.Vector3(), cLeaf = new THREE.Color(C.leaf)
   const proj = (v: THREE.Vector3) => { const p = v.clone().project(camera); return [((p.x + 1) / 2) * L.W, ((1 - p.y) / 2) * L.H] }
-  let raf = 0
+  let raf = 0, told = false
   // the fork moment depends only on the curve: compute it once per frame cheaply
   const forkTime = () => { let kn = 0; while (kn < 1 && ease(kn) * G.U.ask < G.U.never) kn += 0.01; return lerp(TL.token[0], TL.token[1], kn) }
 
@@ -262,15 +269,14 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
     showRange(o.ink, 0, ink)
     o.token.visible = token >= 0
     if (token >= 0) { G.curve.getPointAt(clamp(token), o.token.position); glow.position.copy(o.token.position).add(tmp.set(0, 0, 30)); glow.intensity = 2.2 } else glow.intensity = 0
-    o.pen.visible = L.narrow ? t < 2.5 : t >= TL.token[1] - 0.4   // on a phone the pen leaves once the line is drawn
+    // on a phone the pen leaves once the line is drawn; on a wide screen it is handed to the page thread
+    o.pen.visible = L.narrow ? t < 2.5 : t >= TL.token[1] - 0.4 && !told
     G.curve.getPointAt(clamp(penAt), o.pen.position)
-    if (waiting) o.pen.position.y += 10 + 5 * Math.sin(now * 0.005)
-    const lift = signed ? ease(seg(signedT - TL.sign, 0, 0.6)) : 0
-    o.pen.position.y += 140 * lift; o.pen.position.x += 30 * lift
+    if (waiting) o.pen.position.y += PEN.hover(now)
 
     const pos = o.dust.geometry.attributes.position, col = o.dust.geometry.attributes.color, settle = signed ? 1.1 : ink
     for (let i = 0; i < o.base.length; i++) {
-      const b = o.base[i]; G.curve.getPointAt(b.u, tmp)
+      const b = o.base[i]; tmp.copy(b.p)   // 2400 arc-length lookups per frame were the main cost
       const c = clamp((settle - b.u) / 0.05), free = 1 - c, d = REDUCE ? 0 : free
       pos.setXYZ(i, tmp.x + b.off.x * free + Math.sin(now * 0.0011 + b.ph) * 4 * d, tmp.y + b.off.y * free + Math.cos(now * 0.0013 + b.ph) * 4 * d, tmp.z + b.off.z * free)
       const a = c >= 1 ? 0 : b.u > settle ? 0.5 * b.s : 0.85
@@ -283,21 +289,25 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
       o.ghost.visible = t >= tFork && !refused; G.branch.getPointAt(ghost, o.ghost.position)
       const stop: Record<string, number> = { run: U.run, never: U.never, ask: U.ask }
       o.chips.forEach((m: THREE.Mesh) => {
-        const { k, i, home } = m.userData, a = TL.chips + i * 0.4, ride = ease(seg(t, a, a + 1.5)), out = easeOutBack(seg(t, a + 1.5, a + 2.0))
+        const { k, i, home } = m.userData, a = TL.chips + i * 0.4, ride = ease(seg(t, a, a + 1.5)), out = easeOut(seg(t, a + 1.5, a + 2.1))
         G.curve.getPointAt(clamp(ride * stop[k]), tmp)
         if (k === "never" && ride >= 1) tmp.copy((G.branch as THREE.CatmullRomCurve3).getPointAt(1))
         m.position.copy(tmp).lerp(home, clamp(out, 0, 1.08)); m.position.z += 40 * (1 - clamp(out))
         m.rotation.set(-0.15 * (1 - clamp(out)), 0.4 * (1 - clamp(out)), 0)
-        const hand = seg(t, a + 2.0, a + 2.35)                       // cross-fade to the real text
+        const hand = ease(seg(t, a + 2.0, a + 2.5))                 // cross-fade to the real text, same clock
         ;(m.material as THREE.Material[]).forEach((mm) => { mm.opacity = 1 - hand })
         m.visible = t >= a && hand < 1
-        cards[k].dataset.on = hand > 0 ? "1" : ""
+        // the card is HTML: move it with the camera so chip and card stay in one place while the view sways
+        const [px, py] = proj(home), c = target[k]
+        cards[k].style.transform = `translate3d(${(px - c.x - c.w / 2).toFixed(2)}px, ${(py - c.y - c.h / 2).toFixed(2)}px, 0)`
+        cards[k].style.opacity = hand.toFixed(3)
+        setData(cards[k], "on", hand > 0 ? "1" : "")
       })
-    } else Object.values(cards).forEach((c) => { c.dataset.on = "" })
-    cards.never.dataset.refused = refused ? "1" : ""
-    cards.ask.dataset.waiting = waiting ? "1" : ""
-    cards.ask.dataset.passed = signing || signed ? "1" : ""
-    holdBtn.dataset.on = waiting && !REDUCE && !L.narrow ? "1" : ""
+    } else Object.values(cards).forEach((c) => setData(c, "on", ""))
+    setData(cards.never, "refused", refused ? "1" : "")
+    setData(cards.ask, "waiting", waiting ? "1" : "")
+    setData(cards.ask, "passed", signing || signed ? "1" : "")
+    setData(holdBtn, "on", waiting && !REDUCE && !L.narrow ? "1" : "")
 
     const E = G.curve.getPointAt(1), drop = signed ? ease(seg(signedT - TL.sign, TL.seal[0], TL.seal[1])) : 0
     o.seal.visible = drop > 0
@@ -306,8 +316,18 @@ export function mountSignatureHero(hero: HTMLElement, initialTexts: HeroTexts): 
     o.ripple.position.set(E.x, E.y, E.z + 2); o.ripple.scale.setScalar(1 + rp * 1.8); o.ripple.material.opacity = rp > 0 && rp < 1 ? 0.7 * (1 - rp) : 0
     const [ex, ey] = proj(E)
     signedEl.style.left = ex + "px"; signedEl.style.top = ey + "px"
-    signedEl.dataset.on = signed ? "1" : ""
-    signedEl.dataset.receipt = signed && signedT - TL.sign > 1.4 ? "1" : ""
+    setData(signedEl, "on", signed ? "1" : "")
+    setData(signedEl, "receipt", signed && signedT - TL.sign > 1.4 ? "1" : "")
+    // hand the pen to the page thread the moment the signature is complete: it flies round the seal as the
+    // seal drops, instead of lifting into the site's menu bar (on a phone: once the line is drawn)
+    if (!told && (REDUCE || (L.narrow ? t > 2.3 : signed))) {
+      told = true
+      // where the pen is on screen, in hero pixels: the page thread's pen takes over from exactly there
+      const [qx, qy] = proj(o.pen.position)
+      const hand = { x: qx, y: qy, w: L.W }
+      Object.assign(window, { __sgHeroSigned: true, __sgHeroPen: hand })
+      dispatchEvent(new CustomEvent(HERO_SIGNED_EVENT, { detail: hand }))
+    }
     renderer.render(scene, camera)
   }
   raf = requestAnimationFrame(frame)

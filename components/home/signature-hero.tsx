@@ -112,11 +112,12 @@ export function SignatureHero({ locale }: { locale: "en" | "th" }) {
           <span>{t.signed}</span>
           <span className="rc">
             {t.receipt} · <a href="#receipt" onClick={onView}>{t.view}</a>
+            {/* replay lives with the result it replays, away from the page thread's path (Round 120L) */}
+            {mode === "on" && (
+              <> · <button className="sg-replay" type="button" onClick={() => scene.current?.replay()}>{t.replay}</button></>
+            )}
           </span>
         </div>
-        {mode === "on" && (
-          <button className="sg-replay" type="button" onClick={() => scene.current?.replay()}>{t.replay}</button>
-        )}
       </div>
       <span className="sg-start" data-thread-start aria-hidden="true" />
     </section>

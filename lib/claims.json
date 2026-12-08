@@ -153,6 +153,48 @@
       "flags": "i",
       "reason": "There are no customers yet.",
       "evidence": "/en/pricing"
+    },
+    {
+      "id": "intent-loop-1500x",
+      "pattern": "1,500\\s?[×x]",
+      "flags": "i",
+      "reason": "A 1,500x speed-up of the Intent Loop was never measured.",
+      "evidence": "Round 120F home audit; research/RESULTS_REGISTER.jsonl has no such entry"
+    },
+    {
+      "id": "memory-routing-cost",
+      "pattern": "cuts cost 60[–-]75",
+      "flags": "i",
+      "reason": "A 60-75% cost cut from memory-first routing was never measured.",
+      "evidence": "Round 120F home audit"
+    },
+    {
+      "id": "warm-recall-50ms",
+      "pattern": "warm recall\\s*<\\s*50\\s?ms",
+      "flags": "i",
+      "reason": "A warm-recall latency under 50 ms was never measured as a public claim.",
+      "evidence": "Round 120F home audit"
+    },
+    {
+      "id": "delta-74",
+      "pattern": "74\\s?% less|ลดหน่วยความจำ 74",
+      "flags": "i",
+      "reason": "The 74% memory figure is withdrawn; measured Delta saving is 39-90% in bytes and plain zstd does as well or better.",
+      "evidence": "DELENTIA_ROUND52 and ROUND65 measurements"
+    },
+    {
+      "id": "design-process-text",
+      "pattern": "has been rebuilt as a live system blueprint|without layout breakage|rebuilt dialog",
+      "flags": "i",
+      "reason": "Text written for the designers leaked onto the page.",
+      "evidence": "Round 120F home audit"
+    },
+    {
+      "id": "toon-serialized",
+      "pattern": "TOON Serialized",
+      "flags": "i",
+      "reason": "TOON is not used by the runtime; measured, it used 15% more tokens than compact JSON.",
+      "evidence": "DELENTIA_ROUND54 decision"
     }
   ],
   "allowFiles": [

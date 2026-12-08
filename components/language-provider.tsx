@@ -103,8 +103,8 @@ const translations: Record<string, Record<Language, string>> = {
 
   // Footer
   "footer.tagline": {
-    en: "Reverse Component Thinking — Engineering the future of cognitive AI infrastructure.",
-    th: "Reverse Component Thinking — วิศวกรรมอนาคตของโครงสร้างพื้นฐาน Cognitive AI",
+    en: "A self-hosted AI agent runtime. The model proposes; your rules and your signature decide; every action leaves a record you can check.",
+    th: "ระบบรันเอเจนต์ AI ที่ติดตั้งบนเครื่องของคุณเอง โมเดลเป็นฝ่ายเสนอ กฎและลายเซ็นของคุณเป็นผู้ตัดสิน และทุกการกระทำทิ้งบันทึกไว้ให้ตรวจได้",
   },
   "footer.resources": { en: "Resources",     th: "แหล่งข้อมูล" },
   "footer.connect":   { en: "Connect",        th: "เชื่อมต่อ" },

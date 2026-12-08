@@ -140,7 +140,7 @@ export default async function CompareConstitutionalAIvsRAG() {
                 points: [
                   "Factual grounding AND structural safety constraints",
                   "No hallucination rate is claimed",
-                  "Warm recall <50ms for repeated patterns",
+                  "Re-uses a checked answer when the same read-only request comes back unchanged",
                   "Complete PDPA audit trail from RCTDB",
                   "Architect gate mandatory for critical decisions",
                 ],

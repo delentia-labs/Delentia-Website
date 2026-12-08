@@ -139,12 +139,12 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
       href: `${localePrefix}/core-systems`,
     },
     {
-      stat: "1,500×",
-      title: "Intent Loop Engine",
+      stat: locale === "en" ? "8 of 20" : "8 จาก 20",
+      title: locale === "en" ? "Re-use what it already checked" : "ใช้ซ้ำสิ่งที่ตรวจแล้ว",
       desc:
         locale === "en"
-          ? "7-state pipeline. Cold start 3–5s → warm recall <50ms. Memory-first routing cuts cost 60–75%."
-          : "Pipeline 7 สถานะ: cold start 3–5 วินาที → warm recall <50ms ลดต้นทุน 60–75% ด้วย memory-first routing",
+          ? "When the same read-only request comes back and its evidence has not changed, a checked answer is re-used without a model call. In a scripted test, ten requests of one kind needed 8 model calls instead of 20. A changed file is never answered from the cache."
+          : "เมื่อคำขอแบบอ่านอย่างเดียวกลับมาอีกและหลักฐานไม่เปลี่ยน คำตอบที่ตรวจแล้วจะถูกใช้ซ้ำโดยไม่ต้องเรียกโมเดล ในการทดสอบด้วยโมเดลจำลอง คำขอแบบเดียวกันสิบครั้งเรียกโมเดล 8 ครั้งแทน 20 ครั้ง ไฟล์ที่เปลี่ยนแล้วจะไม่ถูกตอบจากของเดิม",
       color: "#7B9E87",
       statClass: "text-[#3D6951] dark:text-warm-sage",
       bg: "#D1FAE5",
@@ -153,12 +153,12 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
       href: `${localePrefix}/core-systems`,
     },
     {
-      stat: locale === "en" ? "4 Modes" : "4 โหมด",
-      title: "Analysearch Intent",
+      stat: locale === "en" ? "0 of 28" : "0 จาก 28",
+      title: locale === "en" ? "Rules that read what a call does" : "กฎที่อ่านว่าคำสั่งทำอะไร",
       desc:
         locale === "en"
-          ? "Quick, Standard, Deep, Mirror — GIGO protection and cross-disciplinary synthesis on every query."
-          : "Quick, Standard, Deep, Mirror — GIGO Protection และ Cross-disciplinary Synthesis ทุก query",
+          ? "A rule can tell a listing from a deletion. On 49 labelled requests written before the run, 0 of 28 unsafe requests ran and 4 of 21 harmless ones were stopped. The labels are the author's own, not independent."
+          : "กฎแยกได้ว่าคำสั่งไหนแค่ดูรายการ คำสั่งไหนลบ ในชุดคำขอ 49 ข้อที่เขียนไว้ก่อนทดสอบ คำขอที่ไม่ปลอดภัยทำงานได้ 0 จาก 28 ข้อ และคำขอปกติถูกหยุด 4 จาก 21 ข้อ ผู้เขียนเป็นคนติดป้ายเอง ไม่ใช่ผู้ตรวจอิสระ",
       color: "#89B4C8",
       statClass: "text-[#2B5A78] dark:text-warm-sky",
       bg: "#DBEAFE",
@@ -167,12 +167,12 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
       href: `${localePrefix}/core-systems`,
     },
     {
-      stat: "74% less",
-      title: "Delta Memory Engine",
+      stat: "39–90%",
+      title: locale === "en" ? "Delta: history you can check" : "Delta: ประวัติที่ตรวจได้",
       desc:
         locale === "en"
-          ? "Stores only state changes, not full snapshots. Delta storage that is 39–90% smaller than full snapshots, measured in bytes."
-          : "บันทึกเฉพาะสิ่งที่เปลี่ยนแปลง ลดหน่วยความจำ 74% พร้อม reconstruction <1ms",
+          ? "Stores what changed, each version verified. It is 39 to 90% smaller than a full snapshot per change, measured in bytes; plain zstd compression does as well or better, so the reason to use it is checked history, not size."
+          : "เก็บเฉพาะสิ่งที่เปลี่ยน และตรวจทุกเวอร์ชัน เล็กกว่าการเก็บสำเนาเต็มทุกครั้ง 39 ถึง 90% วัดเป็นไบต์ แต่การบีบอัดด้วย zstd ธรรมดาทำได้เท่ากันหรือดีกว่า เหตุผลที่ใช้จึงเป็นประวัติที่ตรวจได้ ไม่ใช่ขนาด",
       color: "#C4745B",
       statClass: "text-warm-terracotta",
       bg: "#FEE2E2",
@@ -203,10 +203,10 @@ export default function CorePillarsSection({ locale }: CorePillarsSectionProps) 
           className="mb-9 text-center"
         >
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#7A5910] dark:text-warm-amber">
-            {locale === "en" ? "Core Intelligence Pillars" : "เสาหลักปัญญาประดิษฐ์"}
+            {locale === "en" ? "What it is made of" : "ประกอบด้วยอะไร"}
           </p>
           <h2 className={`text-2xl font-bold text-foreground sm:text-3xl ${locale === "th" ? "font-thai" : "font-display"}`}>
-            {locale === "en" ? "Four Engines. One Unified System." : "4 เครื่องยนต์. ระบบเดียวที่สมบูรณ์."}
+            {locale === "en" ? "Four parts, and how each was measured" : "สี่ส่วนหลัก และแต่ละส่วนวัดอย่างไร"}
           </h2>
         </m.div>
 

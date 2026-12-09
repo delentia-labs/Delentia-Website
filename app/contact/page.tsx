@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getRequestLocale } from "@/lib/request-locale"
 import { getBreadcrumbSchema } from "@/lib/schema"
-import { SITE_PUBLIC_SDK_EVIDENCE_LABEL, SITE_RESEARCH_EVIDENCE_LABEL, SITE_URL } from "@/lib/site-config"
+import { SITE_URL } from "@/lib/site-config"
 import { GENERAL_CONTACT_EMAIL } from "@/lib/contact"
 import ContactPageClient from "./contact-page-client"
 
@@ -11,12 +11,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return createBilingualMetadata(
     locale,
-    "Contact Delentia Labs — Enterprise AI Partnership & Technical Support",
-    "ติดต่อ Delentia Labs — พันธมิตร AI ระดับองค์กร และการสนับสนุนทางเทคนิค",
-    `Contact Delentia Labs for enterprise AI partnerships, technical inquiries, and collaboration opportunities. Public-facing claims are organized around ${SITE_PUBLIC_SDK_EVIDENCE_LABEL.toLowerCase()} and ${SITE_RESEARCH_EVIDENCE_LABEL.toLowerCase()}.`,
-    `ติดต่อ Delentia Labs สำหรับพันธมิตรทาง AI ระดับองค์กร สอบถามข้อมูลทางเทคนิค และโอกาสความร่วมมือ โดยข้อความสาธารณะถูกจัดตาม ${SITE_PUBLIC_SDK_EVIDENCE_LABEL.toLowerCase()} และ ${SITE_RESEARCH_EVIDENCE_LABEL.toLowerCase()}.`,
+    "Contact Delentia Labs",
+    "ติดต่อ Delentia Labs",
+    "Write to the founder of Delentia Labs, ask a question in GitHub Discussions, or report a security issue privately.",
+    "เขียนถึงผู้ก่อตั้ง Delentia Labs ถามคำถามใน GitHub Discussions หรือรายงานปัญหาความปลอดภัยแบบส่วนตัว",
     "/contact",
-    ["contact Delentia Labs", "enterprise AI partnership", "AI technical support"]
+    ["contact Delentia Labs", "Delentia OS questions"]
   )
 }
 
@@ -29,7 +29,7 @@ export default async function ContactPage() {
     "@type": "ContactPage",
     "name": "Contact Delentia Labs",
     "url": `${SITE_URL}${localePrefix}/contact`,
-    "description": "Contact Delentia Labs for enterprise AI partnerships, technical inquiries, and collaboration opportunities.",
+    "description": "Write to the founder of Delentia Labs, ask in GitHub Discussions, or report a security issue privately.",
     "mainEntity": {
       "@type": "Organization",
       "name": "Delentia Labs",

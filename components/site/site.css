@@ -97,3 +97,11 @@
 .st-table td { width: 39%; color: var(--muted-foreground); }
 .st-table td + td { border-left: 1px solid var(--border); }
 .st-cite { font-size: 13px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* Round 120N: questions and answers (pricing, FAQ, contact). One hairline between pairs, no cards. */
+.st-qa { margin: var(--sg-content) 0 0; max-width: 760px; }
+.st-qa > div { padding: 20px 0; border-top: 1px solid var(--border); }
+.st-qa > div:last-child { border-bottom: 1px solid var(--border); }
+.st-qa dt { margin: 0 0 6px; font-weight: 500; font-size: 17px; color: var(--foreground); }
+.st-qa dd { margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.st-form { margin-top: var(--sg-content); max-width: 760px; }

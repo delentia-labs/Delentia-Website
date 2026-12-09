@@ -139,7 +139,8 @@ interface AppProvidersProps {
 
 export function AppProviders({ children, initialLocale = "en" }: AppProvidersProps) {
   return (
-    <ThemeProvider>
+    // Round 120N: dark only (owner, 2026-12-09: the light palette was not balanced and doubled the checks).
+    <ThemeProvider forcedTheme="dark" enableSystem={false}>
       <LanguageProvider initialLocale={initialLocale}>
         <LazyMotion features={domAnimation}>
           {children}

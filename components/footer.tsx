@@ -16,7 +16,6 @@ import { useMounted } from "@/hooks/use-mounted"
 import { getLocalePrefix, resolveLocale } from "@/lib/i18n"
 import { SITE_VERSION, SOCIAL_LINKS } from "@/lib/site-config"
 
-const LOGO_PNG = "/DelentiaLogo-horizontal.svg"
 
 type FooterProps = {
   locale?: "en" | "th"
@@ -168,15 +167,13 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
         <div className="py-8">
           {/* Logo centered */}
           <div className="flex flex-col items-center mb-8 text-center">
-            <Link href={lh("/")} className="inline-block">
-              <Image
-                src={LOGO_PNG}
-                alt="Delentia OS"
-                width={96}
-                height={32}
-                unoptimized
-                className="h-8 w-auto object-contain dark:brightness-0 dark:invert"
-              />
+            <Link href={lh("/")} className="inline-block" aria-label="Delentia Labs, home">
+              {/* Round 120N: the horizontal SVG has dark text, and the dark-mode filter turned the whole
+                  image into a white block. Same mark and name as the header. */}
+              <span className="inline-flex items-center gap-2">
+                <Image src="/RCTicon.svg" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+                <span className="text-sm font-semibold tracking-tight text-white">Delentia Labs</span>
+              </span>
             </Link>
             <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mt-2 text-center text-warm-secondary dark:text-[#93a88f] ${isTh ? "subtitle-th" : ""}`}>
               {t("footer.tagline")}

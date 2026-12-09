@@ -1,6 +1,6 @@
 "use client"
 
-import { Globe, Moon, Search, Sun } from "lucide-react"
+import { Globe, Search } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { useMounted } from "@/hooks/use-mounted"
 import { useTheme } from "@/components/theme-provider"
@@ -18,19 +18,13 @@ interface UtilityActionsProps {
   isOnDarkHero?: boolean
 }
 
-export function UtilityActions({ mode, onOpenSearch, onTrackedAction, isOnDarkHero = false }: UtilityActionsProps) {
+export function UtilityActions({ mode, onOpenSearch, onTrackedAction, isOnDarkHero: _isOnDarkHero = false }: UtilityActionsProps) {
   const { language, setLanguage, isLocaleChanging } = useLanguage()
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
   const mounted = useMounted()
 
   const isDark = (mounted ? resolvedTheme : "dark") === "dark"
   const surface = mode === "desktop" ? "desktop" : "mobile"
-
-  const baseText = isOnDarkHero && mode === "desktop"
-    ? "text-white/82 hover:text-white"
-    : isDark
-      ? "text-white/72 hover:text-white"
-      : "text-warm-gray hover:text-warm-charcoal"
 
   const localeButtonClass = (locale: "en" | "th") => {
     const active = language === locale
@@ -79,21 +73,7 @@ export function UtilityActions({ mode, onOpenSearch, onTrackedAction, isOnDarkHe
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              onTrackedAction?.("theme_toggle", surface)
-              setTheme(isDark ? "light" : "dark")
-            }}
-            className={`flex min-h-12 min-w-12 items-center justify-center rounded-2xl border transition-colors ${
-              isDark ? "border-white/10 bg-white/5 text-warm-amber hover:bg-white/10" : "border-warm-light-gray bg-white text-warm-charcoal hover:bg-warm-sand/45"
-            }`}
-            aria-label="Toggle theme"
-          >
-            <span className="inline-block transition-transform duration-150">
-              {isDark ? <Sun size={16} /> : <Moon size={16} />}
-            </span>
-          </button>
+          {/* Round 120N: the site is dark only (owner, 2026-12-09), so there is no theme switch. */}
         </div>
       </div>
     )
@@ -101,20 +81,6 @@ export function UtilityActions({ mode, onOpenSearch, onTrackedAction, isOnDarkHe
 
   return (
     <div className="flex items-center gap-1 shrink-0" suppressHydrationWarning>
-      <button
-        type="button"
-        onClick={() => {
-          onTrackedAction?.("theme_toggle", surface)
-          setTheme(isDark ? "light" : "dark")
-        }}
-        className={`hidden md:flex min-h-12 min-w-12 items-center justify-center rounded-lg p-2 transition-colors ${baseText}`}
-        aria-label="Toggle theme"
-      >
-        <span className="inline-block transition-transform duration-150">
-          {isDark ? <Sun size={17} /> : <Moon size={17} />}
-        </span>
-      </button>
-
       <div className="hidden md:flex">
         <UserProfileMenu />
       </div>

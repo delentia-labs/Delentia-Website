@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "seq": 16,
+   "type": "pending_action_created",
+   "action": "waiting",
+   "at": "2026-12-08T08:15:43.407664+00:00",
+   "prev": "9ba4f9f1e2daf8d63fcbce014869135bb0472cbf84460a1dd088425d62ba9aa4",
+   "hash": "4d24aecb72077cbb0f533652cba501da85a35af7ea1f2d65f45b51af47b1868e",
+   "sig": "1e39ec4c14454c85fbdb75f6e3f45ed5a6a70e72aa3287f1bbacf9f242f444b3176928bfa628804d76c1ecb2cc29fa5b6a125c936baf4bab6c62c8722d883401",
+   "fp": "3af2485cbd850f38"
+  },
+  {
+   "seq": 17,
+   "type": "governed_loop_episode_end",
+   "action": "episode_end",
+   "at": "2026-12-08T08:15:43.431375+00:00",
+   "prev": "4d24aecb72077cbb0f533652cba501da85a35af7ea1f2d65f45b51af47b1868e",
+   "hash": "da06f722d8b197599d8eb4a6a0b0bcf47df83864d016e73e014e1eb70eab8561",
+   "sig": "dadf0e5f42bab6d650f2a5fd607596fc126c483e40d9995f4d7c4c4e3698151d546ff97b9728b7422fe85d8fbb66c5c7d112a22729efd3f74d861331a5af0f03",
+   "fp": "3af2485cbd850f38"
+  },
+  {
+   "seq": 18,
+   "type": "intent_loop_pillars",
+   "action": "pillars",
+   "at": "2026-12-08T08:15:43.504102+00:00",
+   "prev": "da06f722d8b197599d8eb4a6a0b0bcf47df83864d016e73e014e1eb70eab8561",
+   "hash": "b70d71ac5548be8a34d5174cac717add9742494434678f86fa244c269f7a2229",
+   "sig": "44df6aaaa9b2e8185d24b9a96b609c89456594c5d2fbe217b2e0652f113d8473708dd94c4fb66ed298f718c2cae8f372c2011eac44f0195fcd86e2fdcd854400",
+   "fp": "3af2485cbd850f38"
+  },
+  {
+   "seq": 19,
+   "type": "pending_action_decided",
+   "action": "approved",
+   "at": "2026-12-08T08:15:53.975321+00:00",
+   "prev": "b70d71ac5548be8a34d5174cac717add9742494434678f86fa244c269f7a2229",
+   "hash": "3b593ada08911ad27a8a3c60efaa7f7f3264c48308a4befb385373c829f71aa9",
+   "sig": "004492658212d437a102dd27498afa4de26a7df37bbcb394d2b61ea4e86c796f3f38fc1851a3cb32ed8b1b7956b4b246b43ee6ed335a59265994aebd5a0de30f",
+   "fp": "3af2485cbd850f38"
+  },
+  {
+   "seq": 20,
+   "type": "pending_action_executed",
+   "action": "execute",
+   "at": "2026-12-08T08:15:54.224649+00:00",
+   "prev": "3b593ada08911ad27a8a3c60efaa7f7f3264c48308a4befb385373c829f71aa9",
+   "hash": "ab77bdb32e2ecb33203d54c02cf735fad52b98e3c74bd6bbb9c9293cc136fd0e",
+   "sig": "e42ee2d0f55914ef14a30d78e4692f597056a67f8c8a34ef044413ee0399479ee8443b68a73ec82be20f51e36f618f4b78dd40491d8f65c4ea0c4f50c7857205",
+   "fp": "3af2485cbd850f38"
+  }
+ ],
+ "pubkey": "3b6c9bdcacccf7ef519f1098cbaa395d0ca985e3091142671283593ecaaf4c10",
+ "verify_ok": "$ delentia audit-chain verify --pubkey 3b6c9bdcacccf7ef\u2026\nchain      : OK\nrows       : 25 chained, 25 signed, 0 legacy (written before the chain existed)\nhead       : seq=25 hash=ec439b5979082660f262ae08fdcdc59d339058307d9954d0fa4ada8c741d13e9",
+ "verify_tampered": "$ delentia audit-chain verify --pubkey 3b6c9bdcacccf7ef\u2026\nchain      : BROKEN\nrows       : 25 chained, 18 signed, 0 legacy (written before the chain existed)\nhead       : seq=25 hash=ec439b5979082660f262ae08fdcdc59d339058307d9954d0fa4ada8c741d13e9\nfirst break: seq=19 - audit_trail row 19 was modified after it was written",
+ "source": "delentia demo run edit --scripted; delentia demo approve 5c948f790c72 --scripted; 2026-12-08; Delentia-OS main 9939fe2b"
+}

@@ -40,23 +40,23 @@ const tiers = {
   en: [
     { tier: "Tier 1", name: "Foundation", algos: "Core primitives", desc: "Intent parsing, normalization, token discipline, and baseline routing used across every workflow.", color: "#89B4C8" },
     { tier: "Tier 2", name: "Analysis", algos: "Signal extraction", desc: "Entity detection, context classification, semantic tagging, and pattern recognition for incoming tasks.", color: "#7B9E87" },
-    { tier: "Tier 3", name: "Reasoning", algos: "Decision paths", desc: "Structured reasoning strategies that expand, compare, and validate alternative solution paths.", color: "#D4A853" },
+    { tier: "Tier 3", name: "Reasoning", algos: "Decision paths", desc: "Structured reasoning strategies that expand, compare, and validate alternative solution paths.", color: "#6aa84f" },
     { tier: "Tier 4", name: "Orchestration", algos: "Model routing", desc: "Task-to-model coordination that selects the best reasoning surface for speed, cost, and quality.", color: "#C4745B" },
     { tier: "Tier 5", name: "Verification", algos: "Trust controls", desc: "Consensus, hallucination checks, evidence scoring, and quality gates for production responses.", color: "#B8A9C9" },
     { tier: "Tier 6", name: "Memory", algos: "Persistent context", desc: "Compression, semantic indexing, retrieval, and continuity logic that preserve context across sessions.", color: "#89B4C8" },
     { tier: "Tier 7", name: "Adaptation", algos: "Feedback loops", desc: "System behaviors that personalize output, tune execution, and learn from repeated enterprise use cases.", color: "#7B9E87" },
-    { tier: "Tier 8", name: "Synthesis", algos: "Cross-domain fusion", desc: "Mechanisms that connect signals from multiple disciplines to produce more useful insights.", color: "#D4A853" },
+    { tier: "Tier 8", name: "Synthesis", algos: "Cross-domain fusion", desc: "Mechanisms that connect signals from multiple disciplines to produce more useful insights.", color: "#6aa84f" },
     { tier: "Tier 9", name: "Autonomy", algos: "Planning systems", desc: "Longer-horizon planning, constraint handling, and governed autonomous execution for complex workflows.", color: "#C4745B" },
   ],
   th: [
     { tier: "Tier 1", name: "Foundation", algos: "Core primitives", desc: "Primitive พื้นฐานสำหรับ intent parsing, normalization, token discipline และ baseline routing", color: "#89B4C8" },
     { tier: "Tier 2", name: "Analysis", algos: "Signal extraction", desc: "การดึง entity, การจัดชั้น context, semantic tagging และ pattern recognition สำหรับงานที่เข้ามา", color: "#7B9E87" },
-    { tier: "Tier 3", name: "Reasoning", algos: "Decision paths", desc: "กลยุทธ์ reasoning แบบมีโครงสร้างเพื่อขยาย เปรียบเทียบ และตรวจสอบหลายแนวทางคำตอบ", color: "#D4A853" },
+    { tier: "Tier 3", name: "Reasoning", algos: "Decision paths", desc: "กลยุทธ์ reasoning แบบมีโครงสร้างเพื่อขยาย เปรียบเทียบ และตรวจสอบหลายแนวทางคำตอบ", color: "#6aa84f" },
     { tier: "Tier 4", name: "Orchestration", algos: "Model routing", desc: "การประสาน model ตามงานเพื่อบาลานซ์ความเร็ว ต้นทุน และคุณภาพ", color: "#C4745B" },
     { tier: "Tier 5", name: "Verification", algos: "Trust controls", desc: "consensus, hallucination checks, evidence scoring และ quality gates สำหรับ production responses", color: "#B8A9C9" },
     { tier: "Tier 6", name: "Memory", algos: "Persistent context", desc: "compression, semantic indexing, retrieval และ continuity logic ที่รักษาบริบทข้าม session", color: "#89B4C8" },
     { tier: "Tier 7", name: "Adaptation", algos: "Feedback loops", desc: "behavior ที่ personalize output ปรับ execution และเรียนรู้จากการใช้งานจริงขององค์กร", color: "#7B9E87" },
-    { tier: "Tier 8", name: "Synthesis", algos: "Cross-domain fusion", desc: "กลไกที่เชื่อมสัญญาณจากหลายโดเมนเพื่อสร้าง insight ที่ใช้งานได้มากขึ้น", color: "#D4A853" },
+    { tier: "Tier 8", name: "Synthesis", algos: "Cross-domain fusion", desc: "กลไกที่เชื่อมสัญญาณจากหลายโดเมนเพื่อสร้าง insight ที่ใช้งานได้มากขึ้น", color: "#6aa84f" },
     { tier: "Tier 9", name: "Autonomy", algos: "Planning systems", desc: "การวางแผนระยะยาว การจัดการ constraint และการทำงานอัตโนมัติแบบมี governance", color: "#C4745B" },
   ],
 }
@@ -64,7 +64,7 @@ const tiers = {
 const analysearchModes = [
   { mode: "Quick", descEn: "Instant responses for straightforward queries", descTh: "คำตอบทันทีสำหรับคำถามตรงไปตรงมา", color: "#89B4C8" },
   { mode: "Standard", descEn: "Balanced analysis with multi-source validation", descTh: "การวิเคราะห์ที่สมดุลพร้อมการตรวจสอบจากหลายแหล่ง", color: "#7B9E87" },
-  { mode: "Deep", descEn: "Thorough cross-domain synthesis and research-grade output", descTh: "Synthesis ข้ามโดเมนอย่างละเอียดและผลลัพธ์ระดับงานวิจัย", color: "#D4A853" },
+  { mode: "Deep", descEn: "Thorough cross-domain synthesis and research-grade output", descTh: "Synthesis ข้ามโดเมนอย่างละเอียดและผลลัพธ์ระดับงานวิจัย", color: "#6aa84f" },
   { mode: "Mirror", descEn: "Reflective self-evaluation for maximum accuracy", descTh: "การประเมินตัวเองแบบ Reflective เพื่อความแม่นยำสูงสุด", color: "#C4745B" },
 ]
 
@@ -80,8 +80,8 @@ export default function AlgorithmsPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-20 md:py-28 text-center">
-        <div className="max-w-3xl mx-auto space-y-5">
+      <section className="pt-28 md:pt-36 pb-14 md:pb-20">
+        <div className="max-w-280 mx-auto px-5 sm:px-8 space-y-5 [&>p]:max-w-3xl">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-amber/10 border border-warm-amber/30 text-warm-amber text-sm font-medium">
             <Zap className="w-4 h-4" /> {isTh ? "อัลกอริทึม" : "Algorithms"}
           </span>
@@ -109,7 +109,7 @@ export default function AlgorithmsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-6 md:pb-10">
+      <section className="mx-auto max-w-280 pb-14 md:pb-20 px-5 sm:px-8">
         <div className="rounded-[28px] border border-warm-light-gray bg-linear-to-br from-white via-warm-cream to-[#F3EBDD] p-6 shadow-[0_16px_60px_rgba(0,0,0,0.07)] dark:border-white/10 dark:from-dark-950 dark:via-dark-900 dark:to-[#17130f]">
           <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
@@ -135,7 +135,7 @@ export default function AlgorithmsPage() {
               </div>
             </div>
             <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_top,rgba(212,168,83,0.24),transparent_55%)]" aria-hidden="true" />
+              <div className="absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_top,rgba(104,176,74,0.24),transparent_55%)]" aria-hidden="true" />
               <div className="relative rounded-[28px] border border-warm-light-gray/80 bg-white/85 p-5 dark:border-white/10 dark:bg-dark-900/80">
                 <div className="absolute right-4 top-4 h-14 w-14 opacity-80">
                   <OptimizedImage src={PIXEL_ALGO} alt="" pixelated containerClassName="h-full w-full" objectFit="contain" width={56} height={56} />
@@ -154,8 +154,8 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* Overview */}
-      <section className="bg-muted/30 py-16">
-        <div className="mx-auto max-w-3xl px-4 space-y-4 text-muted-foreground text-base leading-relaxed">
+      <section className="bg-muted/30 py-14 md:py-20">
+        <div className="mx-auto max-w-280 px-5 sm:px-8 [&>*]:max-w-3xl space-y-4 text-muted-foreground text-base leading-relaxed">
           <h2 className="text-2xl font-bold text-foreground">{isTh ? "สถาปัตยกรรม 9 ระดับ" : "The 9-Tier Architecture"}</h2>
           <p>{isTh
             ? `RCT Ecosystem จัดอัลกอริทึม 41 ตัวเป็น 9 ระดับความสามารถ โดยหน้า public นี้จะใช้ ${SITE_PUBLIC_SDK_EVIDENCE_LABEL.toLowerCase()} สำหรับสิ่งที่ตรวจได้จาก open release path และใช้ ${SITE_ENTERPRISE_EVIDENCE_LABEL.toLowerCase()} เมื่อพูดถึง runtime footprint ที่กว้างกว่า`
@@ -163,7 +163,7 @@ export default function AlgorithmsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="mb-8 max-w-4xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-warm-amber/30 bg-warm-amber/10 px-4 py-1.5 text-sm font-medium text-warm-amber">
             <Zap className="h-4 w-4" /> {isTh ? "Live Interaction" : "Live Interaction"}
@@ -179,11 +179,11 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* 9 Tiers */}
-      <section className="mx-auto max-w-4xl px-4 py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <div className="space-y-3">
           {localTiers.map((t, i) => (
             <m.div id={`tier-${i + 1}`} key={t.tier} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: i * 0.04 }} whileHover={{ y: -3, scale: 1.005, transition: { duration: 0.2 } }}
-              className="p-4 rounded-xl border border-border bg-card main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_8px_20px_rgba(212,168,83,0.08)] transition-[border-color,box-shadow] duration-300">
+              className="p-4 rounded-xl border border-border bg-card main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_8px_20px_rgba(104,176,74,0.08)] transition-[border-color,box-shadow] duration-300">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-warm-amber/10 text-warm-amber">{t.tier}</span>
                 <span className="font-semibold text-sm text-foreground">{t.name}</span>
@@ -214,8 +214,8 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* Analysearch */}
-      <section className="bg-muted/30 py-20">
-        <div className="mx-auto max-w-4xl px-4">
+      <section className="bg-muted/30 py-14 md:py-20">
+        <div className="mx-auto max-w-280 px-5 sm:px-8">
           <h2 className="text-2xl font-bold text-foreground text-center mb-4">Analysearch</h2>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">
             {isTh
@@ -225,7 +225,7 @@ export default function AlgorithmsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {analysearchModes.map((mode, i) => (
               <m.div key={mode.mode} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }} whileHover={{ y: -4, scale: 1.006, transition: { duration: 0.24 } }}
-                className="p-5 rounded-2xl border border-border bg-card text-center main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(212,168,83,0.09)] transition-[border-color,box-shadow] duration-300">
+                className="p-5 rounded-2xl border border-border bg-card text-center main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(104,176,74,0.09)] transition-[border-color,box-shadow] duration-300">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold mx-auto mb-3" style={{ backgroundColor: `${mode.color}15`, color: mode.color }}>{i + 1}</div>
                 <h3 className="font-bold text-sm text-foreground mb-2">{mode.mode}</h3>
                 <p className="text-xs text-muted-foreground">{isTh ? mode.descTh : mode.descEn}</p>
@@ -236,7 +236,7 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* Related */}
-      <section className="mx-auto max-w-5xl px-4 py-20">
+      <section className="mx-auto max-w-280 py-14 md:py-20 px-5 sm:px-8">
         <h2 className="text-2xl font-bold text-foreground text-center mb-8">{isTh ? "หัวข้อที่เกี่ยวข้อง" : "Related Topics"}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
@@ -254,11 +254,11 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-muted/30 py-20">
+      <section className="bg-muted/30 py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center space-y-6">
           <h2 className="text-3xl font-bold text-foreground">{isTh ? "สนใจ 41 Algorithms?" : "Explore Our 41 Algorithms"}</h2>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href={`${localePrefix}/contact`} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-white font-medium text-sm hover:bg-warm-amber/90 transition-colors">
+            <Link href={`${localePrefix}/contact`} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-brand-ink font-medium text-sm hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ขอ Demo" : "Request Demo"} <ArrowRight size={16} />
             </Link>
             <Link href={`${localePrefix}/docs`} className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-muted transition-colors">

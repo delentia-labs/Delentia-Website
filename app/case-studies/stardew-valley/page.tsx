@@ -120,7 +120,7 @@ const content: Record<Locale, LocaleContent> = {
 const npcGroups = [
   {
     category: "ACCUMULATE",
-    color: "#D4A853",
+    color: "#6aa84f",
     icon: "💰",
     npcs: ["Pierre", "Willy", "Clint", "Robin", "Marnie"],
     en: "Economic self-interest: merchants who trade, hoard, and negotiate.",
@@ -172,7 +172,7 @@ const pipelinePhases = [
 ]
 
 const eventGroups = [
-  { category: "Economic", color: "#D4A853", events: ["player_sold_item", "player_bought_item", "npc_transaction", "price_changed"] },
+  { category: "Economic", color: "#6aa84f", events: ["player_sold_item", "player_bought_item", "npc_transaction", "price_changed"] },
   { category: "Social", color: "#C89BC4", events: ["player_gave_gift", "npc_dialogue_triggered", "npc_relationship_changed", "festival_started"] },
   { category: "Environmental", color: "#7B9E87", events: ["season_changed", "day_started", "player_entered_area", "resource_harvested"] },
   { category: "Conflict", color: "#C4745B", events: ["npc_attacked", "player_attacked_npc", "theft_detected"] },
@@ -360,7 +360,7 @@ export default async function StardewValleyCaseStudyPage() {
               {copy.backLabel}
             </Link>
 
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-warm-amber bg-[rgba(212,168,83,0.08)] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-warm-amber">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-warm-amber bg-[rgba(104,176,74,0.08)] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-warm-amber">
               <span>🎮</span>
               <span>{copy.badge}</span>
             </div>
@@ -548,7 +548,7 @@ export default async function StardewValleyCaseStudyPage() {
                         className="h-2 w-2 shrink-0 rounded-full"
                         style={{
                           background:
-                            action.severity === "high" ? "#C4745B" : action.severity === "medium" ? "#D4A853" : "#7B9E87",
+                            action.severity === "high" ? "#C4745B" : action.severity === "medium" ? "#6aa84f" : "#7B9E87",
                         }}
                       />
                       <div>
@@ -584,7 +584,7 @@ export default async function StardewValleyCaseStudyPage() {
         </section>
 
         <section className="px-4 py-16">
-          <div className="mx-auto max-w-5xl rounded-3xl border border-warm-amber/25 bg-[rgba(212,168,83,0.04)] p-8 dark:bg-[rgba(212,168,83,0.05)]">
+          <div className="mx-auto max-w-5xl rounded-3xl border border-warm-amber/25 bg-[rgba(104,176,74,0.04)] p-8 dark:bg-[rgba(104,176,74,0.05)]">
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
               <div>
                 <h2 className="mb-3 text-2xl font-bold sm:text-3xl">{copy.seoSummaryTitle}</h2>
@@ -624,11 +624,11 @@ export default async function StardewValleyCaseStudyPage() {
 
         <section className="px-4 py-20">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="rounded-3xl border border-warm-amber/25 bg-[rgba(212,168,83,0.04)] p-10 dark:bg-[rgba(212,168,83,0.05)]">
+            <div className="rounded-3xl border border-warm-amber/25 bg-[rgba(104,176,74,0.04)] p-10 dark:bg-[rgba(104,176,74,0.05)]">
               <h2 className="mb-4 text-2xl font-bold sm:text-3xl">{copy.ctaTitle}</h2>
               <p className="mb-8 text-sm leading-relaxed text-muted-foreground">{copy.ctaDescription}</p>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href={`${localePrefix}/protocols/jitna-rfc-001`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c39a44]">
+                <Link href={`${localePrefix}/protocols/jitna-rfc-001`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-warm-amber/90">
                   {copy.ctaPrimary}
                   <ArrowRight size={16} />
                 </Link>

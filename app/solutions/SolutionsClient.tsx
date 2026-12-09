@@ -66,7 +66,7 @@ const solutions = [
     id: "routing",
     href: "/solutions/dynamic-ai-routing",
     icon: GitBranch,
-    color: "#D4A853",
+    color: "#6aa84f",
     titleEn: "Dynamic AI Routing",
     titleTh: "Dynamic AI Routing",
     descEn: "Intelligent Multi-LLM routing across 9 tiers of algorithms — ensuring optimal model selection for every task with cost optimization.",
@@ -181,7 +181,7 @@ export default function SolutionsPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-[radial-gradient(circle_at_top,rgba(212,168,83,0.10),transparent_42%)]">
+      <section className="relative overflow-hidden border-b border-border bg-[radial-gradient(circle_at_top,rgba(104,176,74,0.10),transparent_42%)]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 md:grid-cols-[minmax(0,1.2fr)_minmax(320px,420px)] md:py-28">
           <div className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-warm-terracotta/30 bg-warm-terracotta/10 px-4 py-1.5 text-sm font-medium text-warm-terracotta">
@@ -206,7 +206,7 @@ export default function SolutionsPage() {
               ))}
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href={localHref("/contact")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#C49A48]">
+              <Link href={localHref("/contact")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:bg-warm-amber/90">
                 {isTh ? "คุยกับทีมงาน" : "Talk to the Team"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -273,7 +273,7 @@ export default function SolutionsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {problems.map((p, i) => (
             <m.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }} whileHover={{ y: -4, scale: 1.006, transition: { duration: 0.24 } }}
-              className="p-5 rounded-2xl border border-border bg-card text-center main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(212,168,83,0.09)] transition-[border-color,box-shadow] duration-300">
+              className="p-5 rounded-2xl border border-border bg-card text-center main-page-reactive-card group hover:border-warm-amber/40 hover:shadow-[0_12px_28px_rgba(104,176,74,0.09)] transition-[border-color,box-shadow] duration-300">
               <p.icon className="mx-auto mb-3 text-warm-terracotta" size={28} />
               <p className="text-sm font-semibold text-foreground">{isTh ? p.th : p.en}</p>
             </m.div>
@@ -286,7 +286,7 @@ export default function SolutionsPage() {
         <div className="max-w-5xl mx-auto px-4 space-y-12">
           {solutions.map((sol) => (
             <m.div key={sol.id} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} whileHover={{ y: -4, scale: 1.006, transition: { duration: 0.24 } }}
-              className="rounded-2xl border border-border bg-card overflow-hidden main-page-reactive-card hover:border-warm-amber/40 hover:shadow-[0_16px_36px_rgba(212,168,83,0.09)] transition-[border-color,box-shadow] duration-300">
+              className="rounded-2xl border border-border bg-card overflow-hidden main-page-reactive-card hover:border-warm-amber/40 hover:shadow-[0_16px_36px_rgba(104,176,74,0.09)] transition-[border-color,box-shadow] duration-300">
               <div className="grid grid-cols-1 lg:grid-cols-5">
                 <div className="p-6 sm:p-8 lg:col-span-3">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border mb-5" style={{ backgroundColor: `${sol.color}10`, borderColor: `${sol.color}30` }}>
@@ -347,7 +347,7 @@ export default function SolutionsPage() {
                 <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground"><item.icon className="w-4 h-4 text-warm-amber shrink-0" />{item.t}</li>
               ))}
             </ul>
-            <Link href={localHref("/contact")} className="inline-flex items-center px-5 py-2.5 rounded-lg bg-warm-amber text-white text-sm font-medium hover:bg-[#C49A48] transition-colors">
+            <Link href={localHref("/contact")} className="inline-flex items-center px-5 py-2.5 rounded-lg bg-warm-amber text-brand-ink text-sm font-medium hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ติดต่อฝ่ายขาย" : "Contact Sales"}
             </Link>
           </div>
@@ -403,7 +403,7 @@ const result = await client.execute({
             </div>
             <h2 className="text-2xl font-bold text-foreground">{isTh ? "สำหรับ SMEs" : "For SMEs"}</h2>
             <p className="text-muted-foreground">{isTh ? "Enterprise-grade AI ในราคาที่เข้าถึงได้ — ลดต้นทุนด้วย RCTDB compression (ยังไม่ได้วัด)" : "Governed AI you can run yourself, with delta storage that is 39–90% smaller than full snapshots, measured in bytes."}</p>
-            <Link href={localHref("/pricing")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-white text-sm font-medium hover:bg-[#C49A48] transition-colors">
+            <Link href={localHref("/pricing")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-brand-ink text-sm font-medium hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ดูราคา" : "View Pricing"} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -464,7 +464,7 @@ const result = await client.execute({
           <h2 className="text-3xl font-bold text-foreground">{isTh ? "ค้นหาโซลูชันของคุณ" : "Find Your Solution"}</h2>
           <p className="text-muted-foreground">{isTh ? "ไม่แน่ใจว่าแผนใดเหมาะกับคุณ? ติดต่อทีมงาน" : "Not sure which plan is right? Talk to our team."}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href={localHref("/contact")} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-white font-medium text-sm hover:bg-[#C49A48] transition-colors">
+            <Link href={localHref("/contact")} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-warm-amber text-brand-ink font-medium text-sm hover:bg-warm-amber/90 transition-colors">
               {isTh ? "ติดต่อเรา" : "Contact Us"} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href={localHref("/docs")} className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-muted transition-colors">

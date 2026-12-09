@@ -14,6 +14,10 @@ export const SITE_PUBLIC_SDK_EVIDENCE_LABEL = "Public SDK verification lane"
 export const SITE_ENTERPRISE_EVIDENCE_LABEL = "CI-verified full suite" // was "Enterprise runtime snapshot" (withdrawn: not verifiable)
 export const SITE_RESEARCH_EVIDENCE_LABEL = "Research evaluation lane"
 export const SITE_PUBLIC_SDK_COVERAGE = "92.10%"
+// Round 120M (item 3): where the public test count comes from, shown next to the number on every page
+export const SITE_PUBLIC_SDK_RUN_ID = "43570824206"
+export const SITE_PUBLIC_SDK_RUN_DATE = "2026-11-14"
+export const SITE_PUBLIC_SDK_RUN_URL = `https://github.com/delentia-labs/Delentia-OS/actions/runs/${SITE_PUBLIC_SDK_RUN_ID}`
 export const SITE_EVIDENCE_LAST_UPDATED = "2026-10-30"
 export const SITE_MICROSERVICE_COUNT = 52 // measured 2026-10-12: 52 services of the private layer answered at the same time as containers on one machine (a 53rd cannot run yet); not a production figure. 62 was a count of folders and is withdrawn
 export const SITE_ALGORITHM_COUNT = 41
@@ -79,6 +83,7 @@ export const PUBLIC_ROUTE_PRIORITIES: Record<string, number> = {
   "/authors/rct-research-desk": 0.65,
   "/case-studies/stardew-valley": 0.71,
   "/compare": 0.75,
+  "/compare/delentia-vs-hermes-agent": 0.8,
   "/compare/constitutional-ai-vs-rag": 0.75,
   "/compare/delentia-labs-vs-llm-apis": 0.75,
   "/compare/verification-vs-prompt-engineering": 0.75,
@@ -221,6 +226,7 @@ export const PUBLIC_ROUTES = [
   "/authors/rct-research-desk",
   "/case-studies/stardew-valley",
   "/compare",
+  "/compare/delentia-vs-hermes-agent",
   "/compare/constitutional-ai-vs-rag",
   "/compare/delentia-labs-vs-llm-apis",
   "/compare/verification-vs-prompt-engineering",

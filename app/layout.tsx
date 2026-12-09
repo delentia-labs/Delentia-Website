@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk, Space_Mono, Kanit } from "next/font/google"
+import { Inter, Prompt, JetBrains_Mono } from "next/font/google"
 import { LocaleLangSync } from "@/components/locale-lang-sync"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -16,7 +16,7 @@ const themeBootstrapScript = `(() => {
   try {
     const stored = localStorage.getItem('theme');
     const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const theme = stored === 'dark' || stored === 'light' ? stored : system;
+    const theme = stored === 'light' ? 'light' : stored === 'system' ? system : 'dark';
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     root.classList.toggle('light', theme === 'light');
@@ -48,23 +48,11 @@ const verification = googleSiteVerification || bingSiteVerification
     }
   : undefined
 
-/* Display: Space Grotesk (headings) — preload=true, optional: commits to
-   size-adjusted fallback at 100ms with NO swap. Same fix as Kanit (06 May 2026):
-   with "fallback" the 3000ms swap window caused Lighthouse to measure LCP at the
-   font-swap repaint (~5s on throttled 4G) rather than at first paint.
-   "optional" eliminates swap repaint; first-time EN visitors see "Space Grotesk
-   Fallback" (Arial size-adjusted via adjustFontFallback); on cached loads the real
-   font renders correctly. Manual <link rel="preload"> in <head> below bypasses the
-   missing preload bug in Next.js 16 variable-mode fonts. */
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  preload: true,
-  adjustFontFallback: true,
-})
-
-/* Body: Inter — preload=true for clean first render */
+/* W1 (Round 120): one type system shared with the Delentia Desk.
+   Latin: Inter for headings and body (one family, weights do the hierarchy).
+   Thai: Prompt (the Desk's Thai face). Code and data: JetBrains Mono.
+   --font-display and --font-sans both point at Inter so the ~150 files that use
+   font-display keep working without edits. */
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -72,17 +60,22 @@ const inter = Inter({
   preload: true,
 })
 
-/* Mono: Space Mono */
-const spaceMono = Space_Mono({
+const interDisplay = Inter({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  variable: "--font-display",
+  display: "swap",
+  preload: false,
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
   variable: "--font-mono",
   display: "swap",
   preload: false,
 })
 
-/* Thai: Kanit (matches geometric style) — display: swap for instant clean typography */
-const kanit = Kanit({
+const prompt = Prompt({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--rct-font-thai",
@@ -242,7 +235,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable} ${kanit.variable} antialiased`}
+        className={`${interDisplay.variable} ${inter.variable} ${jetbrainsMono.variable} ${prompt.variable} antialiased`}
       >
         {/* GTM noscript fallback */}
         {gtmId && (

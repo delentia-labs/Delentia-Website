@@ -214,7 +214,7 @@ export default function TraceConsoleSimulator({ language = "en" }: { language?: 
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-[#0d0d0d] font-mono text-xs text-neutral-300 shadow-2xl">
+      <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-[#0e1611] font-mono text-xs text-neutral-300 shadow-2xl">
         
         <div className="flex items-center justify-between bg-neutral-900 px-4 py-2 border-b border-neutral-800">
           <div className="flex items-center gap-1.5">
@@ -283,7 +283,7 @@ export default function TraceConsoleSimulator({ language = "en" }: { language?: 
               <div className="pl-4 border-l border-neutral-800 space-y-0.5">
                 <div className="text-cyan-400 font-semibold">├── Step 1: Input Control (TOON Compression / ALGO-42)</div>
                 <div className="pl-4 text-neutral-400">├── Raw Request: "{currentScenario.intent}" ({currentScenario.intent.length} chars)</div>
-                <div className="pl-4 text-neutral-400 truncate">├── TOON Serialized: <span className="text-pink-400">{currentScenario.toonSerialized}</span></div>
+                <div className="pl-4 text-neutral-400 truncate">├── Request text: <span className="text-pink-400">{currentScenario.toonSerialized}</span></div>
                 <div className="pl-4 text-neutral-400">└── Token Savings: <span className="text-green-400 font-semibold">{currentScenario.toonSavings}</span> (character reduction)</div>
               </div>
             )}

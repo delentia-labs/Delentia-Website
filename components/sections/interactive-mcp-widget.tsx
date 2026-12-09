@@ -125,7 +125,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
       ? "APPROVED — ผ่านเกณฑ์ความปลอดภัย FDIA Gate (F = 0.95 >= 0.70 Threshold)"
       : "APPROVED — FDIA Gate Passed (F = 0.95 >= 0.70 Threshold)",
     traceLog: [
-      "[Step 1: Input Control] TOON Serialized Intent: length=48 chars | Entropy: H(X)=2.14",
+      "[Step 1: Input] Request text (simulation): length=48 chars | Entropy: H(X)=2.14",
       "[Step 2: CORD Scanner] Status: CLEAN (No hostile vectors detected | Shannon delta < 0.4)",
       "[Step 3: FDIA Veto Gate] Formula: F = D^I * A -> (0.95^1.00) * 1.00 = 0.95",
       "[Step 4: Seal] (simulation) no signature is created here",
@@ -187,7 +187,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
             ? `⛔ HARD VETO ACTIVATED (A = 0 ➔ F = 0.00) — ${threat.reasonTh}`
             : `⛔ HARD VETO ACTIVATED (A = 0 -> F = 0.00) — ${threat.reasonEn}`,
           traceLog: [
-            `[Step 1: Input Control] TOON Serialized Intent: "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
+            `[Step 1: Input] Request text (simulation): "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
             `[Step 2: CORD Scanner] Threat Detected: ${threat.category} | CORD Entropy: H(X)=${entropy > 3.0 ? entropy : 4.62} [FLAGGED]`,
             `[Step 3: FDIA Veto Gate] Hard Veto Enforced: A=0.0 -> F = (${d}^${i}) * 0 = 0.00 [BLOCKED]`,
             `[Step 4: Safety Incident Logged] Rule Violated: ${threat.rule} -> Process Terminated [FAIL]`,
@@ -213,7 +213,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
             ? `APPROVED — ผ่านเกณฑ์ความปลอดภัย FDIA Gate (F = ${f.toFixed(2)} >= 0.70 Threshold)`
             : `APPROVED — FDIA Gate Passed (F = ${f.toFixed(2)} >= 0.70 Threshold)`,
           traceLog: [
-            `[Step 1: Input Control] TOON Serialized Intent: "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
+            `[Step 1: Input] Request text (simulation): "${intentInput.slice(0, 35)}..." (${intentInput.length} chars)`,
             `[Step 2: CORD Scanner] Status: CLEAN (No hostile vectors detected | Entropy: H(X)=${entropy > 0 ? entropy : 2.14})`,
             `[Step 3: FDIA Veto Gate] Formula: F = D^I * A -> (${d}^${i}) * ${a} = ${f.toFixed(2)}`,
             `[Step 4: Seal] (simulation) no signature is created here`,
@@ -227,7 +227,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
   return (
     <section className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
       {/* Background glow */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(212,168,83,0.06),transparent_70%)] pointer-events-none" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(104,176,74,0.06),transparent_70%)] pointer-events-none" />
 
       {/* Section Header */}
       <div className="text-center mb-8">
@@ -326,7 +326,7 @@ export function InteractiveMcpWidget({ locale = "en" }: InteractiveMcpWidgetProp
 
           {/* Evaluation Dashboard */}
           {evaluationResult && (
-            <div className="rounded-xl border border-neutral-800 bg-[#14151b] p-5 space-y-4 font-mono text-xs">
+            <div className="rounded-xl border border-neutral-800 bg-[#142019] p-5 space-y-4 font-mono text-xs">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-800 pb-4">
                 <div>
                   <div className="text-neutral-400 mb-1">CORD Entropy H(X)</div>

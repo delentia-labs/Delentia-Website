@@ -1,13 +1,11 @@
-﻿"use client"
+"use client"
 
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { useLanguage } from "@/components/language-provider"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight, Check } from "lucide-react"
 import { getLocaleFromPathname } from "@/lib/i18n"
 import { SOCIAL_LINKS } from "@/lib/site-config"
+import { DOWNLOAD_URL } from "@/lib/home-copy"
+import { PageShell, PageHero, Section, ButtonLink, localeHref, thc, type Locale } from "@/components/site/page-parts"
 
 // Round 87 (claims review). This page used to present three products: "Delentia Platform" (a testing and
 // certification platform), "Delentia AI" (a Personal Agent OS / creative engine) and "SignedAI" (a hallucination
@@ -86,68 +84,66 @@ const products: Product[] = [
 export default function ProductsPage() {
   const { language } = useLanguage()
   const pathname = usePathname()
-  const isTh = language === "th"
-  const locale = getLocaleFromPathname(pathname) || language
-  const localePrefix = locale === "th" ? "/th" : "/en"
+  const locale: Locale = (getLocaleFromPathname(pathname) || language) === "th" ? "th" : "en"
+  const isTh = locale === "th"
+  const c = thc(locale)
 
+  // Round 120M (item 5): same words as before, rebuilt on the home page's parts (one column, hairline
+  // grid, one accent). No card shadows and no hover motion.
   return (
-    <main className="min-h-screen bg-background" id="main-content">
-      <Navbar />
-
-      <section className="pt-28 pb-10 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
-            {isTh ? "สิ่งที่ติดตั้งและใช้ได้ตอนนี้" : "What you can install and use today"}
-          </h1>
-          <p className="text-base text-muted-foreground max-w-3xl">
-            {isTh
-              ? "สามชิ้น ทั้งหมดโอเพนซอร์ส ไม่มีบริการโฮสต์ ไม่มีราคา และไม่มีลูกค้าองค์กร ผลิตภัณฑ์ที่เคยแสดงในหน้านี้ (Delentia Platform สำหรับทดสอบ, Delentia AI, SignedAI แบบ API) ไม่ได้เปิดให้บริการตามที่บรรยายไว้ และถูกถอนแล้ว"
-              : "Three pieces, all open source. There is no hosted service, no price and no enterprise customer. The products this page used to show (a Delentia Platform for testing, Delentia AI, SignedAI as an API) were not offered as described and have been withdrawn."}
-          </p>
+    <PageShell locale={locale}>
+      <PageHero
+        locale={locale}
+        title={isTh ? "สิ่งที่ติดตั้งและใช้ได้ตอนนี้" : "What you can install and use today"}
+        lead={isTh
+          ? "สามชิ้น ทั้งหมดโอเพนซอร์ส ไม่มีบริการโฮสต์ ไม่มีราคา และไม่มีลูกค้าองค์กร"
+          : "Three pieces, all open source. There is no hosted service, no price and no enterprise customer."}
+      >
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={DOWNLOAD_URL} primary>{isTh ? "ดาวน์โหลดสำหรับ Windows" : "Download for Windows"}</ButtonLink>
+          <ButtonLink locale={locale} href={SOCIAL_LINKS.platformGithub}>{isTh ? "ดูโค้ดบน GitHub" : "Read the code on GitHub"}</ButtonLink>
         </div>
-      </section>
+      </PageHero>
 
-      <section className="px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-3">
+      <Section
+        locale={locale}
+        id="pieces"
+        title={isTh ? "สามชิ้น และแต่ละชิ้นทำอะไร" : "The three pieces, and what each does"}
+      >
+        <div className="sg-ways">
           {products.map((product) => (
-            <div key={product.id} className="flex flex-col rounded-2xl border border-border bg-card p-6">
-              <h2 className="text-lg font-bold text-foreground">{product.title}</h2>
-              <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-warm-amber">{isTh ? product.tag.th : product.tag.en}</span>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{isTh ? product.desc.th : product.desc.en}</p>
-              <ul className="mt-4 space-y-2 flex-1">
+            <div key={product.id}>
+              <h3>{product.title}</h3>
+              <p className={`st-tag ${c}`}>{isTh ? product.tag.th : product.tag.en}</p>
+              <p className={c}>{isTh ? product.desc.th : product.desc.en}</p>
+              <ul className="st-list">
                 {product.features.map((feature) => (
-                  <li key={feature.en} className="flex items-start gap-2 text-xs text-muted-foreground">
-                    <Check size={14} className="mt-0.5 shrink-0 text-warm-sage" />
-                    <span>{isTh ? feature.th : feature.en}</span>
-                  </li>
+                  <li key={feature.en} className={c}>{isTh ? feature.th : feature.en}</li>
                 ))}
               </ul>
-              <code className="mt-5 block rounded-lg bg-muted px-3 py-2 font-mono text-xs text-foreground">{product.install}</code>
-              <a href={product.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-warm-amber hover:underline">
-                {isTh ? product.hrefLabel.th : product.hrefLabel.en}
-                <ArrowRight size={14} />
+              <code className="st-cmd">{product.install}</code>
+              <a href={product.href} target="_blank" rel="noopener noreferrer" className={c}>
+                {isTh ? `${product.title} บน ${product.hrefLabel.th}` : `${product.title} on ${product.hrefLabel.en}`}
               </a>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row">
-          <Link href={`${localePrefix}/pricing`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white hover:bg-[#C49A48] transition-colors">
-            {isTh ? "วิธีใช้และสิ่งที่ยังไม่มี" : "How to use it, and what does not exist"}
-            <ArrowRight size={14} />
-          </Link>
-          <Link href={`${localePrefix}/products/signed-ai`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary transition-colors">
-            {isTh ? "คณะลูกขุน SignedAI" : "The SignedAI jury"}
-          </Link>
-          <Link href={`${localePrefix}/benchmark`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary transition-colors">
-            {isTh ? "ดูสิ่งที่วัดแล้ว" : "See what is measured"}
-          </Link>
+      <Section
+        locale={locale}
+        id="withdrawn"
+        title={isTh ? "สิ่งที่หน้านี้เคยแสดง และถอนไปแล้ว" : "What this page used to show, and why it is gone"}
+        lead={isTh
+          ? "Delentia Platform สำหรับทดสอบ, Delentia AI และ SignedAI แบบ API ไม่ได้เปิดให้บริการตามที่บรรยายไว้ จึงถูกถอนออก แนวคิดของมันอยู่ในรันไทม์โอเพนซอร์สแล้ว เช่น คณะลูกขุน SignedAI เป็นส่วนหนึ่งของ Delentia OS"
+          : "A Delentia Platform for testing, Delentia AI, and SignedAI as an API were not offered as described, so they were withdrawn. Their ideas live in the open-source runtime: the SignedAI jury, for example, is a part of Delentia OS."}
+      >
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={localeHref(locale, "/benchmark")}>{isTh ? "ดูสิ่งที่วัดแล้ว" : "See what is measured"}</ButtonLink>
+          <ButtonLink locale={locale} href={localeHref(locale, "/pricing")}>{isTh ? "วิธีใช้และสิ่งที่ยังไม่มี" : "How to use it, and what does not exist"}</ButtonLink>
+          <ButtonLink locale={locale} href={localeHref(locale, "/products/signed-ai")}>{isTh ? "คณะลูกขุน SignedAI" : "The SignedAI jury"}</ButtonLink>
         </div>
-      </section>
-
-      <Footer />
-    </main>
+      </Section>
+    </PageShell>
   )
 }

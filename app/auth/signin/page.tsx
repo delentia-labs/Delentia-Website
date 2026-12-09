@@ -137,7 +137,7 @@ export default function SignInPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-warm-amber px-4 py-2.5 text-sm font-semibold text-warm-charcoal transition hover:bg-warm-amber/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-warm-amber px-4 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-warm-amber/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>

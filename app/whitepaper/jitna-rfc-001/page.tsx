@@ -148,7 +148,7 @@ export default async function JitnaRFC001Page() {
               {isEn ? "Explore the JITNA Protocol" : "สำรวจ JITNA Protocol"}
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href={`${localePrefix}/protocols/jitna-rfc-001`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c39a44]">
+              <Link href={`${localePrefix}/protocols/jitna-rfc-001`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-warm-amber/90">
                 {isEn ? "Interactive JITNA Diagram" : "JITNA Diagram แบบโต้ตอบ"} <ArrowRight size={16} />
               </Link>
               <Link href={`${localePrefix}/whitepaper/fdia-equation-v2`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-warm-amber/40 px-6 py-3 text-sm font-semibold text-warm-amber transition-colors hover:bg-warm-amber/8">

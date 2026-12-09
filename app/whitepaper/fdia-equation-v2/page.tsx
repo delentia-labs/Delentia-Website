@@ -140,7 +140,7 @@ export default async function FDIAEquationV2Page() {
               {isEn ? "Explore the FDIA Implementation" : "สำรวจการ Implement FDIA"}
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href={`${localePrefix}/protocols/fdia-equation`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c39a44]">
+              <Link href={`${localePrefix}/protocols/fdia-equation`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-warm-amber px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-warm-amber/90">
                 {isEn ? "Interactive FDIA Diagram" : "FDIA Diagram แบบโต้ตอบ"} <ArrowRight size={16} />
               </Link>
               <Link href={`${localePrefix}/whitepaper/jitna-rfc-001`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-warm-amber/40 px-6 py-3 text-sm font-semibold text-warm-amber transition-colors hover:bg-warm-amber/8">

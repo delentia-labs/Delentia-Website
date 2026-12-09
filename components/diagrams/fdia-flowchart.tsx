@@ -128,9 +128,9 @@ const nodes: FDIANode[] = [
     visualRoleTh: "ชั้นผลลัพธ์",
     chip: "Strategic output",
     chipTh: "ผลลัพธ์เชิงกลยุทธ์",
-    color: "#D4A853",
-    glow: "rgba(212,168,83,0.24)",
-    badgeClass: "bg-amber-100 text-[#D4A853] dark:bg-[#36270f]",
+    color: "#6aa84f",
+    glow: "rgba(104,176,74,0.24)",
+    badgeClass: "bg-amber-100 text-warm-amber dark:bg-[#36270f]",
     icon: pixelIcons.flag,
     x: 86,
     y: 52,
@@ -234,8 +234,8 @@ export default function FDIAFlowchart({ compact = false, forceDark = false, blue
     <div className={shellClassName}>
       <div className={`grid gap-0 ${blueprintOnly ? "" : compact ? "xl:grid-cols-[minmax(0,1.16fr)_minmax(280px,0.84fr)]" : "xl:grid-cols-[minmax(0,1.38fr)_minmax(300px,0.84fr)]"}`}>
         <div className={`relative overflow-hidden px-4 py-4 sm:px-5 sm:py-5 ${leftPaneMinHeightClass}`}>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.12),transparent_28%),radial-gradient(circle_at_82%_18%,rgba(137,180,200,0.09),transparent_24%),linear-gradient(180deg,rgba(33,29,27,0.82),rgba(21,20,20,0.96))]" />
-          <div className="absolute inset-3 rounded-[22px] border border-[rgba(212,168,83,0.14)] bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.12),transparent_28%),radial-gradient(circle_at_82%_18%,rgba(137,180,200,0.09),transparent_24%),linear-gradient(180deg,rgba(33,29,27,0.82),rgba(21,20,20,0.96))]" />
+          <div className="absolute inset-3 rounded-[22px] border border-[rgba(104,176,74,0.14)] bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))]" />
           <div className="absolute inset-3 bg-[linear-gradient(rgba(176,150,111,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(176,150,111,0.08)_1px,transparent_1px)] bg-size-[52px_52px] opacity-45" />
 
           {blueprintOnly ? null : (
@@ -252,7 +252,7 @@ export default function FDIAFlowchart({ compact = false, forceDark = false, blue
                   </p>
                 )}
               </div>
-              <div className="rounded-full border border-warm-amber/20 bg-[rgba(212,168,83,0.08)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-warm-amber shadow-sm">
+              <div className="rounded-full border border-warm-amber/20 bg-[rgba(104,176,74,0.08)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-warm-amber shadow-sm">
                 {compact ? (isEn ? "FDIA Core" : "FDIA Core") : isEn ? "Future = Data^Intent × Architect" : "Future = Data^Intent × Architect"}
               </div>
             </div>
@@ -318,7 +318,7 @@ export default function FDIAFlowchart({ compact = false, forceDark = false, blue
               })}
             </svg>
 
-            <div className={`absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-[22px] border border-[rgba(212,168,83,0.18)] bg-[linear-gradient(180deg,rgba(35,37,41,0.94),rgba(25,28,34,0.96))] text-center shadow-[0_14px_36px_rgba(8,8,10,0.28)] backdrop-blur ${equationCoreWidthClass} ${blueprintOnly ? "px-2.5 py-2" : compact ? "px-3 py-2.5" : "px-4 py-3.5"}`}>
+            <div className={`absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-[22px] border border-[rgba(104,176,74,0.18)] bg-[linear-gradient(180deg,rgba(35,37,41,0.94),rgba(25,28,34,0.96))] text-center shadow-[0_14px_36px_rgba(8,8,10,0.28)] backdrop-blur ${equationCoreWidthClass} ${blueprintOnly ? "px-2.5 py-2" : compact ? "px-3 py-2.5" : "px-4 py-3.5"}`}>
               <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#a89f92]">
                 {compact ? (isEn ? "Operational Readout" : "Operational Readout") : isEn ? "Equation Core" : "แกนสมการ"}
               </div>
@@ -501,7 +501,7 @@ export default function FDIAFlowchart({ compact = false, forceDark = false, blue
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-              <div className="rounded-[20px] border border-warm-amber/16 bg-[linear-gradient(180deg,rgba(212,168,83,0.08),rgba(255,255,255,0.03))] p-4">
+              <div className="rounded-[20px] border border-warm-amber/16 bg-[linear-gradient(180deg,rgba(104,176,74,0.08),rgba(255,255,255,0.03))] p-4">
                 <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-warm-amber">
                   {isEn ? "Intent Lift" : "พลังของ Intent"}
                 </div>

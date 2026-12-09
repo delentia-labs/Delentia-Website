@@ -192,7 +192,7 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
     : isOnDarkHero
       ? "text-white/90"
       : isDark
-        ? "text-warm-gray/70"
+        ? "text-warm-light-gray/80"
         : "text-warm-gray"
 
   const navTextActiveClass = isArticleVariant
@@ -320,15 +320,12 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
             />
 
             <div className="flex items-center gap-2 shrink-0">
-              <Link
-                href="https://delentia-gateway-main-c7624a5.zuplo.site"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 text-xs font-semibold shadow-sm transition-all hover:scale-105"
+              <a
+                href="https://github.com/delentia-labs/Delentia-OS/releases/latest/download/Delentia-Setup.exe"
+                className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand/90"
               >
-                <span>MCP docs</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
-              </Link>
+                {locale === "th" ? "ดาวน์โหลด" : "Download"}
+              </a>
 
               <UtilityActions
                 mode="desktop"
@@ -340,7 +337,7 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
               <button
                 type="button"
                 onClick={() => setMobileOpen((current) => !current)}
-                className={`lg:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full transition-colors ${
+                className={`min-[1200px]:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full transition-colors ${
                   isDark ? "text-white hover:bg-white/8" : "text-warm-charcoal hover:bg-warm-sand/55"
                 }`}
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}

@@ -177,7 +177,7 @@ export default async function PlatformPage() {
               {p("subtitle")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-white">
+              <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-brand-ink">
                 <Link href="/docs">
                   {p("cta_primary")} <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -580,7 +580,7 @@ export default async function PlatformPage() {
             {p("cta_final_desc")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-white">
+            <Button asChild className="gap-2 bg-warm-amber hover:bg-warm-amber/90 text-brand-ink">
               <Link href="/docs">
                 {p("cta_docs")} <ArrowRight className="w-4 h-4" />
               </Link>

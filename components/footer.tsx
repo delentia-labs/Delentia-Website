@@ -36,62 +36,42 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
 
   const toggleSection = (title: string) => setOpenSections(prev => ({ ...prev, [title]: !prev[title] }))
 
+  // The footer follows the five groups of the main menu. Older pages are still served; they are just not listed here.
   const footerLinks = {
-    [isTh ? "โซลูชัน" : "Solutions"]: [
-      { label: isTh ? "โซลูชันทั้งหมด" : "All Solutions", href: "/solutions" },
-      { label: isTh ? "ป้องกัน Hallucination" : "Hallucination Prevention", href: "/solutions/ai-hallucination-prevention" },
-      { label: "Enterprise AI Memory", href: "/solutions/enterprise-ai-memory" },
-      { label: "Dynamic AI Routing", href: "/solutions/dynamic-ai-routing" },
-    ],
-    [isTh ? "ผลิตภัณฑ์" : "Products"]: [
-      { label: "Delentia Platform", href: "/products/delentia-platform" },
-      { label: "DelentiaAI", href: "/products/delentia-ai" },
-      { label: "SignedAI", href: "/products/signed-ai" },
+    [isTh ? "ผลิตภัณฑ์" : "Product"]: [
+      { label: "Delentia OS", href: "/products" },
+      { label: isTh ? "ดาวน์โหลด" : "Download", href: "/downloads" },
       { label: isTh ? "ราคา" : "Pricing", href: "/pricing" },
+      { label: isTh ? "ลองด่านในเบราว์เซอร์" : "Try the gate in your browser", href: "/demo/fdia" },
     ],
-    [isTh ? "เทคโนโลยี" : "Technology"]: [
-      { label: isTh ? "ระบบหลัก" : "Core Systems", href: "/core-systems" },
+    [isTh ? "ทำงานอย่างไร" : "How it works"]: [
+      { label: isTh ? "FDIA: ใครเป็นผู้ตัดสิน" : "FDIA: who decides", href: "/technology/constitutional-ai" },
+      { label: isTh ? "การคิดแบบ RCT-7" : "RCT-7 thinking", href: "/technology/rct-7" },
+      { label: isTh ? "แพ็กเก็ตลงนาม JITNA" : "JITNA signed packets", href: "/technology/jitna" },
+      { label: isTh ? "41 อัลกอริทึม" : "41 algorithms", href: "/algorithms" },
       { label: isTh ? "สถาปัตยกรรม" : "Architecture", href: "/architecture" },
-      { label: "JITNA Protocol", href: "/technology/jitna" },
-      { label: "RCT-7 Mental OS", href: "/technology/rct-7" },
-      { label: isTh ? "Constitutional AI" : "Constitutional AI", href: "/technology/constitutional-ai" },
-      { label: isTh ? "Open SDK (Apache 2.0)" : "Open SDK (Apache 2.0)", href: SOCIAL_LINKS.platformGithub, external: true },
-      { label: isTh ? "SDK Documentation" : "SDK Documentation", href: SOCIAL_LINKS.platformDocs, external: true },
     ],
-    [isTh ? "ทรัพยากร" : "Resources"]: [
+    [isTh ? "ความปลอดภัยและหลักฐาน" : "Security & evidence"]: [
+      { label: isTh ? "อะไรวัดแล้ว อะไรยังไม่ได้วัด" : "What is measured, what is not", href: "/benchmark" },
+      { label: isTh ? "เราตรวจข้อความที่อ้างอย่างไร" : "How claims are checked", href: "/methodology" },
+      { label: isTh ? "การแก้ไขข้อมูล" : "Corrections", href: "/corrections" },
+      { label: isTh ? "ผลเทสต์สาธารณะ" : "Public test checkpoint", href: "/benchmark-summary" },
+    ],
+    [isTh ? "เอกสาร" : "Docs"]: [
+      { label: isTh ? "เอกสาร" : "Documentation", href: SOCIAL_LINKS.platformDocs, external: true },
       { label: "Whitepaper", href: "/whitepaper" },
+      { label: isTh ? "บันทึกการเปลี่ยนแปลง" : "Changelog", href: "/changelog" },
+      { label: isTh ? "แผนงาน" : "Roadmap", href: "/roadmap" },
       { label: isTh ? "บทความ" : "Blog", href: "/blog" },
-      { label: isTh ? "แผนงาน" : "Roadmap", href: "/roadmap", badge: "NEW" as const },
-      { label: isTh ? "Benchmark" : "Benchmark Summary", href: "/benchmark-summary" },
-      { label: isTh ? "งานวิจัย" : "Research", href: "/research" },
-      { label: isTh ? "บันทึกการเปลี่ยนแปลง" : "Changelog", href: "/changelog", badge: "NEW" as const },
-      { label: isTh ? "Ecosystem Registry" : "Ecosystem Registry", href: "/ecosystem", badge: "NEW" as const },
-      { label: isTh ? "คลัง AI Models" : "AI Models Hub", href: "/models", badge: "NEW" as const },
-      { label: isTh ? "แพ็กเกจนักพัฒนา" : "Packages Hub", href: "/packages", badge: "NEW" as const },
-      { label: isTh ? "Playground & Sandbox" : "Playground & Sandbox", href: "/playground", badge: "NEW" as const },
-      {
-        label: isTh ? "NotebookLM Architecture Guide" : "NotebookLM Architecture Guide",
-        href: "https://notebooklm.google.com/notebook/094c48f4-0f95-4c59-9962-55ef8a7e3199?authuser=1",
-        external: true,
-        badge: "NEW" as const,
-        icon: (
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="w-3.5 h-3.5 shrink-0">
-            <rect x="3" y="1" width="10" height="14" rx="1.5" fill="#E8B84B" fillOpacity="0.9" />
-            <rect x="2" y="2.5" width="3" height="11" rx="1" fill="#C4922A" />
-            <path d="M7 5.5h4.5M7 8h4.5M7 10.5h3" stroke="white" strokeWidth="1.2" strokeLinecap="round" />
-            <circle cx="13" cy="3" r="2.5" fill="#4285F4" />
-            <path d="M13 1.5v3M11.5 3h3" stroke="white" strokeWidth="0.9" strokeLinecap="round" />
-          </svg>
-        ),
-      },
+      { label: isTh ? "โค้ดบน GitHub (Apache 2.0)" : "Source on GitHub (Apache 2.0)", href: SOCIAL_LINKS.platformGithub, external: true },
     ],
-    [isTh ? "บริษัท" : "Company"]: [
-      { label: isTh ? "เกี่ยวกับเรา" : "About Us", href: "/about" },
-      { label: isTh ? "ติดต่อเรา" : "Contact", href: "/contact" },
-      { label: "FAQ", href: "/faq" },
+    [isTh ? "เกี่ยวกับเรา" : "Company"]: [
+      { label: isTh ? "เกี่ยวกับ" : "About", href: "/about" },
+      { label: isTh ? "ติดต่อ" : "Contact", href: "/contact" },
+      { label: isTh ? "คำถามที่พบบ่อย" : "FAQ", href: "/faq" },
       { label: "__div1__", href: "", divider: true as const },
       { label: "GitHub (delentia-labs)", href: SOCIAL_LINKS.github, external: true },
-      { label: isTh ? "GitHub Discussions" : "GitHub Discussions", href: "https://github.com/orgs/delentia-labs/discussions", external: true, badge: "LIVE" as const },
+      { label: "GitHub Discussions", href: "https://github.com/orgs/delentia-labs/discussions", external: true },
       { label: "__div2__", href: "", divider: true as const },
       { label: isTh ? "นโยบายความเป็นส่วนตัว" : "Privacy Policy", href: "/privacy" },
       { label: isTh ? "ข้อกำหนด" : "Terms", href: "/terms" },
@@ -171,7 +151,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
   return (
     <>
       <footer
-        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f7f1eb] dark:bg-[#151515] border-warm-light-gray dark:border-[#2A2A2A]"
+        className="relative overflow-hidden border-t transition-colors duration-300 bg-[#f6f7f3] dark:bg-[#111c15] border-warm-light-gray dark:border-[#243629]"
         role="contentinfo"
       >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -198,12 +178,12 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                 className="h-8 w-auto object-contain dark:brightness-0 dark:invert"
               />
             </Link>
-            <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mt-2 text-center text-warm-secondary dark:text-[#888] ${isTh ? "subtitle-th" : ""}`}>
+            <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mt-2 text-center text-warm-secondary dark:text-[#93a88f] ${isTh ? "subtitle-th" : ""}`}>
               {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 mt-2">
               <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-sage dark:bg-[rgba(123,158,135,0.12)] dark:text-warm-sage">{SITE_VERSION}</span>
-              <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-amber dark:bg-[rgba(212,168,83,0.1)] dark:text-warm-amber">
+              <span className="text-2xs px-2 py-0.5 rounded-full font-medium tag-amber dark:bg-[rgba(104,176,74,0.1)] dark:text-warm-amber">
                 {isTh ? "สแนปช็อตสถานะสาธารณะ" : "Public Status Snapshot"}
               </span>
             </div>
@@ -241,33 +221,22 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                         {links.map((link) => (
                           <li key={link.label}>
                             {"divider" in link && link.divider ? (
-                              <div className="border-t border-warm-light-gray/40 dark:border-[#2A2A2A] my-1.5" />
+                              <div className="border-t border-warm-light-gray/40 dark:border-[#243629] my-1.5" />
                             ) : "external" in link && link.external ? (
                               <a
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
-                                {"icon" in link && link.icon ? link.icon : null}
                                 {link.label}
-                                {"badge" in link && link.badge ? (
-                                  <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                    {link.badge}
-                                  </span>
-                                ) : null}
                               </a>
                             ) : (
                               <Link
                                 href={lh(link.href)}
-                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                                className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                               >
                                 {link.label}
-                                {"badge" in link && link.badge ? (
-                                  <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                    {link.badge}
-                                  </span>
-                                ) : null}
                               </Link>
                             )}
                           </li>
@@ -285,33 +254,22 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                     {links.map((link) => (
                       <li key={link.label}>
                         {"divider" in link && link.divider ? (
-                          <div className="border-t border-warm-light-gray/40 dark:border-[#2A2A2A] my-1.5" />
+                          <div className="border-t border-warm-light-gray/40 dark:border-[#243629] my-1.5" />
                         ) : "external" in link && link.external ? (
                           <a
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
-                            {"icon" in link && link.icon ? link.icon : null}
                             {link.label}
-                            {"badge" in link && link.badge ? (
-                              <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                {link.badge}
-                              </span>
-                            ) : null}
                           </a>
                         ) : (
                           <Link
                             href={lh(link.href)}
-                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#777] dark:hover:text-[#DDD]"
+                            className="inline-flex items-center gap-1.5 py-1 text-xs sm:text-sm transition-colors hover:underline underline-offset-2 text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#DDD]"
                           >
                             {link.label}
-                            {"badge" in link && link.badge ? (
-                              <span className="inline-flex items-center rounded-full bg-warm-amber/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7A5910] dark:text-warm-amber">
-                                {link.badge}
-                              </span>
-                            ) : null}
                           </Link>
                         )}
                       </li>
@@ -324,7 +282,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
         </div>
 
         {/* Bottom bar — 3-column: social | copyright | language toggle (Mistral pattern) */}
-        <div className="py-4 border-t border-warm-light-gray dark:border-[#2A2A2A]">
+        <div className="py-4 border-t border-warm-light-gray dark:border-[#243629]">
           <div className="flex flex-wrap items-center justify-between gap-3">
 
             {/* Left: social icons + status */}
@@ -336,7 +294,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg border flex items-center justify-center transition-all duration-200 bg-white border-warm-light-gray text-warm-gray hover:text-warm-charcoal hover:border-warm-amber/40 hover:shadow-sm dark:bg-[#222] dark:border-[#333] dark:text-[#777] dark:hover:text-[#DDD] dark:hover:border-warm-amber/40 dark:hover:shadow-none"
+                  className="w-11 h-11 rounded-lg border flex items-center justify-center transition-all duration-200 bg-white border-warm-light-gray text-warm-gray hover:text-warm-charcoal hover:border-warm-amber/40 hover:shadow-sm dark:bg-[#1b2a21] dark:border-[#2b3f31] dark:text-[#93a88f] dark:hover:text-[#DDD] dark:hover:border-warm-amber/40 dark:hover:shadow-none"
                   aria-label={link.label}
                 >
                   {link.icon}
@@ -345,7 +303,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
               </div>
               <a
                 href={`/${isTh ? "th" : "en"}/status`}
-                className="hidden sm:flex items-center gap-1.5 text-[11px] transition-colors text-warm-secondary hover:text-warm-charcoal dark:text-[#555] dark:hover:text-[#888]"
+                className="hidden sm:flex items-center gap-1.5 text-[11px] transition-colors text-warm-secondary hover:text-warm-charcoal dark:text-[#93a88f] dark:hover:text-[#e4eedd]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-warm-sage" aria-hidden="true" />
                 {isTh ? "สถานะบริการ" : "Service status"}
@@ -353,7 +311,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
             </div>
 
             {/* Center: copyright */}
-            <p className="text-[11px] text-center text-warm-secondary dark:text-[#555]">
+            <p className="text-[11px] text-center text-warm-secondary dark:text-[#93a88f]">
               &copy; {mounted ? new Date().getFullYear() : 2026} Delentia Labs — Delentia OS.{" "}
               {t("footer.rights")}
             </p>
@@ -362,7 +320,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
             <button
               onClick={toggleLanguage}
               suppressHydrationWarning
-              className="flex items-center gap-1.5 px-2.5 py-1 min-h-11 min-w-11 rounded-lg border text-[11px] font-semibold transition-colors text-warm-secondary hover:text-warm-charcoal border-warm-light-gray hover:border-warm-gray/40 bg-white hover:bg-warm-sand/60 dark:text-[#777] dark:hover:text-[#DDD] dark:border-[#333] dark:hover:border-[#555] dark:bg-[#1a1a1a] dark:hover:bg-[#222]"
+              className="flex items-center gap-1.5 px-2.5 py-1 min-h-11 min-w-11 rounded-lg border text-[11px] font-semibold transition-colors text-warm-secondary hover:text-warm-charcoal border-warm-light-gray hover:border-warm-gray/40 bg-white hover:bg-warm-sand/60 dark:text-[#93a88f] dark:hover:text-[#DDD] dark:border-[#2b3f31] dark:hover:border-[#3d5a45] dark:bg-[#142019] dark:hover:bg-[#1b2a21]"
               aria-label={language === "en" ? "EN – Switch to Thai / เปลี่ยนภาษา" : "TH – Switch to English"}
             >
               <Globe size={11} className="shrink-0" />

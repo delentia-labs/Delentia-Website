@@ -118,7 +118,7 @@ export function SovereignPricingSection({ locale = "en" }: SovereignPricingSecti
             key={idx}
             className={`relative flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 ${
               plan.highlighted
-                ? "border-warm-amber bg-warm-amber/10 shadow-[0_0_30px_rgba(212,168,83,0.18)] ring-1 ring-warm-amber/50"
+                ? "border-warm-amber bg-warm-amber/10 shadow-[0_0_30px_rgba(104,176,74,0.18)] ring-1 ring-warm-amber/50"
                 : "border-border bg-card shadow-sm hover:border-warm-amber/40 hover:shadow-md dark:bg-card/70"
             }`}
           >
@@ -145,7 +145,7 @@ export function SovereignPricingSection({ locale = "en" }: SovereignPricingSecti
                 href={plan.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-warm-amber py-3 px-4 font-mono text-xs font-bold text-warm-charcoal shadow-md transition-all hover:bg-warm-amber/90"
+                className="flex items-center justify-center gap-2 rounded-xl bg-warm-amber py-3 px-4 font-mono text-xs font-bold text-brand-ink shadow-md transition-all hover:bg-warm-amber/90"
               >
                 <span>{isThai ? plan.ctaTextTh : plan.ctaText}</span>
                 <ArrowRight className="h-3.5 w-3.5" />

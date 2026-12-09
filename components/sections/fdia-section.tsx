@@ -47,9 +47,9 @@ export default function FDIASection() {
       name: language === "en" ? "Future" : "Future (อนาคต)",
       desc:
         language === "en"
-          ? "The ultimate outcome — the Future that is created and shaped by the entire FDIA pipeline."
-          : "ผลลัพธ์สุดท้าย — Future ที่ถูกสร้างและกำหนดโดย FDIA Pipeline ทั้งหมด",
-      color: "#D4A853",
+          ? "What actually happens. Zero when any part is missing."
+          : "สิ่งที่เกิดขึ้นจริง เป็นศูนย์ทันทีถ้าขาดส่วนใดส่วนหนึ่ง",
+      color: "#6aa84f",
       toneClass: "bg-amber-500/15 text-amber-500 border border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-400 dark:border-amber-500/40",
     },
     {
@@ -57,8 +57,8 @@ export default function FDIASection() {
       name: language === "en" ? "Data" : "Data (ข้อมูล)",
       desc:
         language === "en"
-          ? "Raw data ingestion, validation, and quality scoring — the essential inputs."
-          : "การรับข้อมูลดิบ ตรวจสอบ และให้คะแนนคุณภาพ — Input ที่จำเป็น",
+          ? "How much of the evidence the request needs actually exists: the files it names, memory, a track record. A score from 0 to 1."
+          : "หลักฐานที่คำขอต้องใช้มีอยู่จริงแค่ไหน เช่น ไฟล์ที่อ้างถึง ความจำ ประวัติการทำงาน เป็นคะแนนตั้งแต่ 0 ถึง 1",
       color: "#89B4C8",
       toneClass: "bg-sky-500/15 text-sky-500 border border-sky-500/30 dark:bg-sky-500/20 dark:text-sky-400 dark:border-sky-500/40",
     },
@@ -67,8 +67,8 @@ export default function FDIASection() {
       name: language === "en" ? "Intent" : "Intent (เจตนา)",
       desc:
         language === "en"
-          ? "The exponential amplifier — clarity of purpose that multiplies Data's power."
-          : "ตัวขยายแบบ Exponential — ความชัดเจนของเป้าหมายที่ขยายพลัง Data",
+          ? "The exponent. In the gate it works as strictness: the riskier the intent, the better the data must be. No intent, no future."
+          : "เลขชี้กำลัง ในตัวกั้นทำหน้าที่เป็นความเข้มงวด เจตนายิ่งเสี่ยง ข้อมูลยิ่งต้องดี ไม่มีเจตนาก็ไม่มีอนาคต",
       color: "#C4745B",
       toneClass: "bg-rose-500/15 text-rose-500 border border-rose-500/30 dark:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/40",
     },
@@ -77,8 +77,8 @@ export default function FDIASection() {
       name: language === "en" ? "Architect" : "Architect (สถาปนิก)",
       desc:
         language === "en"
-          ? "The Human-in-the-Loop — ensuring ethical, strategic application of AI."
-          : "Human-in-the-Loop — ผู้กำกับดูแลการใช้ AI อย่างมีจริยธรรม",
+          ? "A person who designs, decides and signs. If A is zero, F is zero."
+          : "คนที่ออกแบบ ตัดสินใจ และลงนาม ถ้า A เป็นศูนย์ F ก็เป็นศูนย์",
       color: "#7B9E87",
       toneClass: "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/40",
     },
@@ -105,8 +105,8 @@ export default function FDIASection() {
           italicWord="FDIA"
           description={
             language === "en"
-              ? "Future = Data^Intent × Architect. This section has been rebuilt as a live system blueprint so it matches the current homepage language, density, and dark-mode finish."
-              : "Future = Data^Intent × Architect. ส่วนนี้ถูกจัดใหม่เป็น blueprint แบบโต้ตอบเพื่อให้สอดคล้องกับภาษาดีไซน์ล่าสุดของหน้าแรกทั้งเรื่องความหนาแน่น จังหวะ และ dark mode"
+              ? "Future = Data^Intent × Architect. The equation behind the gate: nothing risky becomes real without data behind it, a clear intent, and a person who signs."
+              : "Future = Data^Intent × Architect สมการที่อยู่เบื้องหลังตัวกั้น: สิ่งที่เสี่ยงจะไม่เกิดขึ้นจริง ถ้าไม่มีข้อมูลรองรับ ไม่มีเจตนาที่ชัด และไม่มีคนลงนาม"
           }
           pixelIcon={PIXEL_BRAIN}
         />
@@ -207,7 +207,7 @@ export default function FDIASection() {
             </div>
             <div>
               <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-warm-amber">
-                {isEn ? "Design Rationale" : "เหตุผลของดีไซน์"}
+                {isEn ? "Why A" : "ทำไมต้อง A"}
               </div>
               <h3 className="text-sm font-bold mb-1.5 text-foreground sm:text-base">
                 {language === "en"
@@ -216,8 +216,8 @@ export default function FDIASection() {
               </h3>
               <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
                 {language === "en"
-                  ? "The old art treated A as another decorative node. The redesigned section makes Architect an explicit governance layer so the whole section now speaks the same enterprise language as the rest of the homepage."
-                  : "visual เดิมทำให้ A ดูเหมือน node เชิงตกแต่งอีกตัวหนึ่ง แต่เวอร์ชันใหม่ยกระดับ Architect ให้เป็น governance layer อย่างชัดเจน เพื่อให้ทั้ง section พูดภาษาดีไซน์แบบ enterprise เดียวกับส่วนอื่นของหน้าแรก"}
+                  ? "A is the Architect: a person, not a score a model produces. The model may propose; the person decides what is allowed to happen."
+                  : "A คือ Architect ซึ่งเป็นคน ไม่ใช่คะแนนที่โมเดลคำนวณ โมเดลเสนอได้ แต่คนเป็นผู้ตัดสินว่าอะไรได้รับอนุญาตให้เกิดขึ้น"}
               </p>
             </div>
           </div>
@@ -240,14 +240,14 @@ export default function FDIASection() {
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                     animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], x: [0, 5, 0] }}
                     transition={prefersReducedMotion ? undefined : { duration: 6.4, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
-                    className="group relative flex w-full flex-col overflow-hidden rounded-[30px] border border-warm-amber/25 bg-[linear-gradient(180deg,rgba(255,251,245,0.96),rgba(255,246,233,0.92))] p-5 text-left shadow-[0_20px_48px_rgba(212,168,83,0.18)] transition-[border-color,box-shadow,transform] dark:bg-[linear-gradient(180deg,rgba(38,30,20,0.96),rgba(28,23,18,0.94))]"
+                    className="group relative flex w-full flex-col overflow-hidden rounded-[30px] border border-warm-amber/25 bg-[linear-gradient(180deg,rgba(255,251,245,0.96),rgba(255,246,233,0.92))] p-5 text-left shadow-[0_20px_48px_rgba(104,176,74,0.18)] transition-[border-color,box-shadow,transform] dark:bg-[linear-gradient(180deg,rgba(38,30,20,0.96),rgba(28,23,18,0.94))]"
                   >
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(123,158,135,0.16),transparent_34%)] opacity-80" />
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(104,176,74,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(123,158,135,0.16),transparent_34%)] opacity-80" />
                     <div className="relative z-10">
                       <div className="flex items-center justify-between gap-3">
                         <div className="inline-flex items-center gap-2 rounded-full border border-warm-amber/25 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5910] dark:text-warm-amber dark:bg-black/12">
                           <Sparkles className="h-3.5 w-3.5" />
-                          {isEn ? "Floating FDIA" : "FDIA แบบลอยตัว"}
+                          {isEn ? "Calculator" : "เครื่องคิดเลข"}
                         </div>
                         <div className="rounded-full border border-warm-amber/25 bg-warm-amber/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5910] dark:text-warm-amber">
                           {isEn ? "Open" : "เปิด"}
@@ -255,7 +255,7 @@ export default function FDIASection() {
                       </div>
 
                       <div className="mt-5 flex items-center justify-center">
-                        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-warm-amber/30 bg-[radial-gradient(circle,rgba(255,255,255,0.94),rgba(255,247,236,0.72))] shadow-[0_26px_54px_rgba(212,168,83,0.18)] dark:bg-[radial-gradient(circle,rgba(31,26,22,0.98),rgba(22,18,16,0.88))]">
+                        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-warm-amber/30 bg-[radial-gradient(circle,rgba(255,255,255,0.94),rgba(255,247,236,0.72))] shadow-[0_26px_54px_rgba(104,176,74,0.18)] dark:bg-[radial-gradient(circle,rgba(31,26,22,0.98),rgba(22,18,16,0.88))]">
                           <div className="absolute inset-[12%] rounded-full border border-warm-amber/18" />
                           <div className="absolute inset-[25%] rounded-full border border-warm-sage/20" />
                           <div className="font-mono text-[38px] font-bold tracking-[0.04em] text-foreground transition-transform duration-300 group-hover:scale-[1.04]">
@@ -271,12 +271,12 @@ export default function FDIASection() {
 
                       <div className="mt-5 space-y-2">
                         <h3 className="text-lg font-semibold text-foreground sm:text-xl">
-                          {isEn ? "Open the FDIA brief and calculator on demand" : "เปิด FDIA brief และ calculator เมื่อจำเป็น"}
+                          {isEn ? "Try the equation" : "ลองใช้สมการ"}
                         </h3>
                         <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
                           {isEn
-                            ? "The main page keeps FDIA lightweight by default. Open the rebuilt dialog to inspect the blueprint, select each system layer, and run the calculator without layout breakage."
-                            : "หน้า main จะเก็บ FDIA ให้เบาและอ่านง่ายไว้ก่อน เมื่อเปิด dialog ใหม่จะดู blueprint เลือกแต่ละชั้นของระบบ และใช้ calculator ได้โดยไม่เกิดปัญหาเลย์เอาต์พัง"}
+                            ? "Move D, I and A and see F change. It runs in your browser only; the real gate also applies your rules and your signature."
+                            : "ปรับค่า D, I และ A แล้วดูว่า F เปลี่ยนอย่างไร คำนวณในเบราว์เซอร์ของคุณเท่านั้น ส่วนตัวกั้นจริงจะใช้กฎและลายเซ็นของคุณด้วย"}
                         </p>
                       </div>
                     </div>

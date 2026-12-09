@@ -31,7 +31,7 @@ export function ResourcesPanel({
 
   return (
     <div
-      className={`grid gap-0 overflow-hidden ${isDark ? "bg-[#111111]" : "bg-warm-cream"}`}
+      className={`grid gap-0 overflow-hidden ${isDark ? "bg-[#0e1611]" : "bg-warm-cream"}`}
       style={{
         gridTemplateColumns: `160px minmax(0, 1fr)`,
         maxHeight: "380px",
@@ -90,7 +90,7 @@ export function ResourcesPanel({
         id={`resource-panel-${activeTrack.id}`}
         role="tabpanel"
         aria-labelledby={`resource-tab-${activeTrack.id}`}
-        className={`px-5 py-5 ${isDark ? "border-r border-white/10 bg-[#111111]" : "border-r border-warm-light-gray bg-warm-cream"}`}
+        className={`px-5 py-5 ${isDark ? "border-r border-white/10 bg-[#0e1611]" : "border-r border-warm-light-gray bg-warm-cream"}`}
       >
         <div className={`pb-4 ${isDark ? "border-b border-white/10" : "border-b border-warm-light-gray"}`}>
           <div className="max-w-2xl">

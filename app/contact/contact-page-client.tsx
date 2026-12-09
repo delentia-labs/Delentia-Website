@@ -43,8 +43,8 @@ export default function ContactPageClient() {
       <Navbar />
 
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-24 md:py-32">
-        <div className="space-y-6 text-center max-w-3xl mx-auto">
+      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
+        <div className="mx-auto max-w-280 px-5 sm:px-8 space-y-6 [&>p]:max-w-3xl">
           <h1 className="text-5xl md:text-6xl font-bold text-foreground text-balance leading-tight">
             {isTh ? "ติดต่อเรา" : "Get in Touch"}
           </h1>
@@ -54,7 +54,7 @@ export default function ContactPageClient() {
               : "Have questions about Delentia Labs? Want to collaborate? We'd love to hear from you."}
           </p>
           {funnelIntent ? (
-            <div className="mx-auto max-w-2xl rounded-2xl border border-warm-amber/30 bg-warm-amber/10 px-5 py-4 text-left">
+            <div className="max-w-2xl rounded-2xl border border-warm-amber/30 bg-warm-amber/10 px-5 py-4 text-left">
               <div className="text-sm font-semibold text-foreground">{funnelIntent.title}</div>
               <p className="mt-1 text-sm text-muted-foreground">{funnelIntent.description}</p>
             </div>
@@ -63,7 +63,7 @@ export default function ContactPageClient() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="mx-auto max-w-4xl px-4 py-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="mx-auto max-w-280 px-5 sm:px-8 pb-14 md:pb-20 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Contact Info */}
         <div className="md:col-span-1 space-y-6">
           {contactInfo.map((item, i) => {
@@ -96,7 +96,7 @@ export default function ContactPageClient() {
       </section>
 
       {/* Additional Contact Options */}
-      <section className="mx-auto max-w-7xl px-4 py-24">
+      <section className="mx-auto max-w-280 px-5 sm:px-8 py-14 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="text-center space-y-4">
             <h3 className="text-xl font-semibold text-foreground">{isTh ? "สอบถามทั่วไป" : "General Inquiries"}</h3>

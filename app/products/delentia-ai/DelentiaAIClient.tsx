@@ -11,7 +11,7 @@ import { getBreadcrumbSchema } from "@/lib/schema"
 
 const capabilities = [
   { icon: Brain, color: "#B8A9C9", titleEn: "L1–L5 Intelligence Ladder", titleTh: "L1–L5 Intelligence Ladder", descEn: "From L1 Chatbot → L2 Recall (RCTDB) → L3 Analysis (FDIA) → L4 Synthesis (Multi-Agent) → L5 Evolution. PA routes each query to the correct intelligence level before any LLM call.", descTh: "จาก L1 Chatbot → L2 Recall (RCTDB) → L3 Analysis (FDIA) → L4 Synthesis (Multi-Agent) → L5 Evolution — Agent กำหนดระดับปัญญาที่เหมาะสมก่อนเรียก LLM ทุกครั้ง" },
-  { icon: ShieldCheck, color: "#D4A853", titleEn: "FDIA Constitutional Scoring", titleTh: "FDIA Constitutional Scoring", descEn: "Every Artent output passes F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A. If Alignment = 0, no output is dispatched. Constitutional AI is mathematics enforced at the equation level — not a policy you configure.", descTh: "ทุก Output ผ่านสมการ F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A — หาก Alignment = 0 ไม่มี Output ใดถูกส่งออก Constitutional AI ไม่ใช่นโยบาย แต่เป็นคณิตศาสตร์ที่บังคับใช้ในระดับสมการ" },
+  { icon: ShieldCheck, color: "#6aa84f", titleEn: "FDIA Constitutional Scoring", titleTh: "FDIA Constitutional Scoring", descEn: "Every Artent output passes F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A. If Alignment = 0, no output is dispatched. Constitutional AI is mathematics enforced at the equation level — not a policy you configure.", descTh: "ทุก Output ผ่านสมการ F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A — หาก Alignment = 0 ไม่มี Output ใดถูกส่งออก Constitutional AI ไม่ใช่นโยบาย แต่เป็นคณิตศาสตร์ที่บังคับใช้ในระดับสมการ" },
   { icon: Lock, color: "#7B9E87", titleEn: "Sovereignty Vault", titleTh: "Sovereignty Vault", descEn: "Your preferences, goals, and memory schema stored in RCTDB 8-Dimensional. Encrypted storage, selective disclosure, and zero tenant data sharing — you own every byte.", descTh: "Preference, Goal และ Memory Schema เก็บใน RCTDB 8-Dimensional — Encrypted Storage, Selective Disclosure และไม่มีการแชร์ข้อมูลข้าม Tenant คุณเป็นเจ้าของทุก Byte" },
   { icon: Eye, color: "#C4745B", titleEn: "Analysearch Integration", titleTh: "Analysearch Integration", descEn: "Before synthesizing, DelentiaAI queries the Analysearch Intent Engine in Mirror Mode (PROPOSE → COUNTER → REFINE) for cross-disciplinary depth — GIGO-protected with golden keyword crystallization.", descTh: "ก่อน Synthesize DelentiaAI Query Analysearch Intent Engine โหมด Mirror (PROPOSE → COUNTER → REFINE) เพื่อความลึกข้ามสาขา — GIGO-Protected พร้อม Golden Keyword Crystallization" },
 ]
@@ -93,7 +93,7 @@ export default function DelentiaAIPage() {
         <div className="space-y-3">
           {([
             { phase: "INIT", color: "#B8A9C9", descEn: "Session initialised — Intent ID assigned, WF00 ticket opened, resource quotas allocated.", descTh: "เปิด Session — กำหนด Intent ID, เปิด WF00 Ticket และจัดสรร Resource Quota" },
-            { phase: "PARSE", color: "#D4A853", descEn: "Raw input decomposed into structured Intent fields: goal, context, constraints, priority.", descTh: "แยก Input ดิบออกเป็น Intent Fields ที่มีโครงสร้าง: Goal, Context, Constraints, Priority" },
+            { phase: "PARSE", color: "#6aa84f", descEn: "Raw input decomposed into structured Intent fields: goal, context, constraints, priority.", descTh: "แยก Input ดิบออกเป็น Intent Fields ที่มีโครงสร้าง: Goal, Context, Constraints, Priority" },
             { phase: "CLASSIFY", color: "#7B9E87", descEn: "Intent type and intelligence level (L1\u2013L5) determined — routes to the correct execution tier.", descTh: "กำหนดประเภท Intent และระดับปัญญา (L1\u2013L5) — จัดเส้นทางไปยัง Execution Tier ที่ถูกต้อง" },
             { phase: "SYNTHESIZE", color: "#C4745B", descEn: "Response constructed via multi-agent orchestration — Analysearch Mirror Mode engaged for complex queries.", descTh: "สร้างคำตอบผ่าน Multi-Agent Orchestration — เรียกใช้ Analysearch Mirror Mode สำหรับ Query ที่ซับซ้อน" },
             { phase: "VALIDATE", color: "#89B4C8", descEn: "FDIA gate: F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A evaluated. If Alignment = 0, output is blocked — constitutional constraint enforced.", descTh: "FDIA Gate: ประเมิน F\u00a0=\u00a0(D\u1da1)\u00a0\u00d7\u00a0A — หาก Alignment = 0 ผลลัพธ์จะถูกบล็อก Constitutional Constraint บังคับใช้" },
@@ -153,7 +153,7 @@ export default function DelentiaAIPage() {
               {[
                 { label: "JITNA RFC-001", desc: isTh ? "Intent Routing" : "Intent Routing", color: "#C4745B" },
                 { label: "RCTDB 8D", desc: isTh ? "Memory Timeline" : "Memory Timeline", color: "#7B9E87" },
-                { label: "SignedAI", desc: isTh ? "5th Genome" : "5th Genome", color: "#D4A853" },
+                { label: "SignedAI", desc: isTh ? "5th Genome" : "5th Genome", color: "#6aa84f" },
               ].map((item, i) => (
                 <div key={i} className="p-4 rounded-xl text-center bg-muted">
                   <div className="text-lg font-bold mb-1" style={{ color: item.color }}>{item.label}</div>

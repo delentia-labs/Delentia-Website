@@ -42,7 +42,7 @@ export function ArticleHero({
 
   return (
     <section className="relative overflow-hidden rounded-4xl border border-border/70 bg-card/85 px-5 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.06)] backdrop-blur-sm sm:px-7 md:px-10 md:py-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,168,83,0.11),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(123,158,135,0.08),transparent_30%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(104,176,74,0.11),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(123,158,135,0.08),transparent_30%)]" />
 
       <div className="relative z-10 space-y-8">
         <div className="flex flex-wrap items-center gap-3">

@@ -37,7 +37,7 @@ export function DesktopNav({
 }: DesktopNavProps) {
   return (
     <div
-      className="relative hidden lg:flex items-center gap-0.5"
+      className="relative hidden min-[1200px]:flex items-center gap-0.5"
       onMouseEnter={onNavEnter}
       onMouseLeave={onNavLeave}
     >
@@ -87,7 +87,7 @@ export function DesktopNav({
                   onMouseLeave={onNavLeave}
                   className={`absolute top-full z-50 mt-1 overflow-hidden rounded-2xl border shadow-[0_24px_72px_rgba(0,0,0,0.14)] ${
                     group.dropdownAlign === "right" ? "right-0" : "left-0"
-                  } ${isDark ? "border-white/10 bg-[#111111]" : "border-warm-light-gray bg-warm-cream"}`}
+                  } ${isDark ? "border-white/10 bg-[#0e1611]" : "border-warm-light-gray bg-warm-cream"}`}
                   role="menu"
                 >
                   {/* amber accent notch */}

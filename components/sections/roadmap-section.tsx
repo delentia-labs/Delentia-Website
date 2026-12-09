@@ -39,7 +39,7 @@ const roadmapData = {
     },
     {
       phase: "Phase 5", title: "First measurements with strong hosted models", status: "in-progress" as const,
-      color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15",
+      color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15",
       summary: "No strong hosted model has driven the runtime yet; this phase changes that.",
       tasks: ["A capability screen of models from many vendors against rules written before the run", "Every result goes into a public register, whether good or poor"],
     },
@@ -95,7 +95,7 @@ const roadmapData = {
     },
     {
       phase: "Phase 5", title: "วัดผลกับโมเดลโฮสต์ที่เก่งเป็นครั้งแรก", status: "in-progress" as const,
-      color: "#D4A853", bg: "#FEF3C7", darkBg: "#3A2E15",
+      color: "#6aa84f", bg: "#FEF3C7", darkBg: "#3A2E15",
       summary: "ยังไม่มีโมเดลโฮสต์ที่เก่งขับรันไทม์นี้ ระยะนี้คือการเปลี่ยนข้อนั้น",
       tasks: ["คัดกรองความสามารถของโมเดลจากหลายค่ายด้วยกฎที่เขียนไว้ก่อนรัน", "ทุกผลลงทะเบียนสาธารณะ ไม่ว่าดีหรือไม่ดี"],
     },
@@ -125,6 +125,11 @@ const roadmapData = {
     },
   ],
 }
+
+// Text colour: the pastel brand hex reads below 4.5:1 on its tinted badge, so text uses the theme
+// tone of the same hue (defined in globals.css for light and dark).
+const TONE: Record<string, string> = { "#7B9E87": "var(--tone-sage)", "#6aa84f": "var(--tone-green)", "#C4745B": "var(--tone-terra)", "#89B4C8": "var(--tone-sky)", "#B8A9C9": "var(--tone-lavender)" }
+const tone = (hex: string) => TONE[hex] ?? hex
 
 const statusIcons = { done: CheckCircle2, "in-progress": Clock, planned: Circle }
 const statusLabelsData = {
@@ -221,8 +226,8 @@ export default function RoadmapSection() {
             return (
               <div key={item.phase} className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5 rounded-lg px-3 py-1.5" style={{ backgroundColor: isDark ? item.darkBg : item.bg }}>
-                  <StatusIcon size={14} style={{ color: item.color }} />
-                  <span className="text-xs font-semibold" style={{ color: item.color }}>{item.phase.replace("Phase ", "P")}</span>
+                  <StatusIcon size={14} style={{ color: tone(item.color) }} />
+                  <span className="text-xs font-semibold" style={{ color: tone(item.color) }}>{item.phase.replace("Phase ", "P")}</span>
                 </div>
                 {index < roadmap.length - 1 && <ArrowRight size={14} className={isDark ? "text-warm-subtle" : "text-muted-foreground/40"} />}
               </div>
@@ -268,7 +273,7 @@ export default function RoadmapSection() {
             const statusTone = item.status === "done"
               ? isDark ? "border-warm-sage/30 bg-warm-sage/10 text-warm-sage" : "border-warm-sage/25 bg-warm-sage/10 text-warm-sage"
               : item.status === "in-progress"
-                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#9a6d1e]"
+                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#7a5410]"
                 : isDark ? "border-[#27445a] bg-[#162633] text-[#89B4C8]" : "border-[#d8e5ee] bg-[#f4f9fc] text-[#4f7284]"
 
             return (
@@ -278,14 +283,14 @@ export default function RoadmapSection() {
                 className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-6 sm:p-7 transition-all duration-300 ${
                   isDark
                     ? "border-border/80 bg-card/90 shadow-[0_14px_36px_rgba(0,0,0,0.2)] hover:border-warm-amber/20 hover:shadow-[0_22px_48px_rgba(0,0,0,0.26)]"
-                    : "border-[#e6ddd0] bg-white shadow-[0_12px_32px_rgba(84,61,31,0.05)] hover:border-warm-amber/30 hover:shadow-[0_20px_44px_rgba(84,61,31,0.08)]"
+                    : "border-[#dde3d8] bg-white shadow-[0_12px_32px_rgba(84,61,31,0.05)] hover:border-warm-amber/30 hover:shadow-[0_20px_44px_rgba(84,61,31,0.08)]"
                 } ${item.status === "in-progress" ? "ring-1 ring-warm-amber/25" : ""}`}
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
                 <div className="pointer-events-none absolute inset-0 bg-radial from-warm-amber/6 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div className="mb-5 flex items-start justify-between gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]" style={{ backgroundColor: isDark ? item.darkBg : item.bg, color: item.color, borderColor: `${item.color}33` }}>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] border text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]" style={{ backgroundColor: isDark ? item.darkBg : item.bg, color: tone(item.color), borderColor: `${item.color}33` }}>
                     {item.phase.replace("Phase ", "P")}
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] ${statusTone}`}>
@@ -303,7 +308,7 @@ export default function RoadmapSection() {
                   <p className={`mt-3 text-sm leading-7 ${isDark ? "text-warm-dim" : "text-warm-secondary"}`}>
                     {item.summary}
                   </p>
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium" style={{ color: item.color, borderColor: `${item.color}2E`, backgroundColor: isDark ? `${item.color}14` : `${item.color}10` }}>
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium" style={{ color: tone(item.color), borderColor: `${item.color}2E`, backgroundColor: isDark ? `${item.color}14` : `${item.color}10` }}>
                     <StatusIcon size={12} />
                     <span>{item.phase}</span>
                   </div>
@@ -366,8 +371,8 @@ export default function RoadmapSection() {
             {factors.map((factor, index) => {
               const Icon = factor.icon
               const badgeTone = factor.impactType === "positive"
-                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#9a6d1e]"
-                : isDark ? "border-border bg-background/60 text-warm-dim" : "border-[#e6ddd0] bg-[#fffaf6] text-warm-gray"
+                ? isDark ? "border-warm-amber/30 bg-warm-amber/10 text-warm-amber" : "border-warm-amber/25 bg-warm-amber/10 text-[#7a5410]"
+                : isDark ? "border-border bg-background/60 text-warm-dim" : "border-[#dde3d8] bg-[#fffaf6] text-warm-gray"
               return (
                 <m.div
                   key={index}
@@ -375,7 +380,7 @@ export default function RoadmapSection() {
                   className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 sm:p-6 transition-all duration-300 ${
                     isDark
                       ? "border-border/80 bg-card/90 shadow-[0_12px_30px_rgba(0,0,0,0.18)] hover:border-warm-amber/20 hover:shadow-[0_18px_38px_rgba(0,0,0,0.24)]"
-                      : "border-[#e6ddd0] bg-white shadow-[0_12px_28px_rgba(84,61,31,0.045)] hover:border-warm-amber/30 hover:shadow-[0_18px_36px_rgba(84,61,31,0.075)]"
+                      : "border-[#dde3d8] bg-white shadow-[0_12px_28px_rgba(84,61,31,0.045)] hover:border-warm-amber/30 hover:shadow-[0_18px_36px_rgba(84,61,31,0.075)]"
                   } ${factor.highlight ? "ring-1 ring-warm-amber/25" : ""}`}
                 >
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
@@ -431,8 +436,8 @@ export default function RoadmapSection() {
         >
           <div className={`relative overflow-hidden rounded-3xl border p-7 sm:p-8 ${
             isDark
-              ? "bg-warm-charcoal border-warm-amber/20 shadow-[0_0_60px_rgba(212,168,83,0.06)]"
-              : "bg-white border-warm-amber/30 shadow-[0_8px_40px_rgba(212,168,83,0.08)]"
+              ? "bg-warm-charcoal border-warm-amber/20 shadow-[0_0_60px_rgba(104,176,74,0.06)]"
+              : "bg-white border-warm-amber/30 shadow-[0_8px_40px_rgba(104,176,74,0.08)]"
           }`}>
             {/* Amber left accent bar */}
             <div className="absolute bottom-0 left-0 top-0 w-1 rounded-l-3xl bg-linear-to-b from-warm-amber/80 via-warm-amber to-warm-amber/40" />

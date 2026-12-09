@@ -24,11 +24,11 @@ export function AboutPreviewCard({ eyebrow, title, description, footer, iconSrc,
   return (
     <div className="h-full">
       <div
-        className="main-page-reactive-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e6ddd0] bg-white p-5 transition-[transform,border-color,box-shadow,background-color] duration-300 hover:border-warm-amber/40 hover:shadow-[0_14px_32px_rgba(84,61,31,0.07)] sm:p-6 dark:border-border dark:bg-card"
+        className="main-page-reactive-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#dde3d8] bg-white p-5 transition-[transform,border-color,box-shadow,background-color] duration-300 hover:border-warm-amber/40 hover:shadow-[0_14px_32px_rgba(84,61,31,0.07)] sm:p-6 dark:border-border dark:bg-card"
       >
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,168,83,0.14),transparent_40%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),transparent_28%,rgba(212,168,83,0.02)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(104,176,74,0.14),transparent_40%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),transparent_28%,rgba(104,176,74,0.02)_100%)]" />
         </div>
 
         {showCornerIcon ? <div className="absolute right-4 top-4 z-10 sm:right-5 sm:top-5">{iconBadge}</div> : null}

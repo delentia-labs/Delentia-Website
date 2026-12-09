@@ -32,7 +32,7 @@ const thinkingSteps = [
     num: 3,
     step: "Deconstruct",
     stepTh: "แยกส่วน",
-    color: "#D4A853",
+    color: "#6aa84f",
     descEn: "Break the problem into minimal atomic sub-tasks. Identify dependencies between sub-tasks and determine which can be parallelized versus which must be sequential. Build the execution dependency graph.",
     descTh: "แยกปัญหาออกเป็น Sub-task อะตอมมิกขั้นต่ำ ระบุการพึ่งพากันระหว่าง Sub-task และกำหนดสิ่งที่สามารถทำแบบ Parallel เทียบกับสิ่งที่ต้องทำแบบ Sequential สร้าง Execution Dependency Graph",
     kernelTiers: "T4–T5",
@@ -68,7 +68,7 @@ const thinkingSteps = [
     num: 7,
     step: "Compare with Intent",
     stepTh: "เปรียบเทียบกับ Intent",
-    color: "#D4A853",
+    color: "#6aa84f",
     descEn: "Validate the reconstructed plan against the original core intent. Run FDIA verification — does the proposed execution F=(D^I)×A satisfy A≥1 (Authorization)? Is the delta (Δ=I−D) closed? This gate prevents misaligned execution.",
     descTh: "ตรวจสอบ Plan ที่ Reconstruct แล้วเทียบกับ Core Intent เดิม รัน FDIA Verification — Execution ที่เสนอ F=(D^I)×A ตอบสนอง A≥1 (Authorization) หรือไม่? Delta (Δ=I−D) ปิดแล้วหรือไม่? Gate นี้ป้องกัน Execution ที่ไม่ตรงกัน",
     kernelTiers: "T8–T9",
@@ -84,7 +84,7 @@ const rctVariants = [
     steps: 7,
     descEn: "7-step full cycle for complex organizational change scenarios. All 7 thinking steps execute sequentially — most thorough variant for multi-stakeholder decisions.",
     descTh: "Full Cycle 7 ขั้นตอนสำหรับสถานการณ์การเปลี่ยนแปลงองค์กรที่ซับซ้อน ขั้นตอน Thinking ทั้ง 7 ดำเนินการตามลำดับ — Variant ที่ละเอียดที่สุดสำหรับการตัดสินใจแบบ Multi-Stakeholder",
-    color: "#D4A853",
+    color: "#6aa84f",
   },
   {
     id: "RCT-S",
@@ -111,7 +111,7 @@ const rctVariants = [
 const kernelMapping = [
   { tier: "T1–T2", tierNameEn: "Foundation + Analysis", tierNameTh: "Foundation + Analysis", step: "Observe → Analyze", color: "#89B4C8" },
   { tier: "T3–T4", tierNameEn: "Reasoning + Orchestration", tierNameTh: "Reasoning + Orchestration", step: "Analyze → Deconstruct", color: "#7B9E87" },
-  { tier: "T4–T5", tierNameEn: "Orchestration + Verification", tierNameTh: "Orchestration + Verification", step: "Deconstruct → Reverse Reason", color: "#D4A853" },
+  { tier: "T4–T5", tierNameEn: "Orchestration + Verification", tierNameTh: "Orchestration + Verification", step: "Deconstruct → Reverse Reason", color: "#6aa84f" },
   { tier: "T5–T6", tierNameEn: "Verification + Memory", tierNameTh: "Verification + Memory", step: "Reverse Reason → Core Intent", color: "#C4745B" },
   { tier: "T7–T8", tierNameEn: "Adaptation + Synthesis", tierNameTh: "Adaptation + Synthesis", step: "Reconstruct", color: "#B8A9C9" },
   { tier: "T8–T9", tierNameEn: "Synthesis + Autonomy", tierNameTh: "Synthesis + Autonomy", step: "Compare with Intent", color: "#9B7BB8" },
@@ -129,7 +129,7 @@ export default function Rct7ThinkingClient({ locale: propLocale }: { locale?: st
       <section className="mx-auto max-w-7xl px-4 pt-12 pb-8 md:py-24 text-center">
         <div className="max-w-3xl mx-auto space-y-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-sm font-medium"
-            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#D4A853" }}>
+            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#6aa84f" }}>
             <Brain className="w-4 h-4" /> Cognitive Methodology — G7 Thinking Engine
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
@@ -245,7 +245,7 @@ export default function Rct7ThinkingClient({ locale: propLocale }: { locale?: st
       <section className="mx-auto max-w-4xl px-4 py-10 md:py-16">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium mb-4"
-            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#D4A853" }}>
+            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#6aa84f" }}>
             <Layers className="w-3 h-3" /> Kernel Architecture Mapping
           </span>
           <h2 className="text-2xl font-bold text-foreground">
@@ -280,7 +280,7 @@ export default function Rct7ThinkingClient({ locale: propLocale }: { locale?: st
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { value: "7", label: isTh ? "ขั้นตอนการคิด" : "Thinking steps", color: "#D4A853" },
+              { value: "7", label: isTh ? "ขั้นตอนการคิด" : "Thinking steps", color: "#6aa84f" },
               { value: isTh ? "บางส่วน" : "Partial", label: isTh ? "สถานะของทุกขั้นตอนตอนนี้" : "Status of every step today", color: "#7B9E87" },
               { value: SITE_PUBLIC_SDK_TESTS.toLocaleString("en-US"), label: isTh ? "เทสต์ที่ผ่านใน CI สาธารณะ" : "Tests passing in public CI", color: "#89B4C8" },
               { value: isTh ? "ยังไม่มี" : "None yet", label: isTh ? "ผลกับโมเดลโฮสต์ที่เก่ง" : "Results with a strong hosted model", color: "#C4745B" },

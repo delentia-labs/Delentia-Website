@@ -140,7 +140,7 @@ export default async function CompareConstitutionalAIvsRAG() {
                 points: [
                   "Factual grounding AND structural safety constraints",
                   "No hallucination rate is claimed",
-                  "Warm recall <50ms for repeated patterns",
+                  "Re-uses a checked answer when the same read-only request comes back unchanged",
                   "Complete PDPA audit trail from RCTDB",
                   "Architect gate mandatory for critical decisions",
                 ],
@@ -205,7 +205,7 @@ export default async function CompareConstitutionalAIvsRAG() {
             </div>
             <Link
               href={`${localePrefix}/blog/constitutional-ai-vs-rag-comparison`}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-background font-semibold text-sm hover:bg-warm-amber/90 transition shrink-0"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-amber text-brand-ink font-semibold text-sm hover:bg-warm-amber/90 transition shrink-0"
             >
               Read Article <ArrowRight className="w-4 h-4" />
             </Link>

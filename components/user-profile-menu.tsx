@@ -109,13 +109,13 @@ export function UserProfileMenu({ user = null, isAuthenticated = false }: UserPr
   const copy = language === "th"
     ? {
         contact: "ติดต่อทีมงาน",
-        requestAccess: "คุยกับผู้ก่อตั้ง",
+        requestAccess: "ติดตาม",
         settings: "ตั้งค่า",
         signOut: "ออกจากระบบ",
       }
     : {
         contact: "Contact",
-        requestAccess: "Talk to the founder",
+        requestAccess: "Follow",
         settings: "Settings",
         signOut: "Sign out",
       }
@@ -186,13 +186,13 @@ export function UserProfileMenu({ user = null, isAuthenticated = false }: UserPr
     <div className="flex items-center gap-3">
       <Link
         href={contactHref}
-        className="hidden lg:inline-flex items-center text-[13px] font-medium text-warm-gray/80 transition-colors hover:text-warm-charcoal dark:text-white/55 dark:hover:text-white"
+        className="hidden lg:inline-flex items-center text-[13px] font-medium text-warm-gray transition-colors hover:text-warm-charcoal dark:text-white/75 dark:hover:text-white"
       >
         {copy.contact}
       </Link>
       <button
         onClick={handleRequestAccessClick}
-        className="inline-flex items-center gap-1.5 rounded-full bg-warm-amber px-4 py-1.5 text-[13px] font-semibold text-warm-charcoal transition-all duration-200 hover:bg-warm-amber/90 hover:scale-105 active:scale-95 whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 rounded-full bg-warm-amber px-4 py-1.5 text-[13px] font-semibold text-brand-ink transition-all duration-200 hover:bg-warm-amber/90 hover:scale-105 active:scale-95 whitespace-nowrap"
         type="button"
       >
         {copy.requestAccess}

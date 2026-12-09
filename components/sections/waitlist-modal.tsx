@@ -251,7 +251,7 @@ export function WaitlistModal({ isOpen, onClose, locale }: WaitlistModalProps) {
             } else if (line.startsWith("[SYSTEM]") || line.startsWith("[CHECK]")) {
               color = "text-zinc-400"
             } else if (line.startsWith(">")) {
-              color = "text-[#D4A853]"
+              color = "text-warm-amber"
             }
             const isLastLine = idx === logs.length - 1
             return (
@@ -268,7 +268,7 @@ export function WaitlistModal({ isOpen, onClose, locale }: WaitlistModalProps) {
           {currentStep === "email" && !isTyping && (
             <form onSubmit={handleEmailSubmit} className="flex flex-col gap-1.5 pt-2">
               <div className="flex items-center gap-2">
-                <span className="text-[#D4A853] font-bold">&gt;</span>
+                <span className="text-warm-amber font-bold">&gt;</span>
                 <span className="text-zinc-300">
                   {isTh ? "ป้อนที่อยู่อีเมลของคุณ (Email Address):" : "Enter your email address:"}
                 </span>
@@ -297,7 +297,7 @@ export function WaitlistModal({ isOpen, onClose, locale }: WaitlistModalProps) {
           {currentStep === "intent" && (
             <form onSubmit={handleIntentSubmit} className="flex flex-col gap-1.5 pt-2">
               <div className="flex items-center gap-2">
-                <span className="text-[#D4A853] font-bold">&gt;</span>
+                <span className="text-warm-amber font-bold">&gt;</span>
                 <span className="text-zinc-300">
                   {isTh ? "วัตถุประสงค์หลัก (Primary Intent):" : "State primary intent:"}
                 </span>

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getBreadcrumbSchema, getFAQSchema, getOrganizationSchema, getSoftwareApplicationSchema } from "@/lib/schema"
 import HomePageClient from "../HomePageClient"
-import { HeroServer } from "@/components/sections/hero-server"
+import { SignatureHero } from "@/components/home/signature-hero"
 import { Navbar } from "@/components/navbar"
 import { SITE_ENTERPRISE_EVIDENCE_LABEL, SITE_PUBLIC_SDK_EVIDENCE_LABEL } from "@/lib/site-config"
 
@@ -13,6 +13,12 @@ export const revalidate = 3600
 export async function generateStaticParams() {
   return [{ locale: "en" }, { locale: "th" }]
 }
+
+// Round 120M: only /en and /th are home pages. Without this, any unknown one-segment path (for example
+// /no-such-page, after the proxy strips the locale) matched [locale] and rendered the home page for a
+// locale that does not exist: 200 with the home page on the live site, a crash in the new hero. Now it
+// is a real 404 and the site's not-found page.
+export const dynamicParams = false
 
 type LocalePageProps = {
   params: Promise<{ locale: "en" | "th" }>
@@ -99,7 +105,7 @@ export default async function LocaleHomePage({ params }: LocalePageProps) {
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
-      <HomePageClient locale={locale} navSlot={<Navbar locale={locale} />} heroSlot={<HeroServer locale={locale} />} />
+      <HomePageClient locale={locale} navSlot={<Navbar locale={locale} />} heroSlot={<SignatureHero locale={locale} />} />
     </>
   )
 }

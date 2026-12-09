@@ -13,10 +13,10 @@ import { pixelIcons } from "@/lib/pixel-icons"
 
 const features = [
   {
-    iconSrc: pixelIcons.brain, color: "#D4A853",
+    iconSrc: pixelIcons.brain, color: "#6aa84f",
     titleEn: "Intent Loop Engine", titleTh: "Intent Loop Engine",
-    descEn: "Warm recall <50ms. 7-state pipeline: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY. Every inference has a constitutional score before dispatch.",
-    descTh: "Warm Recall <50ms. Pipeline 7 State: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY — ทุก Inference มีคะแนน Constitutional ก่อน Dispatch",
+    descEn: "A checked answer can be re-used without a model call. 7-state pipeline: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY. Every inference has a constitutional score before dispatch.",
+    descTh: "คำตอบที่ตรวจแล้วใช้ซ้ำได้โดยไม่ต้องเรียกโมเดล Pipeline 7 State: OBSERVE → INTENT → SCORE → CONFLICT → GOVERN → EXECUTE → MEMORY — ทุก Inference มีคะแนน Constitutional ก่อน Dispatch",
   },
   {
     iconSrc: pixelIcons.formula, color: "#7B9E87",
@@ -183,7 +183,7 @@ export default function DelentiaPlatformPage() {
                 titleEn: "Not a Testing Tool", titleTh: "ไม่ใช่เครื่องมือทดสอบ",
                 descEn: "Delentia Platform is the operating environment your AI runs inside. Not a tool you point at an existing system — an OS layer that governs it.",
                 descTh: "Delentia Platform คือ Operating Environment ที่ AI รันอยู่ภายใน ไม่ใช่เครื่องมือที่คุณชี้ไปที่ระบบที่มีอยู่ — เป็น OS Layer ที่ควบคุมมัน",
-                color: "#D4A853",
+                color: "#6aa84f",
               },
               {
                 titleEn: "Constitutional by Design", titleTh: "Constitutional by Design",

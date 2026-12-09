@@ -39,7 +39,7 @@ export default function ReadingProgressIndicator() {
       <m.div
         className={`h-full origin-left ${
           isDark
-            ? "bg-linear-to-r from-warm-amber via-[#C49A48] to-warm-amber"
+            ? "bg-linear-to-r from-warm-amber via-[#4f8f34] to-warm-amber"
             : "bg-linear-to-r from-warm-charcoal via-dark-border-subtle to-warm-charcoal"
         }`}
         style={{ scaleX }}

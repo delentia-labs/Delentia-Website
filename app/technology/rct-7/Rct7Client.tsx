@@ -12,11 +12,11 @@ import { SITE_PUBLIC_SDK_TESTS } from "@/lib/site-config"
 const intentLoopStates = [
   { state: "IDLE", num: 1, color: "#89B4C8", descEn: "Quiescent state — the system monitors for incoming signals, maintains heartbeat checks, and pre-warms model caches for low-latency response.", descTh: "สถานะพักตัว — ระบบตรวจสอบ Signal ขาเข้า รักษา Heartbeat และ Pre-warm Cache โมเดลสำหรับ Response ที่เร็ว" },
   { state: "RECEIVE", num: 2, color: "#7B9E87", descEn: "Input ingestion — accepts multimodal input (text, voice, image, file, API call), validates schema, assigns session ID, and timestamps the event.", descTh: "รับ Input — รองรับ Multimodal Input (ข้อความ เสียง ภาพ ไฟล์ API) ตรวจสอบ Schema กำหนด Session ID และบันทึก Timestamp" },
-  { state: "PARSE", num: 3, color: "#D4A853", descEn: "Intent decomposition via the FDIA equation — F=(D^I)×A. Extracts goal, entities, constraints, and priority. Creates a structured IntentObject for downstream routing.", descTh: "แยก Intent ผ่านสมการ FDIA — F=(D^I)×A แยก Goal, Entities, Constraints และลำดับความสำคัญ สร้าง IntentObject สำหรับ Routing" },
+  { state: "PARSE", num: 3, color: "#6aa84f", descEn: "Intent decomposition via the FDIA equation — F=(D^I)×A. Extracts goal, entities, constraints, and priority. Creates a structured IntentObject for downstream routing.", descTh: "แยก Intent ผ่านสมการ FDIA — F=(D^I)×A แยก Goal, Entities, Constraints และลำดับความสำคัญ สร้าง IntentObject สำหรับ Routing" },
   { state: "ROUTE", num: 4, color: "#C4745B", descEn: "The runtime chooses a fast or slow path and builds the execution plan with the model you set.", descTh: "รันไทม์เลือกเส้นทางเร็วหรือช้าและสร้างแผนการทำงานด้วยโมเดลที่คุณตั้ง" },
   { state: "EXECUTE", num: 5, color: "#B8A9C9", descEn: "Parallel or sequential model invocation. All selected models process the IntentObject independently. Outputs are collected, hashed, and prepared for attestation.", descTh: "เรียกโมเดลแบบ Parallel หรือ Sequential ทุกโมเดลประมวลผล IntentObject อย่างอิสระ รวบรวม Output, Hash และเตรียม Attestation" },
   { state: "VERIFY", num: 6, color: "#9B7BB8", descEn: "SignedAI Attestation — each output scored across 8 dimensions, consensus method applied (MAJORITY/WEIGHTED/RANKED/UNANIMOUS). Result cryptographically signed with ED25519.", descTh: "SignedAI Attestation — คะแนน Output ใน 8 มิติ ใช้ Consensus Method (MAJORITY/WEIGHTED/RANKED/UNANIMOUS) และ Sign ด้วย ED25519" },
-  { state: "ADAPT", num: 7, color: "#D4A853", descEn: "Self-evolution loop — performance deltas written back to RCTDB 7D (Delta dimension), routing weights updated, Architect's Genome (G1) receives improvement signals.", descTh: "Self-Evolution Loop — Delta ประสิทธิภาพเขียนกลับไป RCTDB 7D (มิติ Delta), น้ำหนัก Routing อัปเดต G1 รับ Improvement Signals" },
+  { state: "ADAPT", num: 7, color: "#6aa84f", descEn: "Self-evolution loop — performance deltas written back to RCTDB 7D (Delta dimension), routing weights updated, Architect's Genome (G1) receives improvement signals.", descTh: "Self-Evolution Loop — Delta ประสิทธิภาพเขียนกลับไป RCTDB 7D (มิติ Delta), น้ำหนัก Routing อัปเดต G1 รับ Improvement Signals" },
 ]
 
 export default function Rct7Client({ locale: propLocale }: { locale?: string }) {
@@ -31,7 +31,7 @@ export default function Rct7Client({ locale: propLocale }: { locale?: string }) 
       <section className="mx-auto max-w-7xl px-4 pt-12 pb-8 md:py-24 text-center">
         <div className="max-w-3xl mx-auto space-y-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-sm font-medium"
-            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#D4A853" }}>
+            style={{ backgroundColor: "#D4A85315", borderColor: "#D4A85330", color: "#6aa84f" }}>
             <Brain className="w-4 h-4" /> G7 — RCT-7 Genome
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
@@ -110,7 +110,7 @@ export default function Rct7Client({ locale: propLocale }: { locale?: string }) 
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { value: "7", label: isTh ? "ขั้นตอน R1–R7" : "Steps R1–R7", color: "#D4A853" },
+              { value: "7", label: isTh ? "ขั้นตอน R1–R7" : "Steps R1–R7", color: "#6aa84f" },
               { value: isTh ? "บางส่วน" : "Partial", label: isTh ? "สถานะของทุกขั้นตอนตอนนี้" : "Status of every step today", color: "#7B9E87" },
               { value: SITE_PUBLIC_SDK_TESTS.toLocaleString("en-US"), label: isTh ? "เทสต์ที่ผ่านใน CI สาธารณะ" : "Tests passing in public CI", color: "#89B4C8" },
               { value: isTh ? "ยังไม่มี" : "None yet", label: isTh ? "ผลกับโมเดลโฮสต์ที่เก่ง" : "Results with a strong hosted model", color: "#C4745B" },

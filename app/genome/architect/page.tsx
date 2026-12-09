@@ -198,7 +198,7 @@ export default async function GenomeArchitectPage() {
               <h2 className="text-sm font-semibold text-foreground/50 uppercase tracking-widest mb-5">{isTh ? "Genome ถัดไป" : "Next Genome"}</h2>
               <Link
                 href={`${localePrefix}/genome/artent`}
-                className="flex items-center justify-between p-5 rounded-xl border border-border bg-card hover:border-warm-amber/40 hover:shadow-[0_8px_20px_rgba(212,168,83,0.09)] transition-all group"
+                className="flex items-center justify-between p-5 rounded-xl border border-border bg-card hover:border-warm-amber/40 hover:shadow-[0_8px_20px_rgba(104,176,74,0.09)] transition-all group"
               >
                 <div>
                   <p className="text-xs font-mono text-foreground/40 mb-1">G2</p>

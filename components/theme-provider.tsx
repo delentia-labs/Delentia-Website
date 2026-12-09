@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 
@@ -35,6 +36,27 @@ interface ThemeContextValue {
 const DEFAULT_ATTRIBUTES = ['class', 'data-theme']
 const STORAGE_KEY = 'theme'
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
+
+const THEME_EVENT = 'delentia-theme-change'
+
+function readStoredTheme(storageKey: string): Theme | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const stored = window.localStorage.getItem(storageKey)
+    return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : null
+  } catch {
+    return null
+  }
+}
+
+function subscribeToStoredTheme(onChange: () => void): () => void {
+  window.addEventListener('storage', onChange)
+  window.addEventListener(THEME_EVENT, onChange)
+  return () => {
+    window.removeEventListener('storage', onChange)
+    window.removeEventListener(THEME_EVENT, onChange)
+  }
+}
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'light'
@@ -86,7 +108,7 @@ function temporarilyDisableTransitions() {
 export function ThemeProvider({
   children,
   attribute = DEFAULT_ATTRIBUTES,
-  defaultTheme = 'light',
+  defaultTheme = 'dark',
   enableSystem = true,
   disableTransitionOnChange = false,
   forcedTheme,
@@ -97,20 +119,14 @@ export function ThemeProvider({
     [attribute]
   )
 
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return defaultTheme
-
-    try {
-      const storedTheme = window.localStorage.getItem(storageKey) as Theme | null
-      if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
-        return storedTheme
-      }
-    } catch {
-      // Ignore storage failures in privacy-restricted browsers.
-    }
-
-    return defaultTheme
-  })
+  // The visitor's stored choice is read through useSyncExternalStore: the hydration render uses the
+  // server value (defaultTheme), then React re-renders with the stored one, so server-rendered classes
+  // never stay out of step with the page. setTheme writes storage and tells the subscribers.
+  const theme = useSyncExternalStore(
+    subscribeToStoredTheme,
+    () => readStoredTheme(storageKey) ?? defaultTheme,
+    () => defaultTheme
+  )
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme())
 
   const resolvedTheme = useMemo<ResolvedTheme>(() => {
@@ -133,35 +149,20 @@ export function ThemeProvider({
   }, [enableSystem])
 
   useEffect(() => {
-    const effectiveTheme = forcedTheme ?? theme
+    const effectiveTheme = forcedTheme ?? readStoredTheme(storageKey) ?? theme
     const cleanup = disableTransitionOnChange ? temporarilyDisableTransitions() : () => {}
     setDocumentTheme(attributes, resolveThemeValue(effectiveTheme, enableSystem))
     cleanup()
-  }, [attributes, disableTransitionOnChange, enableSystem, forcedTheme, theme])
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key !== storageKey) return
-      const nextTheme = event.newValue as Theme | null
-      if (nextTheme === 'light' || nextTheme === 'dark' || nextTheme === 'system') {
-        setThemeState(nextTheme)
-      }
-    }
-
-    window.addEventListener('storage', handleStorage)
-    return () => window.removeEventListener('storage', handleStorage)
-  }, [storageKey])
+  }, [attributes, disableTransitionOnChange, enableSystem, forcedTheme, storageKey, theme])
 
   const setTheme = useCallback(
     (nextTheme: Theme) => {
-      setThemeState(nextTheme)
       try {
         window.localStorage.setItem(storageKey, nextTheme)
       } catch {
         // Ignore storage failures in privacy-restricted browsers.
       }
+      window.dispatchEvent(new Event(THEME_EVENT))
     },
     [storageKey]
   )

@@ -60,28 +60,28 @@ function getAccentClasses(accent: AccentTone) {
   switch (accent) {
     case "sky":
       return {
-        badge: "border-sky-400/30 bg-sky-400/10 text-sky-500",
-        button: "bg-sky-500 text-white hover:bg-sky-600",
+        badge: "border-sky-400/30 bg-sky-400/10 text-sky-800 dark:text-sky-400",
+        button: "bg-sky-700 text-white hover:bg-sky-800",
         border: "border-sky-400/25",
         glow: "from-sky-400/10 via-transparent to-transparent",
       }
     case "sage":
       return {
-        badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-        button: "bg-emerald-600 text-white hover:bg-emerald-700",
+        badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400",
+        button: "bg-emerald-700 text-white hover:bg-emerald-800",
         border: "border-emerald-500/25",
         glow: "from-emerald-500/10 via-transparent to-transparent",
       }
     case "terracotta":
       return {
-        badge: "border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400",
-        button: "bg-orange-600 text-white hover:bg-orange-700",
+        badge: "border-orange-500/30 bg-orange-500/10 text-orange-800 dark:text-orange-400",
+        button: "bg-orange-700 text-white hover:bg-orange-800",
         border: "border-orange-500/25",
         glow: "from-orange-500/10 via-transparent to-transparent",
       }
     case "lavender":
       return {
-        badge: "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400",
+        badge: "border-violet-500/30 bg-violet-500/10 text-violet-800 dark:text-violet-400",
         button: "bg-violet-600 text-white hover:bg-violet-700",
         border: "border-violet-500/25",
         glow: "from-violet-500/10 via-transparent to-transparent",
@@ -90,7 +90,7 @@ function getAccentClasses(accent: AccentTone) {
     default:
       return {
         badge: "border-warm-amber/30 bg-warm-amber/10 text-warm-amber",
-        button: "bg-warm-amber text-white hover:bg-[#C49A48]",
+        button: "bg-warm-amber text-brand-ink hover:bg-warm-amber/90",
         border: "border-warm-amber/25",
         glow: "from-warm-amber/10 via-transparent to-transparent",
       }
@@ -145,8 +145,9 @@ export function ResourcePageShell({
 
       <section className="article-safe-top relative overflow-hidden border-b border-border/70 bg-linear-to-b from-background via-background to-muted/30">
         <div className={`pointer-events-none absolute inset-0 bg-radial ${accentClasses.glow}`} />
-        <div className="mx-auto max-w-7xl px-4 pb-12 md:pb-16">
-          <div className="main-page-reactive-surface rounded-4xl border border-[#e6ddd0] bg-white/94 p-6 shadow-[0_24px_80px_rgba(84,61,31,0.06)] dark:border-border/70 dark:bg-card/88 md:p-10">
+        <div className="mx-auto max-w-280 px-5 pb-14 sm:px-8 md:pb-20">
+          {/* Round 120J: page heroes sit in the shared column with no card around them, like every other page */}
+          <div>
             <div className="max-w-4xl">
               <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] ${accentClasses.badge}`}>
                 <span>{eyebrow}</span>
@@ -184,7 +185,7 @@ export function ResourcePageShell({
                     key={`${stat.label}-${stat.value}`}
                     {...statSpotlight}
                     whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.006 }}
-                    className="main-page-reactive-card rounded-2xl border border-[#e6ddd0] bg-white p-4 shadow-[0_12px_28px_rgba(84,61,31,0.045)] dark:border-border/70 dark:bg-background/75"
+                    className="main-page-reactive-card rounded-2xl border border-[#dde3d8] bg-white p-4 shadow-[0_12px_28px_rgba(84,61,31,0.045)] dark:border-border/70 dark:bg-background/75"
                   >
                     <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{stat.label}</div>
                     <div className="mt-2 text-2xl font-bold text-foreground">{stat.value}</div>
@@ -197,11 +198,11 @@ export function ResourcePageShell({
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 md:py-16">{children}</div>
+      <div className="mx-auto max-w-280 px-5 py-14 sm:px-8 md:py-20">{children}</div>
 
       {footerTitle && footerDescription ? (
-        <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-20">
-          <div className="main-page-reactive-surface rounded-4xl border border-[#e6ddd0] bg-white/94 p-8 shadow-[0_24px_80px_rgba(84,61,31,0.06)] dark:border-border/70 dark:bg-card/88 md:p-10">
+        <section className="mx-auto max-w-280 px-5 pb-14 sm:px-8 md:pb-20">
+          <div className="main-page-reactive-surface rounded-4xl border border-[#dde3d8] bg-white/94 p-8 shadow-[0_24px_80px_rgba(84,61,31,0.06)] dark:border-border/70 dark:bg-card/88 md:p-10">
             <div className="max-w-3xl">
               <h2 className="text-3xl font-bold text-foreground md:text-4xl">{footerTitle}</h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground md:text-lg">{footerDescription}</p>
@@ -254,7 +255,7 @@ export function ResourceCardGrid({ cards, columns = "three" }: { cards: Resource
             {...cardSpotlight}
             whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.006 }}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.996 }}
-            className="main-page-reactive-card group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[#e6ddd0] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90"
+            className="main-page-reactive-card group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[#dde3d8] bg-white p-6 shadow-[0_12px_32px_rgba(84,61,31,0.045)] transition hover:-translate-y-1 hover:border-warm-amber/35 hover:shadow-[0_22px_48px_rgba(84,61,31,0.08)] dark:border-border/70 dark:bg-card/90"
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-warm-amber/30 to-transparent opacity-70" />
             <div className="pointer-events-none absolute inset-0 bg-radial from-warm-amber/6 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

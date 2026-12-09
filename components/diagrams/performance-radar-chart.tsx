@@ -66,10 +66,10 @@ export default function PerformanceRadarChart() {
           <line key={index} x1={cx} y1={cy} x2={end.x} y2={end.y} stroke={isDark ? "#333" : "#D4D0C8"} strokeWidth={1} />
         ))}
 
-        <m.path d={polygonPath} fill={isDark ? "rgba(212,168,83,0.15)" : "rgba(212,168,83,0.12)"} stroke="#D4A853" strokeWidth={2} initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }} viewport={{ once: true }} transition={prefersReducedMotion ? undefined : { duration: 0.4, ease: "easeOut" }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
+        <m.path d={polygonPath} fill={isDark ? "rgba(104,176,74,0.15)" : "rgba(104,176,74,0.12)"} stroke="#6aa84f" strokeWidth={2} initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }} viewport={{ once: true }} transition={prefersReducedMotion ? undefined : { duration: 0.4, ease: "easeOut" }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
 
         {dataPoints.map((point, index) => (
-          <m.circle key={index} cx={point.x} cy={point.y} r={hoveredIdx === index ? 6 : 4} fill="#D4A853" stroke={isDark ? "#1A1A1A" : "#fff"} strokeWidth={2} className="cursor-pointer" onMouseEnter={() => setHoveredIdx(index)} onMouseLeave={() => setHoveredIdx(null)} initial={prefersReducedMotion ? false : { opacity: 0 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1 }} viewport={{ once: true }} transition={prefersReducedMotion ? undefined : { delay: 0.18 + index * 0.04, duration: 0.2 }} />
+          <m.circle key={index} cx={point.x} cy={point.y} r={hoveredIdx === index ? 6 : 4} fill="#6aa84f" stroke={isDark ? "#1A1A1A" : "#fff"} strokeWidth={2} className="cursor-pointer" onMouseEnter={() => setHoveredIdx(index)} onMouseLeave={() => setHoveredIdx(null)} initial={prefersReducedMotion ? false : { opacity: 0 }} whileInView={prefersReducedMotion ? undefined : { opacity: 1 }} viewport={{ once: true }} transition={prefersReducedMotion ? undefined : { delay: 0.18 + index * 0.04, duration: 0.2 }} />
         ))}
 
         {labelPositions.map((position, index) => {
@@ -77,7 +77,7 @@ export default function PerformanceRadarChart() {
           const isLeft = position.x < cx - 20
           const isRight = position.x > cx + 20
           return (
-            <text key={metric.key} x={position.x} y={position.y} textAnchor={isLeft ? "end" : isRight ? "start" : "middle"} dominantBaseline="middle" fontSize={11} fontWeight={hoveredIdx === index ? 700 : 500} fill={hoveredIdx === index ? "#D4A853" : isDark ? "#888" : "#4A4A4A"} className="cursor-pointer transition-colors" onMouseEnter={() => setHoveredIdx(index)} onMouseLeave={() => setHoveredIdx(null)}>
+            <text key={metric.key} x={position.x} y={position.y} textAnchor={isLeft ? "end" : isRight ? "start" : "middle"} dominantBaseline="middle" fontSize={11} fontWeight={hoveredIdx === index ? 700 : 500} fill={hoveredIdx === index ? "#6aa84f" : isDark ? "#888" : "#4A4A4A"} className="cursor-pointer transition-colors" onMouseEnter={() => setHoveredIdx(index)} onMouseLeave={() => setHoveredIdx(null)}>
               {language === "en" ? metric.en : metric.th}
             </text>
           )
@@ -86,7 +86,7 @@ export default function PerformanceRadarChart() {
         {hoveredIdx !== null && (
           <g>
             <rect x={dataPoints[hoveredIdx].x - 30} y={dataPoints[hoveredIdx].y - 28} width={60} height={20} rx={4} fill={isDark ? "#333" : "#1A1A1A"} />
-            <text x={dataPoints[hoveredIdx].x} y={dataPoints[hoveredIdx].y - 15} textAnchor="middle" fontSize={11} fontWeight={700} fontFamily="monospace" fill="#D4A853">{`${metrics[hoveredIdx].value}%`}</text>
+            <text x={dataPoints[hoveredIdx].x} y={dataPoints[hoveredIdx].y - 15} textAnchor="middle" fontSize={11} fontWeight={700} fontFamily="monospace" fill="#6aa84f">{`${metrics[hoveredIdx].value}%`}</text>
           </g>
         )}
       </svg>

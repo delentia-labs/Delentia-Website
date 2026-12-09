@@ -39,7 +39,7 @@ const modes = {
       id: "quick",
       name: "Quick Mode",
       icon: Zap,
-      color: "#D4A853",
+      color: "#6aa84f",
       bg: "#FEF3C7",
       speed: "< 200ms",
       depth: "Surface",
@@ -81,7 +81,7 @@ const modes = {
       id: "quick",
       name: "Quick Mode",
       icon: Zap,
-      color: "#D4A853",
+      color: "#6aa84f",
       bg: "#FEF3C7",
       speed: "< 200ms",
       depth: "ผิวเผิน",
@@ -178,6 +178,11 @@ function getSimulatedResult(query: string, modeId: string, language: "en" | "th"
 
   return results[language][modeId as keyof (typeof results)[typeof language]]
 }
+
+// Round 120J: text colours come from theme-aware tones (globals.css --tone-*), which pass WCAG AA on
+// light and dark surfaces; the hex colour stays for dots, bars and tints.
+const TONE: Record<string, string> = { "#6aa84f": "var(--tone-green)", "#7b9e87": "var(--tone-sage)", "#89b4c8": "var(--tone-sky)", "#b8a9c9": "var(--tone-lavender)", "#c4745b": "var(--tone-terra)" }
+const tone = (hex: string) => TONE[hex.toLowerCase()] ?? hex
 
 export default function AnalysearchDemo({ language = "en" }: { language?: "en" | "th" }) {
   const [query, setQuery] = useState("")
@@ -335,15 +340,15 @@ export default function AnalysearchDemo({ language = "en" }: { language?: "en" |
                   ? "-translate-y-0.5 border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
                   : "border-warm-light-gray bg-white hover:border-warm-warm-light dark:border-white/10 dark:bg-white/5"
               }`}
-              style={isActive ? { backgroundColor: mode.bg } : undefined}
+              style={isActive ? { backgroundColor: `color-mix(in srgb, ${mode.color} 16%, var(--card))` } : undefined}
             >
               <div className="mb-1.5 flex items-center gap-2">
                 <ModeIcon size={16} style={{ color: mode.color }} />
-                <span className="text-xs font-bold" style={{ color: isActive ? mode.color : "#1A1A1A" }}>
+                <span className="text-xs font-bold" style={{ color: isActive ? tone(mode.color) : "var(--foreground)" }}>
                   {mode.name}
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-warm-gray dark:text-white/50">
+              <div className="flex items-center gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><Clock size={10} /> {mode.speed}</span>
                 <span>{mode.depth}</span>
               </div>
@@ -357,13 +362,13 @@ export default function AnalysearchDemo({ language = "en" }: { language?: "en" |
           <div>
             <div className="mb-1 flex items-center gap-2">
               <Sparkles size={14} style={{ color: activeMode.color }} />
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: activeMode.color }}>
+              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: tone(activeMode.color) }}>
                 {language === "en" ? "Execution Trace" : "ลำดับการประมวลผล"}
               </span>
             </div>
             <h4 className="text-base font-bold text-warm-charcoal dark:text-warm-light-gray">{activeMode.name}</h4>
           </div>
-          <div className="rounded-full px-3 py-1 text-xs font-medium" style={{ backgroundColor: `${activeMode.color}15`, color: activeMode.color }}>
+          <div className="rounded-full px-3 py-1 text-xs font-medium" style={{ backgroundColor: `${activeMode.color}15`, color: tone(activeMode.color) }}>
             {language === "en" ? "Intent-Centric Runtime" : "Intent-Centric Runtime"}
           </div>
         </div>
@@ -374,7 +379,7 @@ export default function AnalysearchDemo({ language = "en" }: { language?: "en" |
             return (
               <div key={step} className="relative rounded-xl border border-warm-light-gray/70 bg-warm-cream/60 p-4 dark:border-white/10 dark:bg-white/5">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="rounded-lg px-2 py-1 text-xs font-bold" style={{ backgroundColor: `${activeMode.color}15`, color: activeMode.color }}>
+                  <span className="rounded-lg px-2 py-1 text-xs font-bold" style={{ backgroundColor: `${activeMode.color}15`, color: tone(activeMode.color) }}>
                     {index + 1}
                   </span>
                   {stepActive ? <CheckCircle2 size={14} style={{ color: activeMode.color }} /> : <div className="h-3.5 w-3.5 rounded-full border border-warm-light-gray dark:border-white/20" />}

@@ -1,35 +1,32 @@
-﻿import { Metadata } from "next"
+import { Metadata } from "next"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getFAQSchema, getBreadcrumbSchema } from "@/lib/schema"
 import { getRequestLocale } from "@/lib/request-locale"
 import { SITE_URL } from "@/lib/site-config"
 import ArchitectureClient from "./ArchitectureClient"
 
+// Round 120M (item 3): the earlier answers described a "10-layer" production stack, on-premise enterprise
+// clients and PDPA isolation that do not exist. These answers say what is built.
 const faqItems = [
   {
-    question: "What is the Delentia Labs 10-Layer AI Architecture?",
+    question: "What is Delentia OS made of?",
     answer:
-      "The Delentia Labs 10-Layer Architecture is a constitutional AI stack spanning from hardware abstraction at layer 1 to self-evolving orchestration at layer 10. Each layer serves a distinct role in ensuring verifiable, auditable, and governed AI execution across enterprise deployments.",
+      "One agent loop. Every episode passes eight steps: Guard, Think, Route, Act, Compress, Verify, Record and Learn. The language model proposes actions; your rules and your signature decide which ones run, and every step is written to a hash-chained, signed audit log.",
   },
   {
-    question: "How does the optional jury work in the architecture?",
+    question: "Can the audit log be changed without anyone noticing?",
     answer:
-      "The jury is optional. Several models you name each vote agree, disagree or abstain independently, and the verdict is signed. It has been tested with scripted voters only; it has not been shown to remove single-model bias or to reduce hallucination.",
+      "An edited or removed row is detected when the chain is checked. Someone who controls the machine could rewrite the whole log, which is why its head can be held by a separate notary process and an outside witness.",
   },
   {
-    question: "What is the role of constitutional AI in RCT's architecture?",
+    question: "Where does it run?",
     answer:
-      "Constitutional AI principles are embedded at every layer of the RCT stack. They define what the AI system can and cannot do, how conflicts are resolved, and how auditability is maintained. This ensures AI decisions remain aligned with organizational policies and ethical constraints.",
+      "On your own computer, with a local model or your own provider key. There is no hosted service and no public host yet.",
   },
   {
-    question: "How many runtime components does the architecture include?",
+    question: "How does the optional jury work?",
     answer:
-      "The production architecture includes a private enterprise service layer distributed across 10 layers, covering memory, routing, verification, orchestration, and self-evolution. Each component is independently deployable and composable.",
-  },
-  {
-    question: "Can the architecture be deployed on-premise?",
-    answer:
-      "Yes. The Delentia Labs architecture supports on-premise, hybrid, and cloud deployment models. Enterprise clients can isolate specific layers for data sovereignty compliance, particularly in regulated markets such as Thailand under PDPA.",
+      "Several models you name each vote agree, disagree or abstain independently, and the verdict is signed. It has been tested with scripted voters only; it has not been shown to reduce hallucination.",
   },
 ]
 
@@ -37,12 +34,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   return createBilingualMetadata(
     locale,
-    "10-Layer AI Architecture",
-    "สถาปัตยกรรม AI 10 ชั้น",
-    "Delentia Labs 10-layer constitutional AI architecture: from hardware abstraction to self-evolving orchestration. The production AI stack powering enterprise-grade multi-LLM systems.",
-    "สถาปัตยกรรม AI 10 ชั้นจาก Delentia Labs: จาก Hardware Abstraction ถึง Self-Evolving Orchestration สแต็ก AI ระดับ Production สำหรับระบบ Multi-LLM ระดับองค์กร",
+    "How Delentia OS is put together",
+    "Delentia OS ประกอบขึ้นอย่างไร",
+    "One agent loop, eight steps in every episode: Guard, Think, Route, Act, Compress, Verify, Record, Learn. What each step does, how far it is built, and what is not built yet.",
+    "ลูป agent หนึ่งลูป แปดขั้นในทุกรอบ: Guard, Think, Route, Act, Compress, Verify, Record, Learn แต่ละขั้นทำอะไร สร้างไปถึงไหน และอะไรยังไม่ได้สร้าง",
     "/architecture",
-    ["AI architecture", "10-layer AI", "multi-LLM orchestration", "constitutional AI stack", "production AI infrastructure"]
+    ["agent runtime", "governed agent loop", "audit log", "human approval", "FDIA"]
   )
 }
 

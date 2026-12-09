@@ -20,7 +20,7 @@ const PIXEL_JITNA = pixelIcons.jitna
 
 const primitives = [
   {
-    letter: "I", color: "#D4A853",
+    letter: "I", color: "#6aa84f",
     nameEn: "Intent", nameTh: "Intent (เจตนา)",
     descEn: "The original query or goal — what the user wants to achieve. Intent is the starting point of every JITNA packet.",
     descTh: "คำถามหรือเป้าหมายเดิม — สิ่งที่ผู้ใช้ต้องการบรรลุ Intent คือจุดเริ่มต้นของทุก JITNA Packet",
@@ -60,7 +60,7 @@ const primitives = [
     exampleTh: "'Converged หลัง 3 รอบ, ความมั่นใจ 96%'",
   },
   {
-    letter: "M", color: "#D4A853",
+    letter: "M", color: "#6aa84f",
     nameEn: "Memory", nameTh: "Memory (ความทรงจำ)",
     descEn: "Context preservation — what should be remembered for future interactions. Memory enables learning and continuity.",
     descTh: "การรักษา Context — สิ่งที่ควรจดจำสำหรับการโต้ตอบในอนาคต Memory ทำให้เกิดการเรียนรู้และความต่อเนื่อง",
@@ -130,8 +130,8 @@ export default function JitnaClient() {
   const isEn = locale === "en"
 
   const bg = isDark ? "#141414" : "#ffffff"
-  const bg2 = isDark ? "#0D0D0D" : "#FAF6F0"
-  const cardBg = isDark ? "#1E1E1E" : "#FAF6F0"
+  const bg2 = isDark ? "#0e1611" : "#f6f7f3"
+  const cardBg = isDark ? "#1E1E1E" : "#f6f7f3"
   const cardBorder = isDark ? "#2A2A2A" : "#E8E3DC"
   const textPrimary = isDark ? "#E8E3DC" : "#1A1A1A"
   const textSecondary = isDark ? "#999" : "#4A4A4A"
@@ -156,12 +156,12 @@ export default function JitnaClient() {
           <div className="max-w-3xl mx-auto">
             <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6 border"
-              style={{ color: "#D4A853", borderColor: "rgba(212,168,83,0.3)", background: "rgba(212,168,83,0.07)" }}>
+              style={{ color: "#6aa84f", borderColor: "rgba(104,176,74,0.3)", background: "rgba(104,176,74,0.07)" }}>
               <FileText size={14} /> JITNA Protocol
             </m.div>
             <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
               className="text-4xl sm:text-5xl font-bold mb-6" style={{ color: textPrimary }}>
-              JITNA <span style={{ color: "#D4A853" }}>RFC-001</span>
+              JITNA <span style={{ color: "#6aa84f" }}>RFC-001</span>
             </m.h1>
             <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="text-lg mb-8" style={{ color: textSecondary }}>
@@ -177,7 +177,7 @@ export default function JitnaClient() {
                 { v: "< 200ms", l: isEn ? "Packet Latency" : "Latency ของ Packet" },
               ].map((stat) => (
                 <div key={stat.v} className="px-5 py-3 rounded-xl border text-center" style={{ background: isDark ? "#1E1E1E" : "white", borderColor: cardBorder }}>
-                  <div className="text-xl font-bold" style={{ color: "#D4A853" }}>{stat.v}</div>
+                  <div className="text-xl font-bold" style={{ color: "#6aa84f" }}>{stat.v}</div>
                   <div className="text-xs" style={{ color: textSecondary }}>{stat.l}</div>
                 </div>
               ))}
@@ -233,7 +233,7 @@ export default function JitnaClient() {
           <div className="max-w-4xl mx-auto">
             <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
               <h2 className="text-3xl font-bold mb-4" style={{ color: textPrimary }}>
-                {isEn ? "The 6 " : "6 "}<span style={{ color: "#D4A853" }}>Primitives</span>
+                {isEn ? "The 6 " : "6 "}<span style={{ color: "#6aa84f" }}>Primitives</span>
               </h2>
               <p className="text-sm max-w-xl mx-auto" style={{ color: textSecondary }}>
                 {isEn
@@ -365,7 +365,7 @@ export default function JitnaClient() {
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
                 {specs.map((spec, i) => (
-                  <div key={i} className="p-3 rounded-xl" style={{ background: isDark ? "#151515" : "#FAF6F0" }}>
+                  <div key={i} className="p-3 rounded-xl" style={{ background: isDark ? "#151515" : "#f6f7f3" }}>
                     <div className="text-xs font-semibold mb-1" style={{ color: isDark ? "#888" : "#6B6B6B" }}>
                       {isEn ? spec.labelEn : spec.labelTh}
                     </div>
@@ -373,7 +373,7 @@ export default function JitnaClient() {
                   </div>
                 ))}
               </div>
-              <div className="p-5 rounded-xl" style={{ background: isDark ? "#151515" : "#FAF6F0" }}>
+              <div className="p-5 rounded-xl" style={{ background: isDark ? "#151515" : "#f6f7f3" }}>
                 <h3 className="text-sm font-bold mb-2" style={{ color: textPrimary }}>
                   {isEn ? "Why 'The HTTP of Agentic AI'?" : "ทำไมถึงเป็น 'HTTP ของ Agentic AI'?"}
                 </h3>
@@ -397,7 +397,7 @@ export default function JitnaClient() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/protocols/rct-7-mental-model"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white"
-                  style={{ background: "#D4A853" }}>
+                  style={{ background: "#6aa84f" }}>
                   {isEn ? "RCT-7 Mental Model" : "RCT-7 Mental Model"} <ArrowRight size={16} />
                 </Link>
                 <Link href="/protocols/fdia-equation"

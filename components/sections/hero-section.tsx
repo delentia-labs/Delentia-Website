@@ -17,7 +17,7 @@ import { SITE_MCP_LIVE_TOOL_COUNT, SITE_MCP_TEST_COUNT, SITE_ALGORITHM_COUNT } f
 const HeroArchitectureVisual = dynamic(() => import("@/components/sections/hero-architecture-visual"), {
   loading: () => (
     <div className="mx-auto w-full max-w-105 sm:max-w-115 lg:ml-auto lg:max-w-121">
-      <div className="aspect-[1/1.04] sm:aspect-5/4 w-full rounded-4xl border border-[#e6ddd0] bg-white/50 shadow-[0_20px_48px_rgba(84,61,31,0.08)] dark:border-border dark:bg-card/45" />
+      <div className="aspect-[1/1.04] sm:aspect-5/4 w-full rounded-4xl border border-[#dde3d8] bg-white/50 shadow-[0_20px_48px_rgba(84,61,31,0.08)] dark:border-border dark:bg-card/45" />
     </div>
   ),
 })
@@ -113,23 +113,23 @@ export default function HeroSection({ locale }: HeroSectionProps) {
       <div
         className={`absolute inset-0 ${
           isDark
-            ? "bg-linear-to-r from-[#0D0D0D]/96 via-[#0D0D0D]/84 to-[#0D0D0D]/56"
-            : "bg-linear-to-r from-[#f7f1eb]/88 via-[#f7f1eb]/74 to-[#f7f1eb]/42"
+            ? "bg-linear-to-r from-[#0e1611]/96 via-[#0e1611]/84 to-[#0e1611]/56"
+            : "bg-linear-to-r from-[#f6f7f3]/88 via-[#f6f7f3]/74 to-[#f6f7f3]/42"
         }`}
       />
       <div className="homepage-ambient-layer absolute inset-0" suppressHydrationWarning>
         <div className="homepage-ambient-orb homepage-ambient-orb--amber absolute -left-24 top-[16%] h-72 w-72 rounded-full" />
         <div className="homepage-ambient-orb homepage-ambient-orb--sage homepage-ambient-orb--slow absolute -right-16 top-[34%] h-80 w-80 rounded-full" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-[#f7f1eb]/26 to-[#f7f1eb]/84 dark:via-[#121212]/16 dark:to-[#121212]/72" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,241,235,0.12),transparent_24%,rgba(212,168,83,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%,rgba(212,168,83,0.02)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-[#f6f7f3]/26 to-[#f6f7f3]/84 dark:via-[#0e1611]/16 dark:to-[#0e1611]/72" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,247,243,0.12),transparent_24%,rgba(104,176,74,0.04)_100%)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%,rgba(104,176,74,0.02)_100%)]" />
       </div>
       {/* Structured background layers — rendered immediately; component fades in via initial={{ opacity:0 }} */}
       {deferredHeroAssetsReady ? <HeroAnimatedBackground variant="hero" /> : null}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-3 h-56 bg-[linear-gradient(180deg,transparent_0%,rgba(247,241,235,0.18)_34%,rgba(247,241,235,0.78)_72%,#f7f1eb_100%)] dark:bg-[linear-gradient(180deg,transparent_0%,rgba(13,13,13,0.08)_30%,rgba(13,13,13,0.72)_72%,#0D0D0D_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-3 h-56 bg-[linear-gradient(180deg,transparent_0%,rgba(246,247,243,0.18)_34%,rgba(246,247,243,0.78)_72%,#f7f1eb_100%)] dark:bg-[linear-gradient(180deg,transparent_0%,rgba(14,22,17,0.08)_30%,rgba(14,22,17,0.72)_72%,#0D0D0D_100%)]" />
       {deferredHeroAssetsReady ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[18%] bottom-10 z-3 h-24 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,168,83,0.1),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-[18%] bottom-10 z-3 h-24 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(104,176,74,0.1),transparent_70%)]"
         />
       ) : null}
       <div className="relative z-10 mx-auto w-full max-w-300 px-4 pt-20 pb-14 sm:px-6 sm:pb-16 lg:px-8 lg:pt-24 lg:pb-20">
@@ -164,7 +164,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
               <button
                 onClick={() => scrollTo("#overview")}
                 className={`group inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-xl transition-[background-color,box-shadow,transform] shadow-sm hover:shadow-lg duration-200 ${
-                  isDark ? "text-dark-900 bg-warm-amber hover:bg-[#E0B96A]" : "text-white bg-warm-charcoal hover:bg-[#333333]"
+                  isDark ? "text-brand-ink bg-warm-amber hover:bg-[#E0B96A]" : "text-brand-ink bg-warm-charcoal hover:bg-[#2b3f31]"
                 }`}
               >
                 {copy.ctaExplore}
@@ -176,7 +176,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
                 className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-medium border rounded-xl transition-[background-color,box-shadow] hover:shadow-sm duration-200 ${
                   isDark
                     ? "text-warm-pale bg-card/80 border-border hover:bg-secondary"
-                    : "text-warm-charcoal border-[#e6ddd0] bg-white hover:bg-[#fffdfa]"
+                    : "text-warm-charcoal border-[#dde3d8] bg-white hover:bg-[#fffdfa]"
                 }`}
                 >
                   {copy.ctaDemo}
@@ -205,11 +205,11 @@ export default function HeroSection({ locale }: HeroSectionProps) {
                 <div
                   key={stat.label}
                   {...(deferredHeroAssetsReady ? statCardSpotlight : {})}
-                  className={`main-page-reactive-card rounded-2xl border px-3 py-3 transition-all duration-300 hover:-translate-y-1 ${isDark ? "border-border bg-card/72 hover:border-warm-amber/20 hover:bg-card/82" : "border-[#e6ddd0] bg-white hover:border-warm-amber/25 hover:bg-white"}`}
+                  className={`main-page-reactive-card rounded-2xl border px-3 py-3 transition-all duration-300 hover:-translate-y-1 ${isDark ? "border-border bg-card/72 hover:border-warm-amber/20 hover:bg-card/82" : "border-[#dde3d8] bg-white hover:border-warm-amber/25 hover:bg-white"}`}
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <div className={`flex h-8 w-8 items-center justify-center rounded-lg border shadow-sm ${
-                      isDark ? "bg-card/80 border-border" : "border-[#e6ddd0] bg-white"
+                      isDark ? "bg-card/80 border-border" : "border-[#dde3d8] bg-white"
                     }`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <Image
@@ -241,13 +241,13 @@ export default function HeroSection({ locale }: HeroSectionProps) {
           >
             {deferredHeroAssetsReady ? <HeroArchitectureVisual /> : (
               <div className="mx-auto w-full max-w-105 sm:max-w-115 lg:ml-auto lg:max-w-121">
-                <div className={`aspect-[1/1.04] sm:aspect-5/4 w-full rounded-4xl border shadow-[0_20px_48px_rgba(84,61,31,0.08)] overflow-hidden ${isDark ? "border-border bg-card/45" : "border-[#e6ddd0] bg-white/50"}`}>
+                <div className={`aspect-[1/1.04] sm:aspect-5/4 w-full rounded-4xl border shadow-[0_20px_48px_rgba(84,61,31,0.08)] overflow-hidden ${isDark ? "border-border bg-card/45" : "border-[#dde3d8] bg-white/50"}`}>
                   {/* Skeleton: orbit label hints shown while HeroArchitectureVisual loads */}
                   <div className="flex h-full flex-col items-center justify-center gap-3 px-8 opacity-40">
                     <div className={`h-2 w-24 animate-pulse rounded-full ${isDark ? "bg-warm-amber/30" : "bg-warm-amber/40"}`} />
                     <div className="grid grid-cols-2 gap-2 w-full max-w-50">
                       {["Intent", "Verify", "Memory", "Kernel"].map((label) => (
-                        <div key={label} className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 ${isDark ? "border-border/60 bg-card/60" : "border-[#e6ddd0] bg-warm-sand/50"}`}>
+                        <div key={label} className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 ${isDark ? "border-border/60 bg-card/60" : "border-[#dde3d8] bg-warm-sand/50"}`}>
                           <div className={`h-1.5 w-1.5 rounded-full bg-warm-amber/60`} />
                           <span className={`text-[10px] font-medium ${isDark ? "text-warm-muted" : "text-warm-gray"}`}>{label}</span>
                         </div>

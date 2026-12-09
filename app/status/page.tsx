@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { PageShell, PageHero, Section, thc, type Locale } from "@/components/site/page-parts"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getRequestLocale } from "@/lib/request-locale"
 
@@ -43,44 +42,41 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StatusPage() {
-  const locale = await getRequestLocale()
+  const locale: Locale = (await getRequestLocale()) === "th" ? "th" : "en"
   const isTh = locale === "th"
+  const c = thc(locale)
   const results = await Promise.all(SERVICES.map((s) => probe(s.name, s.url)))
   const checkedAt = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC"
   const allUp = results.every((r) => r.ok)
 
+  // Round 120N (P1): on the shared parts; the same live check
   return (
-    <main className="min-h-screen bg-background">
-      <Navbar />
-      <section className="mx-auto max-w-3xl px-4 py-24 md:py-32">
-        <h1 className="mb-3 text-4xl font-bold text-foreground">{isTh ? "สถานะระบบ" : "Status"}</h1>
-        <p className={`mb-8 text-lg font-semibold ${allUp ? "text-green-600 dark:text-green-400" : "text-amber-600 dark:text-amber-400"}`}>
-          {allUp
-            ? isTh ? "ทุกบริการตอบสนองปกติ" : "All services responding"
-            : isTh ? "บางบริการไม่ตอบสนอง" : "Some services are not responding"}
-        </p>
-
-        <div className="mb-8 divide-y divide-border/70 rounded-2xl border border-border/70 bg-card/90">
+    <PageShell locale={locale}>
+      <PageHero
+        locale={locale}
+        title={isTh ? "สถานะระบบ" : "Status"}
+        lead={allUp
+          ? isTh ? "ทุกบริการตอบสนองปกติ" : "All services responding"
+          : isTh ? "บางบริการไม่ตอบสนอง" : "Some services are not responding"}
+      />
+      <Section locale={locale} id="services" title={isTh ? "MCP gateway บน Cloudflare Workers" : "The MCP gateway on Cloudflare Workers"}>
+        <ul className="st-status">
           {results.map((r) => (
-            <div key={r.name} className="flex items-center justify-between px-5 py-4">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${r.ok ? "bg-green-500" : "bg-red-500"}`} />
-                <span className="font-medium text-foreground">{r.name}</span>
-              </div>
-              <span className="font-mono text-sm text-muted-foreground">
-                {r.ok ? `${r.latencyMs} ms` : r.status ? `HTTP ${r.status}` : r.error ?? "unreachable"}
+            <li key={r.name}>
+              <span className={`st-dot ${r.ok ? "up" : "down"}`} aria-hidden="true" />
+              <span className="st-status-name">{r.name}</span>
+              <span className="st-status-val">
+                {r.ok ? `${isTh ? "ตอบใน" : "answered in"} ${r.latencyMs} ms` : r.status ? `HTTP ${r.status}` : r.error ?? (isTh ? "ติดต่อไม่ได้" : "unreachable")}
               </span>
-            </div>
+            </li>
           ))}
-        </div>
-
-        <p className="text-sm text-muted-foreground">
+        </ul>
+        <p className={`sg-note ${c}`}>
           {isTh
-            ? `ตรวจล่าสุด ${checkedAt} จากเซิร์ฟเวอร์ของเว็บไซต์ (แคช 60 วินาที) หน้านี้แสดงเฉพาะผลตรวจ ณ ตอนนี้ ยังไม่มีประวัติ uptime และยังไม่มี SLA`
-            : `Last checked ${checkedAt} from this website's server (cached for 60 seconds). This page shows the current check only: there is no uptime history yet and no SLA is offered.`}
+            ? `ตรวจล่าสุด ${checkedAt} จากเซิร์ฟเวอร์ของเว็บไซต์ (แคช 60 วินาที) หน้านี้แสดงเฉพาะผลตรวจ ณ ตอนนี้ ยังไม่มีประวัติ uptime และยังไม่มี SLA ตัวรันไทม์ Delentia OS รันบนเครื่องของคุณเอง จึงไม่อยู่ในหน้านี้`
+            : `Last checked ${checkedAt} from this website's server (cached for 60 seconds). This page shows the current check only: there is no uptime history yet and no SLA is offered. The Delentia OS runtime runs on your own machine, so it is not on this page.`}
         </p>
-      </section>
-      <Footer />
-    </main>
+      </Section>
+    </PageShell>
   )
 }

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import RoadmapClient from "./RoadmapClient"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getBreadcrumbSchema } from "@/lib/schema"
@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return createBilingualMetadata(
     locale,
-    "Roadmap: what is done and what is next | Delentia Labs",
-    "Roadmap: สิ่งที่เสร็จแล้วและสิ่งถัดไป | Delentia Labs",
+    "Roadmap: what is done and what is next",
+    "Roadmap: สิ่งที่เสร็จแล้วและสิ่งถัดไป",
     "The phases of the Delentia OS work in the order they are happening: what is done, what is in progress (the first measurements with strong hosted models) and what is not promised. Last reviewed 1 Nov 2026.",
     "ระยะของงาน Delentia OS ตามลำดับที่กำลังเกิดขึ้น: สิ่งที่เสร็จแล้ว สิ่งที่กำลังทำ (การวัดผลกับโมเดลโฮสต์ที่เก่งเป็นครั้งแรก) และสิ่งที่ไม่ได้สัญญา ตรวจล่าสุด 1 พ.ย. 2026",
     "/roadmap",

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/navbar"
@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   return createBilingualMetadata(
     locale,
-    "FDIA Equation v2 Whitepaper | F = (D^I) × A | Delentia Labs",
-    "FDIA Equation v2 เอกสารทางเทคนิค | F = (D^I) × A | Delentia Labs",
+    "FDIA Equation v2 Whitepaper | F = (D^I) × A",
+    "FDIA Equation v2 เอกสารทางเทคนิค | F = (D^I) × A",
     "The FDIA Equation v2 whitepaper — formal specification of the constitutional AI decision model where Future output is governed by Data quality, Intent, and Architect authorization.",
     "เอกสารทางเทคนิค FDIA Equation v2 — สมการ AI แบบรัฐธรรมนูญที่กำหนดผลลัพธ์จากคุณภาพข้อมูล Intent และการอนุมัติของ Architect",
     "/whitepaper/fdia-equation-v2",

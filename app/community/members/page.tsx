@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   return createBilingualMetadata(
     locale,
-    "Community Members — Coming Soon | Delentia Labs",
-    "สมาชิกชุมชน — เร็วๆ นี้ | Delentia Labs",
+    "Community Members — Coming Soon",
+    "สมาชิกชุมชน — เร็วๆ นี้",
     "Delentia Labs community member directory is under construction. Connect with developers and researchers building on the Delentia Labs platform.",
     "ไดเรกทอรีสมาชิกชุมชนของ Delentia Labs อยู่ระหว่างการพัฒนา เชื่อมต่อกับนักพัฒนาและนักวิจัยที่สร้างบน Delentia Labs platform",
     "/community/members"

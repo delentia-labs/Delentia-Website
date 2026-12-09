@@ -8,8 +8,7 @@ import {
 } from "@/lib/site-config"
 import { PageShell, PageHero, Section, Stat, ButtonLink, localeHref, thc, type Locale } from "@/components/site/page-parts"
 
-// Round 120M (items 3 and 5). The founder's story (the five chapters, the two origins and the quote) is
-// kept word for word. Removed, because they described things that do not exist or were not measured:
+// Round 120M (items 3 and 5); shortened in a second pass, see the note above COPY. Removed, because they described things that do not exist or were not measured:
 // the stats bar ("10 Layers", "7 Genomes", "Enterprise Runtime 52", "Benchmark Hallucination"), the
 // "Proof layer" cards, the "7 Genome System", the evolution timeline, the "For enterprise buyers" lanes,
 // and the line that called the public test count a "private enterprise snapshot". The previous page is
@@ -24,97 +23,89 @@ export async function generateMetadata(): Promise<Metadata> {
     locale,
     "About Delentia Labs: an independent research project by one founder",
     "เกี่ยวกับ Delentia Labs: โปรเจกต์วิจัยอิสระของผู้ก่อตั้งหนึ่งคน",
-    "Delentia Labs is an independent research project by Ittirit Saengow, an architect from Khlong Toei, Bangkok, who builds Delentia OS by directing AI coding assistants. The story, the ideas behind it, and what is built.",
+    "Delentia Labs is an independent research project by Ittirit Saengow, from Khlong Toei, Bangkok, who builds Delentia OS by directing AI coding assistants. The story, the ideas behind it, and what is built.",
     "Delentia Labs เป็นโปรเจกต์วิจัยอิสระของอิทธิฤทธิ์ แซ่โง้ว ผู้ก่อตั้งจากคลองเตย กรุงเทพฯ ผู้สร้าง Delentia OS ด้วยการกำกับผู้ช่วยเขียนโค้ด AI เรื่องราว แนวคิดเบื้องหลัง และสิ่งที่สร้างแล้ว",
     "/about",
     ["Delentia Labs", "Ittirit Saengow", "FDIA", "AI agent runtime", "Thailand"]
   )
 }
 
+const CPI = "https://github.com/delentia-labs/Delentia-OS/blob/main/docs/public/CURRENT_PUBLIC_INFORMATION_"
+const STATUS = "https://github.com/delentia-labs/Delentia-OS/blob/main/docs/release/RELEASE_LEVELS.md"
+
+// Round 120M, second pass (owner, 2026-12-09: shorter, and every line from a real document). Sources:
+// - Delentia-OS docs/public/CURRENT_PUBLIC_INFORMATION_{EN,TH}.md: the definition the creator confirmed on
+//   22 October 2026, the brand line he approved on 29 November 2026, the two dates and the two questions,
+//   and what remains to be tested.
+// - /genome/architect on this site: his own account of where he grew up, his studies and his businesses.
+// Removed from the first pass because no document holds them: the "AI is not the hero" quote, the
+// five-chapter story (its date 2025-06-25 contradicts the confirmed 28 June 2025), "what the background
+// brought" and the five beliefs.
 const COPY = {
   en: {
     title: "One founder, building in the open",
-    lead: "Delentia Labs is an independent research project by Ittirit Saengow, an architect from Khlong Toei, Bangkok. He does not write code: he builds Delentia OS by directing AI coding assistants, and every claim on this site says how it was measured.",
-    storyT: "Where it came from",
-    originsT: "What the background brought",
-    beliefT: "What we believe",
-    numbersT: "The project today",
+    lead: "Delentia OS is an open-source project developing a self-hosted, intent-centric AI agent runtime. It is experimental: the code is public and it runs, supervised, on its creator's machine.",
+    brand: "AI may propose the future. The Architect governs what is allowed to become reality.",
+    brandBy: "The brand line Ittirit Saengow approved, 29 November 2026",
+    whoT: "Who builds it",
+    who: "Ittirit Saengow grew up in a flat community in Khlong Toei, Bangkok, studied at a Faculty of Architecture, and ran four businesses before this project. He does not write code: he builds Delentia by directing AI coding assistants and checking their work with tests. These are his own account.",
+    whoMore: "His story in his own words",
+    qT: "The questions behind it",
+    q: [
+      { when: "28 June 2025", t: "What is the future?", p: "The project began, with the FDIA Equation and RCT-7 Thinking, on paper and in conversations with ordinary AI chat. FDIA started from this question and his view that people shape their futures through data, experience, intent and action." },
+      { when: "Later", t: "How can AI work our way while people keep the decisions?", p: "He then asked how AI could work through a process and an intent we design, while humans keep authority over what it does." },
+      { when: "11 August 2025", t: "A commitment", p: "A separate personal turning point, and the commitment to finish this work." },
+    ],
+    qNote: "The dates are the creator's own account, distinct from publication timestamps.",
+    nowT: "Where it stands",
     algoT: "algorithms in the open-source runtime",
-    algoP: "Each is a module with its own tests. Five act directly in the agent loop; the others advise or record.",
+    algoP: "Each is a module with its own tests.",
     algoSrc: "Delentia OS repository",
     testsT: "tests pass in the public CI",
-    testsP: `Python 3.12, ${SITE_PUBLIC_SDK_COVERAGE} line coverage.`,
+    testsP: `Python 3.12, ${SITE_PUBLIC_SDK_COVERAGE} line coverage. Scoped engineering evidence, not a safety certification.`,
     testsSrc: `CI run ${SITE_PUBLIC_SDK_RUN_ID}, ${SITE_PUBLIC_SDK_RUN_DATE}`,
-    quote: "AI is not the hero. The real hero is the Intent behind it, and the human who signs the final decision.",
-    bio: "The biography here is not used to dramatize hardship. It explains why Delentia OS was designed around structure, traceability and accountability for outcomes from the beginning.",
+    todoT: "Still to be tested",
+    todo: [
+      "How it does with a capable model, against baselines.",
+      "Whether RCT-7 and the FDIA score help, measured by removing them.",
+      "Installation and evidence checked by someone outside the project.",
+    ],
+    src: "Source: Current public information",
+    status: "Status of each capability",
     contact: "Contact",
-    changelog: "Development changelog",
   },
   th: {
     title: "ผู้ก่อตั้งหนึ่งคน สร้างอย่างเปิดเผย",
-    lead: "Delentia Labs เป็นโปรเจกต์วิจัยอิสระของอิทธิฤทธิ์ แซ่โง้ว ผู้ก่อตั้งจากคลองเตย กรุงเทพฯ เขาไม่ได้เขียนโค้ดเอง แต่สร้าง Delentia OS ด้วยการกำกับผู้ช่วยเขียนโค้ด AI และทุกข้อความที่อ้างบนเว็บนี้บอกว่าวัดมาอย่างไร",
-    storyT: "จุดเริ่มต้น",
-    originsT: "สิ่งที่พื้นฐานชีวิตให้มา",
-    beliefT: "สิ่งที่เราเชื่อ",
-    numbersT: "โปรเจกต์ในวันนี้",
+    lead: "Delentia OS คือโครงการโอเพนซอร์สสำหรับพัฒนา AI agent runtime แบบ self-hosted ที่ยึดเจตนาของผู้ใช้เป็นศูนย์กลาง ปัจจุบันเป็นงานเชิงทดลอง มีโค้ดสาธารณะ และใช้งานภายใต้การดูแลบนเครื่องของผู้สร้าง",
+    brand: "AI เสนออนาคตได้ แต่มนุษย์เป็นผู้กำหนดว่าอนาคตใดได้รับอนุญาตให้เกิดขึ้นจริง",
+    brandBy: "ประโยคแบรนด์ที่อิทธิฤทธิ์ แซ่โง้ว อนุมัติ 29 พฤศจิกายน 2569 (2026)",
+    whoT: "ใครเป็นคนสร้าง",
+    who: "อิทธิฤทธิ์ แซ่โง้ว เติบโตในชุมชนแฟลตคลองเตย กรุงเทพฯ เรียนที่คณะสถาปัตยกรรมศาสตร์ และทำธุรกิจของตัวเอง 4 อย่างก่อนโปรเจกต์นี้ เขาเขียนโค้ดไม่เป็น แต่สร้าง Delentia ด้วยการสั่งงานผู้ช่วยเขียนโค้ด AI และตรวจงานด้วยชุดทดสอบ ข้อมูลส่วนตัวเหล่านี้เป็นคำบอกเล่าของเขาเอง",
+    whoMore: "เรื่องราวด้วยคำของเขาเอง",
+    qT: "สร้างขึ้นจากคำถามอะไร",
+    q: [
+      { when: "28 มิถุนายน 2568 (2025)", t: "อนาคตคืออะไร?", p: "โครงการ รวมทั้ง FDIA Equation และ RCT 7 Thinking เริ่มจากหน้ากระดาษและการสนทนากับ AI ทั่วไป กรอบ FDIA เริ่มจากคำถามนี้ และความเชื่อว่ามนุษย์ออกแบบอนาคตผ่านข้อมูล ประสบการณ์ เจตนา และการลงมือ" },
+      { when: "ต่อมา", t: "ถ้าอยากให้ AI ทำงานตามวิธีคิดของเรา โดยมนุษย์ยังควบคุมได้?", p: "ถ้าอยากให้ AI ทำงานตามวิธีคิดและเจตนาที่เราออกแบบ โดยมนุษย์ยังควบคุมการกระทำของมันได้ จะสร้างระบบเช่นนั้นอย่างไร" },
+      { when: "11 สิงหาคม 2568 (2025)", t: "คำมั่น", p: "จุดเปลี่ยนและคำมั่นที่จะทำงานนี้ให้สำเร็จ แยกจากวันเริ่มต้น 28 มิถุนายน" },
+    ],
+    qNote: "วันที่เหล่านี้เป็นคำยืนยันของผู้สร้าง แยกจากวันที่เผยแพร่",
+    nowT: "ตอนนี้อยู่ตรงไหน",
     algoT: "อัลกอริทึมในรันไทม์โอเพนซอร์ส",
-    algoP: "แต่ละตัวเป็นโมดูลที่มีชุดทดสอบของตัวเอง ห้าตัวทำงานโดยตรงในลูป agent ที่เหลือให้คำแนะนำหรือบันทึกผล",
+    algoP: "แต่ละตัวเป็นโมดูลที่มีชุดทดสอบของตัวเอง",
     algoSrc: "repository ของ Delentia OS",
     testsT: "ชุดทดสอบที่ผ่านใน CI สาธารณะ",
-    testsP: `Python 3.12 ครอบคลุมโค้ด ${SITE_PUBLIC_SDK_COVERAGE}`,
+    testsP: `Python 3.12 ครอบคลุมโค้ด ${SITE_PUBLIC_SDK_COVERAGE} เป็นหลักฐานในขอบเขตที่รายงาน ไม่ใช่การรับรองความปลอดภัยทั้งระบบ`,
     testsSrc: `CI run ${SITE_PUBLIC_SDK_RUN_ID} วันที่ ${SITE_PUBLIC_SDK_RUN_DATE}`,
-    quote: "AI ไม่ใช่พระเอก พระเอกตัวจริงคือ Intent ที่อยู่เบื้องหลัง และมนุษย์ผู้ลงนามการตัดสินใจสุดท้าย",
-    bio: "ชีวประวัติในส่วนนี้ไม่ได้ถูกใช้เพื่อเล่าความลำบาก แต่เพื่ออธิบายว่าเหตุใด Delentia OS จึงถูกออกแบบให้ยึดกับโครงสร้าง การตรวจสอบย้อนกลับ และความรับผิดชอบต่อผลลัพธ์ตั้งแต่วันแรก",
+    todoT: "ยังต้องทดสอบ",
+    todo: [
+      "ผลกับโมเดลที่เก่งพอ เทียบกับ baseline",
+      "RCT-7 และคะแนน FDIA ช่วยจริงหรือไม่ โดยวัดแบบถอดออก",
+      "การติดตั้งและหลักฐานที่คนนอกโครงการตรวจ",
+    ],
+    src: "ที่มา: ข้อมูลปัจจุบันของ Delentia",
+    status: "สถานะรายความสามารถ",
     contact: "ติดต่อ",
-    changelog: "บันทึกการพัฒนา",
   },
-}
-
-// The founder's own chapters, kept word for word from the previous page, now in date order.
-const STORY = {
-  en: [
-    { period: "Foundation", title: "Khlong Toei: where it all began", desc: "Growing up in a Khlong Toei flat community in Bangkok, the fire escape stairwell became the first classroom: observing patterns in chaos, finding order where none seemed to exist. This is where the instinct to 'see through systems' was forged." },
-    { period: "Education", title: "Architecture of thought", desc: "Studied Facility Management at the Faculty of Architecture, while independently continuing into computers, website design, and SEO. That cross-disciplinary self-education created systems thinking and a working instinct for managing complex structures." },
-    { period: "2025-06-25", title: "Mobile phone + LLMs = a new system", desc: "The first meaningful interaction with AI systems. What others saw as a tool, the Architect saw as a canvas. Within hours, the seed of Reverse Component Thinking was planted: starting from the desired future and working backward." },
-    { period: "About 30 days", title: "Documentation sprint", desc: "Armed with mobile devices and LLMs (GPT, Gemini, Perplexity), built the entire Delentia OS framework in an intensive documentation sprint. Further developed on ROG Ally X + WSL Ubuntu + IDE. No team. No external funding. Just intent, structure, and persistence." },
-    { period: "August 2025", title: "Personal transformation and commitment", desc: "A period of deep reflection and personal transformation led to a profound commitment: building systems that could help me escape the cycles I was trapped in. This crystallized the FDIA equation from lived experience, not academic theory." },
-  ],
-  th: [
-    { period: "รากฐาน", title: "คลองเตย จุดเริ่มต้นของทุกอย่าง", desc: "เติบโตในชุมชนแฟลตคลองเตย กรุงเทพฯ บันไดหนีไฟกลายเป็นห้องเรียนแรก สังเกตรูปแบบในความโกลาหล ค้นหาระเบียบในที่ที่ดูเหมือนไม่มี นี่คือจุดที่สัญชาตญาณ 'มองทะลุระบบ' ถูกหล่อหลอม" },
-    { period: "การศึกษา", title: "สถาปัตยกรรมแห่งความคิด", desc: "เรียนสาขาการจัดการทรัพยากรอาคาร คณะสถาปัตยกรรมศาสตร์ แต่เลือกศึกษาและเรียนรู้ด้วยตนเองต่อด้าน computer - website design - SEO ทำให้เกิดการเรียนรู้และศึกษาข้ามสายความรู้ จนทำให้เกิด Systems Thinking และศิลปะของการจัดการโครงสร้างที่ซับซ้อน" },
-    { period: "2025-06-25", title: "มือถือ + LLMs = ระบบใหม่", desc: "การปฏิสัมพันธ์ครั้งแรกที่มีความหมายกับระบบ AI สิ่งที่คนอื่นมองว่าเป็นเครื่องมือ The Architect มองว่าเป็นผืนผ้าใบ เมล็ดพันธุ์ของ Reverse Component Thinking ถูกปลูก" },
-    { period: "ประมาณ 30 วัน", title: "30 วันสู่ The 9 Codex", desc: "ด้วยมือถือ Android และกลุ่มดาว LLMs (GPT, Gemini, Perplexity) สร้าง Delentia OS MVP ทั้งหมดในช่วงเวลา Documentation Sprint ต่อมาพัฒนาต่อบน ROG Ally X + WSL Ubuntu + IDE อย่างเป็นระบบ ไม่มีทีม ไม่มีทุน มีแค่ Intent, Structure และ Persistence" },
-    { period: "สิงหาคม 2025", title: "การเปลี่ยนแปลงและคำปฏิญาณ", desc: "ช่วงเวลาแห่งการสะท้อนตัวเองและการเติบโตทางจิตใจ นำไปสู่คำมั่นสัญญาอันลึกซึ้ง: สร้างระบบที่ช่วยให้ตัวเองหลุดจากวงจรที่ติดค้างอยู่ การเปลี่ยนแปลงส่วนตัวนี้ทำให้สมการ FDIA ตกผลึกจากความจริงของชีวิต ไม่ใช่ทฤษฎีทางวิชาการ" },
-  ],
-}
-
-const ORIGINS = {
-  en: [
-    { t: "Pressure turned into systems thinking", p: "Growing up in Khlong Toei did not just create a story. It trained pattern recognition under pressure and forced every decision to justify its cost. That discipline shows up directly in Delentia OS governance design." },
-    { t: "Facility management became AI governance", p: "A Facility Management background shaped how lifecycle, dependency, stakeholder alignment, and operational control are handled. Those same instincts were later translated into AI runtime architecture." },
-  ],
-  th: [
-    { t: "ความกดดันกลายเป็น Systems Thinking", p: "การเติบโตในคลองเตยไม่ได้ให้แค่เรื่องราว แต่มันฝึกการมอง pattern ในสภาพแวดล้อมที่ซับซ้อนและบังคับให้ทุกการตัดสินใจคุ้มค่า นี่คือฐานของ governance thinking ใน Delentia OS" },
-    { t: "Facility Management กลายเป็น AI Governance", p: "พื้นฐานด้านการจัดการทรัพยากรอาคารหล่อหลอมวิธีคิดเรื่อง lifecycle, dependency, stakeholder และ operational control ซึ่งถูกแปลงต่อมาเป็น architecture ของ AI runtime" },
-  ],
-}
-
-// "Radical honesty" used to promise a confidence score on every output, which the system does not give.
-const BELIEFS = {
-  en: [
-    { t: "Radical honesty", p: "Every number on this site names how it was measured, and what has not been measured is listed as such." },
-    { t: "Survivor's empathy", p: "Designed for those with limited resources. If it works on a single phone, it works everywhere." },
-    { t: "Verifiable truth", p: "What the agent did must be checkable afterwards. We do not claim a hallucination rate: an earlier figure was withdrawn because it could not be reproduced." },
-    { t: "Human-centric power", p: "AI is not the hero. The real hero is the Intent behind it, and the human who signs the final decision." },
-    { t: "Long-term stewardship", p: "Every line of code is part of a living organism. We build for decades, not quarters." },
-  ],
-  th: [
-    { t: "ซื่อตรงอย่างถึงที่สุด", p: "ตัวเลขทุกตัวบนเว็บนี้บอกว่าวัดมาอย่างไร และสิ่งที่ยังไม่ได้วัดก็บอกไว้ว่ายังไม่ได้วัด" },
-    { t: "เข้าใจคนที่มีทรัพยากรจำกัด", p: "ออกแบบสำหรับผู้ที่มีทรัพยากรจำกัด ถ้ามันทำงานบนมือถือได้ มันทำงานได้ทุกที่" },
-    { t: "ความจริงที่ตรวจสอบได้", p: "สิ่งที่ agent ทำต้องตรวจสอบย้อนหลังได้ เราไม่อ้างอัตรา hallucination ตัวเลขที่เคยใช้ถูกถอนเพราะทำซ้ำไม่ได้" },
-    { t: "มนุษย์เป็นศูนย์กลาง", p: "AI ไม่ใช่พระเอก พระเอกตัวจริงคือ Intent และมนุษย์ผู้ลงนามการตัดสินใจสุดท้าย" },
-    { t: "ดูแลระยะยาว", p: "ทุกบรรทัดโค้ดเป็นส่วนหนึ่งของสิ่งมีชีวิต เราสร้างเพื่อทศวรรษ ไม่ใช่ไตรมาส" },
-  ],
 }
 
 export default async function AboutPage() {
@@ -148,46 +139,29 @@ export default async function AboutPage() {
       <PageShell locale={locale}>
         <PageHero locale={locale} title={t.title} lead={t.lead}>
           <figure className="st-quote">
-            <blockquote className={c}>{t.quote}</blockquote>
-            <figcaption>Ittirit Saengow · อิทธิฤทธิ์ แซ่โง้ว</figcaption>
+            <blockquote className={c}>{t.brand}</blockquote>
+            <figcaption className={c}>{t.brandBy}</figcaption>
           </figure>
         </PageHero>
 
-        <Section locale={locale} id="story" title={t.storyT} lead={t.bio}>
+        <Section locale={locale} id="who" title={t.whoT} lead={t.who}>
+          <p className="sg-more"><a href={localeHref(locale, "/genome/architect")} className={c}>{t.whoMore}</a></p>
+        </Section>
+
+        <Section locale={locale} id="questions" title={t.qT}>
           <ol className="st-steps st-story">
-            {STORY[locale].map((s) => (
-              <li key={s.title}>
-                <span className={`st-step-name ${c}`}>{s.title}</span>
-                <p className={c}>{s.desc}</p>
-                <span className={`st-step-state ${c}`}>{s.period}</span>
+            {t.q.map((q) => (
+              <li key={q.t}>
+                <span className={`st-step-name ${c}`}>{q.t}</span>
+                <p className={c}>{q.p}</p>
+                <span className={`st-step-state ${c}`}>{q.when}</span>
               </li>
             ))}
           </ol>
+          <p className={`sg-note ${c}`}>{t.qNote} <a className="st-cite" href={`${CPI}${isTh ? "TH" : "EN"}.md`} target="_blank" rel="noopener noreferrer">{t.src}</a></p>
         </Section>
 
-        <Section locale={locale} id="origins" title={t.originsT}>
-          <div className="sg-grid2">
-            {ORIGINS[locale].map((o) => (
-              <div key={o.t}>
-                <h3 className={c}>{o.t}</h3>
-                <p className={c}>{o.p}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section locale={locale} id="beliefs" title={t.beliefT}>
-          <div className="sg-ways st-ways5">
-            {BELIEFS[locale].map((b) => (
-              <div key={b.t}>
-                <h3 className={c}>{b.t}</h3>
-                <p className={c}>{b.p}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section locale={locale} id="today" title={t.numbersT}>
+        <Section locale={locale} id="today" title={t.nowT}>
           <div className="sg-grid2">
             <Stat locale={locale} value={String(SITE_ALGORITHM_COUNT)} title={t.algoT} source={t.algoSrc} href={SOCIAL_LINKS.platformGithub}>
               {t.algoP}
@@ -195,10 +169,20 @@ export default async function AboutPage() {
             <Stat locale={locale} value={SITE_PUBLIC_SDK_TESTS.toLocaleString("en-US")} title={t.testsT} source={t.testsSrc} href={SITE_PUBLIC_SDK_RUN_URL}>
               {t.testsP}
             </Stat>
+            <div>
+              <h3 className={c}>{t.todoT}</h3>
+              <ul className="st-list">{t.todo.map((x) => <li key={x} className={c}>{x}</li>)}</ul>
+              <span className={`st-src ${c}`}><a href={`${CPI}${isTh ? "TH" : "EN"}.md`} target="_blank" rel="noopener noreferrer">{t.src}</a></span>
+            </div>
+            <div>
+              <h3 className={c}>{t.status}</h3>
+              <p className={c}>{isTh ? "สถานะของแต่ละความสามารถ ตั้งแต่สร้างแล้วจนถึงยังไม่ได้สร้าง" : "Each capability, from built to not built yet."}</p>
+              <span className={`st-src ${c}`}><a href={STATUS} target="_blank" rel="noopener noreferrer">RELEASE_LEVELS.md</a></span>
+            </div>
           </div>
           <div className="st-actions">
             <ButtonLink locale={locale} href={localeHref(locale, "/contact")} primary>{t.contact}</ButtonLink>
-            <ButtonLink locale={locale} href={localeHref(locale, "/changelog")}>{t.changelog}</ButtonLink>
+            <ButtonLink locale={locale} href={localeHref(locale, "/benchmark")}>{isTh ? "อะไรวัดแล้ว อะไรยังไม่ได้วัด" : "What is measured, and what is not"}</ButtonLink>
           </div>
         </Section>
       </PageShell>

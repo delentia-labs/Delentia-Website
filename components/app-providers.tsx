@@ -5,7 +5,6 @@ import { LazyMotion, domAnimation } from "framer-motion"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider, useLanguage, type Language } from "@/components/language-provider"
 import { useEffect, useState, type ReactNode, Component, type ErrorInfo } from "react"
-import { usePathname } from "next/navigation"
 
 const FollowDialog = dynamic(
   () => import("@/components/sections/follow-dialog").then((module) => module.FollowDialog),
@@ -98,13 +97,13 @@ function DeferredFloatingAI() {
   return shouldRender ? <FloatingAI /> : null
 }
 
-// Round 120M (item 7): the home page's signature thread and pen run down the right edge, where the
-// assistant button sits, so the button is not shown on the home page. Every other page keeps it.
-const HOME_PATHS = new Set(["/", "/en", "/th"])
+// Round 120M (item 7, owner's decision 2026-12-09): the assistant button is hidden on every page
+// because the assistant does not work for real yet. The widget code stays; set this to true to bring
+// it back.
+const SHOW_ASSISTANT = false
 
-function FloatingAIOutsideHome() {
-  const pathname = usePathname() || "/"
-  if (HOME_PATHS.has(pathname.replace(/\/$/, "") || "/")) return null
+function FloatingAIWhenEnabled() {
+  if (!SHOW_ASSISTANT) return null
   return (
     <FloatingAIErrorBoundary>
       <DeferredFloatingAI />
@@ -144,7 +143,7 @@ export function AppProviders({ children, initialLocale = "en" }: AppProvidersPro
       <LanguageProvider initialLocale={initialLocale}>
         <LazyMotion features={domAnimation}>
           {children}
-          <FloatingAIOutsideHome />
+          <FloatingAIWhenEnabled />
           <FollowDialogHost />
           <LocaleTransitionOverlay />
         </LazyMotion>

@@ -7,5 +7,5 @@ export const size = OG_SIZE
 export const contentType = "image/png"
 
 export default function OgImage() {
-  return ogCard("One founder, building in the open", "Delentia Labs is an independent research project by Ittirit Saengow, an architect from Khlong Toei, Bangkok.", "/about")
+  return ogCard("One founder, building in the open", "Delentia OS is an open-source, self-hosted AI agent runtime by Ittirit Saengow, from Khlong Toei, Bangkok.", "/about")
 }

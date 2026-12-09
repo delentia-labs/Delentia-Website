@@ -88,3 +88,12 @@
 .st-list-lg li { font-size: 16px; margin-bottom: 10px; }
 .st-cmd-block { margin-top: var(--sg-content); white-space: pre; line-height: 1.7; max-width: 640px; }
 @media (max-width: 760px) { .st-log > li { grid-template-columns: 1fr; padding: 20px; } }
+/* Comparison table: hairline rules, the row label as a header cell, a small source link per cell */
+.st-table-wrap { margin-top: var(--sg-content); overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+.st-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.st-table th, .st-table td { text-align: left; vertical-align: top; padding: 18px 20px; border-top: 1px solid var(--border); }
+.st-table thead th { border-top: 0; font-size: 14px; font-weight: 500; color: var(--muted-foreground); }
+.st-table tbody th { width: 22%; font-weight: 500; color: var(--foreground); }
+.st-table td { width: 39%; color: var(--muted-foreground); }
+.st-table td + td { border-left: 1px solid var(--border); }
+.st-cite { font-size: 13px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

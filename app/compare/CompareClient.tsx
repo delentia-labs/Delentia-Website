@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { usePathname } from "next/navigation"
 import { BookOpen, Brain, Database, FileSearch, Scale, ShieldCheck } from "lucide-react"
@@ -12,6 +12,14 @@ export default function CompareClient() {
   const localePrefix = getLocalePrefix(resolveLocale(pathname, language))
 
   const comparisons = [
+    {
+      // Round 120M (item 8): the one comparison with another product; every row has a source for both sides
+      slug: "delentia-vs-hermes-agent",
+      title: language === "th" ? "Delentia OS กับ Hermes Agent" : "Delentia OS and Hermes Agent",
+      description: language === "th" ? "แต่ละตัวมีอะไรและไม่มีอะไร ทีละแถว พร้อมแหล่งอ้างทั้งสองฝั่ง ไม่ใช่การวัดผล" : "What each has and does not have, row by row, with a source for both sides. Not a benchmark.",
+      tags: language === "th" ? ["Agent runtime", "Approval", "Audit"] : ["Agent runtime", "Approval", "Audit"],
+      icon: ShieldCheck,
+    },
     {
       slug: "constitutional-ai-vs-rag",
       title: language === "th" ? "Constitutional AI เทียบกับ RAG" : "Constitutional AI vs RAG",

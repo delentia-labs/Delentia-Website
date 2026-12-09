@@ -113,6 +113,10 @@ export function SignatureThread() {
       const rel = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height } }
       const col = Math.min(1120, W), cx0 = (W - col) / 2
       const L = Math.max(16, cx0 - 10), R = Math.min(W - 16, cx0 + col + 10)
+      // Round 120M (item 4): below 1184px the gutters are under 32px wide, so the line stays in the left
+      // gutter only (no crossings over the column) and is drawn thinner and fainter
+      const narrow = W < 1184
+      if (narrow) page.dataset.threadNarrow = "1"; else delete page.dataset.threadNarrow
       const startEl = page.querySelector("[data-thread-start]"), hero = page.querySelector("#hero")
       const els = [...page.querySelectorAll<HTMLElement>("[data-node]")]
       const endEl = page.querySelector("[data-thread-end]"), endWords = page.querySelector<HTMLElement>("[data-end-words]")
@@ -123,7 +127,7 @@ export function SignatureThread() {
       startPt = { x: sx, y: sy }; pageW = W
 
       // ---- centre line as an SVG path string (built from sections), then sampled ----
-      const nodes = els.map((el) => { const r = rel(el); return { x: el.dataset.node === "l" ? L : R, top: r.y, y: r.y + 150 } })
+      const nodes = els.map((el) => { const r = rel(el); return { x: narrow || el.dataset.node === "l" ? L : R, top: r.y, y: r.y + 150 } })
       let d = `M ${sx} ${sy}`
       const first = nodes[0]
       d += ` C ${sx} ${sy + 160}, ${first.x} ${first.y - 220}, ${first.x} ${first.y}`
@@ -175,7 +179,7 @@ export function SignatureThread() {
         const nx = -ty, ny = tx, sArc = i * STEP
         const wob = wobble(sArc) * Math.min(1, sArc / 120) * Math.min(1, (total - sArc) / 120)
         const x = px[i] + nx * wob, y = py[i] + ny * wob
-        const hw = 2.9 * pressure(sArc, total) + 0.35
+        const hw = (2.9 * pressure(sArc, total) + 0.35) * (narrow ? 0.7 : 1)
         g.cum[i] = sArc; g.cx[i] = x; g.cy[i] = y; g.hw[i] = hw
         g.lx[i] = x + nx * hw; g.ly[i] = y + ny * hw; g.rx[i] = x - nx * hw; g.ry[i] = y - ny * hw
         const gw = hw * 2.4 + 2.5

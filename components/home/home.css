@@ -194,3 +194,11 @@
 .sg-letter { font-family: var(--font-mono), monospace; font-size: 28px; color: var(--brand); }
 @media (max-width: 1000px) { .sg-symbols { grid-template-columns: 1fr 1fr; } .sg-symbols > div:nth-child(3) { border-left: 0; } .sg-symbols > div:nth-child(n+3) { border-top: 1px solid var(--border); } }
 @media (max-width: 560px) { .sg-symbols { grid-template-columns: 1fr; } .sg-symbols > div { border-left: 0 !important; border-top: 1px solid var(--border); } .sg-symbols > div:first-child { border-top: 0; } }
+
+/* Round 120M item 4: under 1184px the line keeps to the left gutter, thinner (set in the script) and fainter */
+.sg-page[data-thread-narrow] .sg-thread .ink { opacity: .8; }
+.sg-page[data-thread-narrow] .sg-thread .glow { opacity: .6; }
+/* Round 120M item 11: the pen's light body was drawn for the dark hero; on the light page it needs an
+   outline to be seen. Same shape and colours as the hero's pen, only a hairline edge in light mode. */
+:root:not(.dark) .sg-thread .pen .tilt > * { stroke: rgba(36, 58, 30, .55); stroke-width: .7; }
+:root:not(.dark) .sg-thread .ghost { stroke: color-mix(in srgb, var(--brand) 28%, transparent); }

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/navbar"
@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   return createBilingualMetadata(
     locale,
-    "JITNA RFC-001 Whitepaper | Agent Communication Protocol | Delentia Labs",
-    "JITNA RFC-001 เอกสารทางเทคนิค | โปรโตคอลสื่อสาร Agent | Delentia Labs",
+    "JITNA RFC-001 Whitepaper | Agent Communication Protocol",
+    "JITNA RFC-001 เอกสารทางเทคนิค | โปรโตคอลสื่อสาร Agent",
     "JITNA RFC-001 specification — the universal AI agent communication protocol. Just-In-Time Nodal Assembly with 6 primitives, Ed25519 signing, and PROPOSE→COUNTER→ACCEPT negotiation flow.",
     "JITNA RFC-001 specification — โปรโตคอลสื่อสาร AI Agent แบบสากล Just-In-Time Nodal Assembly พร้อม 6 primitives, Ed25519 signing และ PROPOSE→COUNTER→ACCEPT negotiation flow",
     "/whitepaper/jitna-rfc-001",

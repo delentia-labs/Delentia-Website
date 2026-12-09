@@ -295,7 +295,7 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
               href={localHref("/")}
               onClick={handleBrandClick}
               className="flex shrink-0 items-center gap-2"
-              aria-label="RCT Ecosystem Home"
+              aria-label="Delentia Labs, home"
             >
               <Image src="/RCTicon-lightVer.svg" alt="RCT" width={32} height={32} className="h-8 w-8 object-contain dark:hidden" />
               <Image src="/RCTicon.svg" alt="RCT" width={32} height={32} className="hidden h-8 w-8 object-contain dark:block" />

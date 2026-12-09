@@ -1,12 +1,10 @@
 "use client"
 
-import { Check, X, ArrowRight, Sparkles } from "lucide-react"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { usePathname } from "next/navigation"
 import { useLanguage } from "@/components/language-provider"
-import Link from "next/link"
 import { buildContactHref } from "@/lib/funnel"
-import { SOCIAL_LINKS } from "@/lib/site-config"
+import { getLocaleFromPathname } from "@/lib/i18n"
+import { PageShell, PageHero, Section, ButtonLink, localeHref, thc, type Locale } from "@/components/site/page-parts"
 
 // Round 87 (claims review). This page used to list five subscription tiers, three "enterprise product suites"
 // with SOC2 / blockchain / on-premise / custom-SLA lines, a SignedAI per-review price list ($0.10 to $5.00 for
@@ -58,113 +56,60 @@ const faq: { q: Row; a: Row }[] = [
 
 export default function PricingPage() {
   const { language } = useLanguage()
-  const isTh = language === "th"
-  const contactHref = buildContactHref(language, "pricing:pilot")
-  const waitlistHref = buildContactHref(language, "pricing:hosted-waitlist")
+  const pathname = usePathname()
+  const locale: Locale = (getLocaleFromPathname(pathname) || language) === "th" ? "th" : "en"
+  const isTh = locale === "th"
+  const c = thc(locale)
+  const contactHref = buildContactHref(locale, "pricing:pilot")
 
+  // Round 120N (P1): same words, on the shared parts. The hosted-service waitlist link is gone: sign-up is
+  // closed and nothing is stored, so the button opens the Follow dialog instead.
   return (
-    <div className="min-h-screen bg-warm-cream dark:bg-[#0e1611] transition-colors duration-300">
-      <Navbar />
-
-      <section className="pt-28 md:pt-36 pb-14 md:pb-20">
-        <div className="max-w-280 mx-auto px-5 sm:px-8">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-6 bg-[#D4A85318] text-warm-amber">
-            <Sparkles size={12} />
-            {isTh ? "วิธีใช้ตอนนี้" : "How to use it today"}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-warm-charcoal dark:text-warm-light-gray">
-            {isTh ? "ไม่มีแพ็กเกจราคา " : "There are no price plans. "}
-            <span className="font-display font-semibold text-warm-amber">{isTh ? "เพราะยังไม่มีบริการให้ขาย" : "There is no service to sell yet."}</span>
-          </h1>
-          <p className="text-base max-w-2xl text-warm-gray dark:text-[#93a88f]">
-            {isTh
-              ? "Delentia เป็นโอเพนซอร์สที่พัฒนาโดยคนคนเดียว ใช้ได้ฟรีบนเครื่องของคุณ ตอนนี้เรากำลังหา design partner กลุ่มแรก หน้านี้บอกว่ามีอะไรให้ใช้ และอะไรที่ยังไม่มี"
-              : "Delentia is open source, built by one person, and free to run on your own machine. We are looking for the first design partners. This page says what you can use and what does not exist."}
-          </p>
+    <PageShell locale={locale}>
+      <PageHero
+        locale={locale}
+        title={isTh ? "ไม่มีแพ็กเกจราคา เพราะยังไม่มีบริการให้ขาย" : "There are no price plans. There is no service to sell yet."}
+        lead={isTh
+          ? "Delentia เป็นโอเพนซอร์สที่พัฒนาโดยคนคนเดียว ใช้ได้ฟรีบนเครื่องของคุณ ตอนนี้เรากำลังหา design partner กลุ่มแรก หน้านี้บอกว่ามีอะไรให้ใช้ และอะไรที่ยังไม่มี"
+          : "Delentia is open source, built by one person, and free to run on your own machine. We are looking for the first design partners. This page says what you can use and what does not exist."}
+      >
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={localeHref(locale, "/downloads")} primary>{isTh ? "ดาวน์โหลด" : "Download"}</ButtonLink>
+          <ButtonLink locale={locale} href={contactHref}>{isTh ? "คุยกับผู้ก่อตั้ง" : "Talk to the founder"}</ButtonLink>
         </div>
-      </section>
+      </PageHero>
 
-      <section className="pb-14 md:pb-20">
-        <div className="max-w-280 mx-auto grid gap-6 md:grid-cols-2 px-5 sm:px-8">
-          <div className="rounded-2xl border border-warm-amber/40 bg-white p-6 dark:bg-[#1b2a21]">
-            <h2 className="text-lg font-bold text-warm-charcoal dark:text-warm-light-gray mb-4">{isTh ? "ใช้ได้ตอนนี้ (ฟรี)" : "Available now (free)"}</h2>
-            <ul className="space-y-3">
-              {todayEn.map((row) => (
-                <li key={row.en} className="flex items-start gap-2 text-sm text-[#4A4A4A] dark:text-[#AAA]">
-                  <Check size={16} className="mt-0.5 shrink-0 text-warm-sage" />
-                  <span>{isTh ? row.th : row.en}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={SOCIAL_LINKS.platformDocs}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-warm-amber px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-warm-amber/90 transition-colors"
-            >
-              {isTh ? "อ่าน Quickstart" : "Read the quickstart"}
-              <ArrowRight size={14} />
-            </a>
+      <Section locale={locale} id="now" title={isTh ? "ใช้ได้ตอนนี้ และยังไม่มี" : "Available now, and not available"}>
+        <div className="sg-grid2">
+          <div>
+            <h3 className={c}>{isTh ? "ใช้ได้ตอนนี้ (ฟรี)" : "Available now (free)"}</h3>
+            <ul className="st-list">{todayEn.map((row) => <li key={row.en} className={c}>{isTh ? row.th : row.en}</li>)}</ul>
           </div>
-
-          <div className="rounded-2xl border border-warm-light-gray bg-white p-6 dark:border-[#243629] dark:bg-[#1b2a21]">
-            <h2 className="text-lg font-bold text-warm-charcoal dark:text-warm-light-gray mb-4">{isTh ? "ยังไม่มี" : "Not available"}</h2>
-            <ul className="space-y-3">
-              {notAvailable.map((row) => (
-                <li key={row.en} className="flex items-start gap-2 text-sm text-[#4A4A4A] dark:text-[#AAA]">
-                  <X size={16} className="mt-0.5 shrink-0 text-[#999]" />
-                  <span>{isTh ? row.th : row.en}</span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href={waitlistHref}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-warm-light-gray px-5 py-3 text-sm font-semibold text-warm-charcoal hover:bg-warm-sand dark:border-[#243629] dark:text-warm-light-gray dark:hover:bg-[#243629] transition-colors"
-            >
-              {isTh ? "ลงชื่อรอบริการโฮสต์" : "Join the hosted-service waitlist"}
-              <ArrowRight size={14} />
-            </Link>
+          <div>
+            <h3 className={c}>{isTh ? "ยังไม่มี" : "Not available"}</h3>
+            <ul className="st-list">{notAvailable.map((row) => <li key={row.en} className={c}>{isTh ? row.th : row.en}</li>)}</ul>
+            <p className={`sg-more ${c}`}>
+              <a href="?follow=1" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event("open-waitlist")) }}>
+                {isTh ? "ติดตามการออกรุ่น" : "Follow the releases"}
+              </a>
+            </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="px-4 sm:px-6 lg:px-8 pb-14 md:pb-20">
-        <div className="max-w-250 mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6 text-center text-warm-charcoal dark:text-warm-light-gray">
-            {isTh ? "คำถามที่พบบ่อย" : "Questions"}
-          </h2>
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <div key={item.q.en} className="rounded-xl border border-warm-light-gray bg-white p-5 dark:border-[#243629] dark:bg-[#1b2a21]">
-                <h3 className="text-sm font-semibold text-warm-charcoal dark:text-warm-light-gray">{isTh ? item.q.th : item.q.en}</h3>
-                <p className="mt-2 text-sm text-warm-gray dark:text-[#93a88f]">{isTh ? item.a.th : item.a.en}</p>
-              </div>
-            ))}
-          </div>
+      <Section locale={locale} id="questions" title={isTh ? "คำถามที่พบบ่อย" : "Questions"}>
+        <dl className="st-qa">
+          {faq.map((item) => (
+            <div key={item.q.en}>
+              <dt className={c}>{isTh ? item.q.th : item.q.en}</dt>
+              <dd className={c}>{isTh ? item.a.th : item.a.en}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={contactHref} primary>{isTh ? "คุยกับผู้ก่อตั้ง" : "Talk to the founder"}</ButtonLink>
         </div>
-      </section>
-
-      <section className="px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#111c15] py-14 md:py-20">
-        <div className="max-w-200 mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-warm-charcoal dark:text-warm-light-gray">
-            {isTh ? "อยากลองกับงานจริงของคุณ?" : "Want to try it on a real workflow?"}
-          </h2>
-          <p className="text-sm mb-8 max-w-xl mx-auto text-warm-gray dark:text-[#93a88f]">
-            {isTh
-              ? "บอกเราว่างานของคุณคืออะไร เราจะตอบตรง ๆ ว่าเหมาะกับ Delentia หรือไม่ ก่อนที่คุณจะเสียเวลา"
-              : "Tell us what the workflow is. We will tell you plainly whether Delentia fits it before you spend any time."}
-          </p>
-          <Link
-            href={contactHref}
-            className="inline-flex items-center gap-2 bg-warm-amber text-brand-ink px-8 py-3.5 rounded-xl text-sm font-semibold hover:bg-warm-amber/90 transition-colors shadow-md"
-          >
-            {isTh ? "คุยกับผู้ก่อตั้ง" : "Talk to the founder"}
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+      </Section>
+    </PageShell>
   )
 }

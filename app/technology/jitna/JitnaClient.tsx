@@ -49,8 +49,8 @@ const jitnaLanguageFields = [
     name: "Reflection",
     nameEn: "Reflection",
     nameTh: "บทเรียน",
-    descEn: "Lessons learned, feedback, or post-execution review — SignedAI consensus scores across 8 dimensions. Informs whether the approach succeeded.",
-    descTh: "บทเรียน, Feedback หรือการรีวิวหลังดำเนินการ — คะแนน Consensus ของ SignedAI ใน 8 มิติ บอกว่า Approach ประสบความสำเร็จหรือไม่",
+    descEn: "Lessons learned and feedback after the action: whether the approach did what was intended.",
+    descTh: "บทเรียนและผลย้อนกลับหลังลงมือ ว่าวิธีที่ใช้ได้ผลตามที่ตั้งใจหรือไม่",
     color: "#B8A9C9",
   },
   {

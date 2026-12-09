@@ -19,8 +19,8 @@ const faqCategories = [
       {
         qEn: "What is the RCT Ecosystem?",
         qTh: "RCT Ecosystem คืออะไร?",
-        aEn: "RCT (Reverse Component Thinking) is a sovereign AI governance framework that combines the FDIA equation (F=D^I×A), JITNA Protocol, 10-Layer Cognitive Architecture, 41 Algorithms, and 7 Genome Subsystems to create enterprise-grade AI infrastructure.",
-        aTh: "RCT (Reverse Component Thinking) คือ Framework สำหรับการกำกับดูแล AI ที่ผสมผสาน FDIA Equation (F=D^I×A), JITNA Protocol, สถาปัตยกรรม 10 ชั้น, 41 Algorithms และ 7 Genome Subsystems เพื่อสร้าง Enterprise AI Infrastructure",
+        aEn: "RCT-7 (Reverse Component Thinking) is the way of working the founder designed: observe, analyse, take apart, reason backwards from the outcome, find the core intent, rebuild, and compare the result with the intent. In Delentia OS it shapes how the agent plans; the FDIA equation and your signed rules decide what may run. Whether RCT-7 improves results has not been measured yet.",
+        aTh: "RCT-7 (Reverse Component Thinking) คือวิธีคิดที่ผู้ก่อตั้งออกแบบ: สังเกต วิเคราะห์ แยกองค์ประกอบ คิดย้อนจากผลที่ต้องการ ระบุเจตนาหลัก ประกอบใหม่ และเทียบผลกับเจตนา ใน Delentia OS ใช้กำหนดวิธีวางแผนของ agent ส่วนสมการ FDIA และกฎที่คุณลงนามเป็นผู้ตัดสินว่าอะไรรันได้ ยังไม่ได้วัดว่า RCT-7 ทำให้ผลดีขึ้นหรือไม่",
       },
       {
         qEn: "Who created the RCT Ecosystem?",
@@ -63,8 +63,8 @@ const faqCategories = [
       {
         qEn: "What are the 41 Algorithms?",
         qTh: "41 Algorithms คืออะไร?",
-        aEn: "The 41 algorithms span across the 10-layer architecture, covering everything from data ingestion (Layer 1) to autonomous improvement (Layer 10). They include algorithms for intent classification, context compression, hallucination detection, and cost-aware routing. The public repository's CI (Python 3.12, 2026-11-01) reports 9,912 passing tests.",
-        aTh: "41 Algorithms กระจายอยู่ใน 10 ชั้นของสถาปัตยกรรม ครอบคลุมตั้งแต่ Data Ingestion ถึง Autonomous Improvement รวมถึง Intent Classification, Context Compression, Hallucination Detection และ Cost-aware routing โดย public engineering snapshot ปัจจุบันรายงานผลการทดสอบที่ผ่านทั้งหมด 9,912 รายการในรีโป public (CI)",
+        aEn: "41 algorithm modules ship in the open-source runtime: intent classification, context compression, routing between a fast and a slow path, and more. A few act inside the agent loop, most advise one step, some only record an episode. None has yet been shown to improve results with a capable model. The public repository's CI (Python 3.12, 2026-11-01) reports 9,912 passing tests.",
+        aTh: "รันไทม์โอเพนซอร์สมีโมดูลอัลกอริทึม 41 ตัว เช่น การจำแนกเจตนา การบีบอัดบริบท และการเลือกเส้นทางเร็วหรือช้า บางตัวทำงานในวงจร agent โดยตรง ส่วนใหญ่ให้คำแนะนำแก่ขั้นหนึ่ง บางตัวแค่บันทึกผลหลังจบงาน ยังไม่มีตัวไหนที่วัดแล้วว่าทำให้ผลดีขึ้นกับโมเดลที่เก่ง โดย public engineering snapshot ปัจจุบันรายงานผลการทดสอบที่ผ่านทั้งหมด 9,912 รายการในรีโป public (CI)",
       },
       {
         qEn: "What LLM providers are supported?",

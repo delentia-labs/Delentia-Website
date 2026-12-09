@@ -1,91 +1,68 @@
-﻿"use client"
+"use client"
 
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import ContactForm from "@/components/contact-form"
 import { useLanguage } from "@/components/language-provider"
-import { buildContactHref, getFunnelIntent } from "@/lib/funnel"
+import { getFunnelIntent } from "@/lib/funnel"
 import { GENERAL_CONTACT_EMAIL, GENERAL_CONTACT_MAILTO } from "@/lib/contact"
-import Link from "next/link"
-import { Mail, MessageSquare, MapPin } from "lucide-react"
-import { useSearchParams } from "next/navigation"
+import { getLocaleFromPathname } from "@/lib/i18n"
+import { usePathname, useSearchParams } from "next/navigation"
+import { PageShell, PageHero, Section, localeHref, thc, type Locale } from "@/components/site/page-parts"
+
+// Round 120N (P1): on the shared parts. Removed: the Discord invite (not a channel anyone answers today;
+// GitHub Discussions is), and the Careers block (there are no openings: it is a one-person project).
+const DISCUSSIONS = "https://github.com/delentia-labs/Delentia-OS/discussions"
+const SECURITY = "https://github.com/delentia-labs/Delentia-OS/security/advisories/new"
 
 export default function ContactPageClient() {
   const { language } = useLanguage()
-  const isTh = language === "th"
+  const pathname = usePathname()
+  const locale: Locale = (getLocaleFromPathname(pathname) || language) === "th" ? "th" : "en"
+  const isTh = locale === "th"
+  const c = thc(locale)
   const searchParams = useSearchParams()
-  const contextKey = searchParams.get("context")
-  const funnelIntent = getFunnelIntent(language, contextKey)
+  const funnelIntent = getFunnelIntent(locale, searchParams.get("context"))
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: isTh ? "อีเมล" : "Email",
-      value: GENERAL_CONTACT_EMAIL,
-      href: GENERAL_CONTACT_MAILTO,
-    },
-    {
-      icon: MapPin,
-      label: isTh ? "ที่ตั้ง" : "Location",
-      value: isTh ? "Bangkok, Thailand" : "Bangkok, Thailand",
-      href: "#",
-    },
-    {
-      icon: MessageSquare,
-      label: isTh ? "คอมมูนิตี้" : "Discord",
-      value: isTh ? "เข้าร่วมคอมมูนิตี้" : "Join Community",
-      href: "https://discord.gg/rctlabs",
-    },
+  const ways = [
+    { t: isTh ? "อีเมล" : "Email", p: isTh ? "ถึงผู้ก่อตั้งโดยตรง" : "Straight to the founder", label: GENERAL_CONTACT_EMAIL, href: GENERAL_CONTACT_MAILTO },
+    { t: isTh ? "คำถามและการติดตั้ง" : "Questions and installs", p: isTh ? "ถามในที่สาธารณะ คนอื่นได้อ่านคำตอบด้วย" : "Ask in public, so others can read the answer", label: "GitHub Discussions", href: DISCUSSIONS },
+    { t: isTh ? "ช่องโหว่ความปลอดภัย" : "Security issues", p: isTh ? "รายงานแบบส่วนตัวผ่าน GitHub อย่าโพสต์ในที่สาธารณะ" : "Report privately through GitHub. Please do not post them in public", label: isTh ? "รายงานช่องโหว่" : "Report a vulnerability", href: SECURITY },
   ]
 
   return (
-    <main className="min-h-screen bg-background">
-      <Navbar />
+    <PageShell locale={locale}>
+      <PageHero
+        locale={locale}
+        title={isTh ? "ติดต่อ" : "Contact"}
+        lead={isTh
+          ? "Delentia Labs คือคนคนเดียวในกรุงเทพฯ ข้อความทุกฉบับผู้ก่อตั้งอ่านเอง อาจใช้เวลาตอบสักระยะ"
+          : "Delentia Labs is one person in Bangkok. The founder reads every message himself; a reply can take a while."}
+      >
+        {funnelIntent ? (
+          <p role="note" className={`sg-note ${c}`}><strong>{funnelIntent.title}</strong> {funnelIntent.description}</p>
+        ) : null}
+      </PageHero>
 
-      {/* Hero */}
-      <section className="pt-28 md:pt-36 pb-10 md:pb-14">
-        <div className="mx-auto max-w-280 px-5 sm:px-8 space-y-6 [&>p]:max-w-3xl">
-          <h1 className="text-5xl md:text-6xl font-bold text-foreground text-balance leading-tight">
-            {isTh ? "ติดต่อเรา" : "Get in Touch"}
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground">
-            {isTh
-              ? "มีคำถามเกี่ยวกับ Delentia Labs หรืออยากร่วมงานกับเรา? เรายินดีพูดคุยกับคุณ"
-              : "Have questions about Delentia Labs? Want to collaborate? We'd love to hear from you."}
-          </p>
-          {funnelIntent ? (
-            <div className="max-w-2xl rounded-2xl border border-warm-amber/30 bg-warm-amber/10 px-5 py-4 text-left">
-              <div className="text-sm font-semibold text-foreground">{funnelIntent.title}</div>
-              <p className="mt-1 text-sm text-muted-foreground">{funnelIntent.description}</p>
+      <Section locale={locale} id="ways" title={isTh ? "ช่องทาง" : "Ways to reach us"}>
+        <div className="sg-grid2">
+          {ways.map((w) => (
+            <div key={w.t}>
+              <h3 className={c}>{w.t}</h3>
+              <p className={c}>{w.p}</p>
+              <p className={`sg-more ${c}`}><a href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{w.label}</a></p>
             </div>
-          ) : null}
+          ))}
+          <div>
+            <h3 className={c}>{isTh ? "ทำงานร่วมกัน" : "Work together"}</h3>
+            <p className={c}>{isTh ? "Pilot กับ design partner บนงานจริงหนึ่งงาน" : "A design-partner pilot on one real workflow"}</p>
+            <p className={`sg-more ${c}`}><a href={localeHref(locale, "/pricing")}>{isTh ? "รายละเอียด" : "How it works"}</a></p>
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Contact Form & Info */}
-      <section className="mx-auto max-w-280 px-5 sm:px-8 pb-14 md:pb-20 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Contact Info */}
-        <div className="md:col-span-1 space-y-6">
-          {contactInfo.map((item, i) => {
-            const Icon = item.icon
-            return (
-              <Link
-                key={i}
-                href={item.href}
-                className="group block p-6 rounded-lg border border-border bg-card hover:border-warm-amber/50 transition"
-              >
-                <Icon className="w-8 h-8 text-warm-amber mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">{item.label}</h3>
-                <p className="text-sm text-muted-foreground group-hover:text-warm-amber transition">{item.value}</p>
-              </Link>
-            )
-          })}
-        </div>
-
-        {/* Form */}
-        <div className="md:col-span-2">
+      <Section locale={locale} id="form" title={isTh ? "ส่งข้อความ" : "Send a message"}>
+        <div className="st-form">
           <ContactForm
-            language={language}
+            language={locale}
             initialContext={funnelIntent?.context ?? "contact"}
             initialValues={{
               subject: funnelIntent?.subject ?? "",
@@ -93,35 +70,7 @@ export default function ContactPageClient() {
             }}
           />
         </div>
-      </section>
-
-      {/* Additional Contact Options */}
-      <section className="mx-auto max-w-280 px-5 sm:px-8 py-14 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="text-center space-y-4">
-            <h3 className="text-xl font-semibold text-foreground">{isTh ? "สอบถามทั่วไป" : "General Inquiries"}</h3>
-            <p className="text-muted-foreground">{isTh ? "สำหรับคำถามทั่วไปและข้อมูลเกี่ยวกับ Delentia Labs" : "For general questions and information about Delentia Labs"}</p>
-            <p className="text-sm font-medium text-warm-amber">{GENERAL_CONTACT_EMAIL}</p>
-          </div>
-          <div className="text-center space-y-4">
-            <h3 className="text-xl font-semibold text-foreground">{isTh ? "พาร์ตเนอร์" : "Partnership"}</h3>
-            <p className="text-muted-foreground">{isTh ? "สนใจร่วมงานหรือเป็นพาร์ตเนอร์กับเรา" : "Interested in collaborating or partnering with us"}</p>
-            <Link href={buildContactHref(language, "pricing:rctlabs:sales")} className="text-sm font-medium text-warm-amber hover:underline">
-              {isTh ? "ดูรายละเอียด →" : "Learn More →"}
-            </Link>
-          </div>
-          <div className="text-center space-y-4">
-            <h3 className="text-xl font-semibold text-foreground">{isTh ? "ร่วมงานกับเรา" : "Careers"}</h3>
-            <p className="text-muted-foreground">{isTh ? "ร่วมเป็นส่วนหนึ่งของทีมที่กำลังสร้างอนาคตของ AI" : "Join our team and help shape the future of AI"}</p>
-            <Link href="/company/careers" className="text-sm font-medium text-warm-amber hover:underline">
-              {isTh ? "ดูตำแหน่งงาน →" : "View Openings →"}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+      </Section>
+    </PageShell>
   )
 }
-

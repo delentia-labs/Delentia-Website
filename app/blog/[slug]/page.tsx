@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getBlogPostBySlug, getAllBlogPosts, getBlogCategoryLabel, getBlogHeroMetrics, getBlogPublicationType, getPostJourney, getPostReviewDate, getResolvedAuthorProfile, getResolvedReviewerProfile, slugifyHeading, getRelatedPosts } from "@/lib/blog"
+import { getBlogPostBySlug, getAllBlogPosts, getBlogCategoryLabel, getBlogHeroMetrics, getBlogPublicationType, getPostJourney, getPostReviewDate, getResolvedAuthorProfile, getResolvedReviewerProfile, slugifyHeading, getRelatedPosts, isArchivedPost } from "@/lib/blog"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
 import { getRequestLocale } from "@/lib/request-locale"
 import { ClaimsCorrectionNotice, containsWithdrawnClaim } from "@/components/claims-correction-notice"
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     ? `${post.excerpt} Read the full article for practical strategies, examples, and best practices from Delentia Labs.`
     : post.excerpt
 
-  return createBilingualMetadata(
+  const meta = createBilingualMetadata(
     locale,
     post.title,
     post.title,
@@ -80,6 +80,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     `/blog/${slug}`,
     ["AI blog", "Delentia Labs article"]
   )
+  // Round 120N: archived posts stay readable but are not indexed
+  return isArchivedPost(post) ? { ...meta, robots: { index: false, follow: true } } : meta
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -250,7 +252,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <article className="min-w-0">
             <div className="max-w-[75ch]">
               <div className="rounded-4xl border border-border/70 bg-card/88 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.05)] md:p-10">
-                {containsWithdrawnClaim(post.content) ? <ClaimsCorrectionNotice locale={locale} localePrefix={localePrefix} /> : null}
+                {isArchivedPost(post) || containsWithdrawnClaim(post.content) ? <ClaimsCorrectionNotice locale={locale} localePrefix={localePrefix} /> : null}
                 <MDXContent content={post.content} locale={locale} />
               </div>
 

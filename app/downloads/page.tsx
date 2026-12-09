@@ -1,197 +1,140 @@
 import type { Metadata } from "next"
 import { createBilingualMetadata } from "@/lib/seo-bilingual"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { getRequestLocale } from "@/lib/request-locale"
+import { SITE_VERSION } from "@/lib/site-config"
+import { DOWNLOAD_URL } from "@/lib/home-copy"
+import { PageShell, PageHero, Section, ButtonLink, localeHref, thc, type Locale } from "@/components/site/page-parts"
+
+// Round 120N (P1): rebuilt on the shared parts, and corrected. The old page offered files of the archived
+// delentia-gui repository (v1.0.1, macOS and Linux installers), two npm packages that do not exist
+// (@delentia/delentia-os, fdia-wasm), a docs.delentia.com address, a `delentia-os[cli]` extra that does
+// not exist, and "Python 3.11+" (the package needs 3.10 or newer). Everything below can be installed today;
+// the Start-menu names come from Delentia-OS installer/windows/delentia.iss.
 
 export const revalidate = 3600
+
+const RELEASES = "https://github.com/delentia-labs/Delentia-OS/releases/latest"
+const SUMS = "https://github.com/delentia-labs/Delentia-OS/releases/latest/download/SHA256SUMS.txt"
+const QUICK_EN = "https://github.com/delentia-labs/Delentia-OS/blob/main/docs/demo/QUICKSTART_EN.md"
+const QUICK_TH = "https://github.com/delentia-labs/Delentia-OS/blob/main/docs/demo/QUICKSTART_TH.md"
+const REPORT = "https://github.com/delentia-labs/Delentia-OS/issues/new?template=install_report.yml"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   return createBilingualMetadata(
     locale,
-    "Downloads — Delentia OS GUI & SDK",
-    "ดาวน์โหลด — Delentia OS GUI & SDK",
-    "Download Delentia Desk GUI installer, TypeScript SDK, and CLI tools for Windows, macOS, and Linux.",
-    "ดาวน์โหลด Delentia Desk GUI, TypeScript SDK และ CLI สำหรับ Windows, macOS และ Linux",
+    "Download Delentia OS",
+    "ดาวน์โหลด Delentia OS",
+    `Delentia OS ${SITE_VERSION}: a Windows installer, or pip on any system with Python 3.10 or newer. Free and open source (Apache-2.0).`,
+    `Delentia OS ${SITE_VERSION}: ตัวติดตั้ง Windows หรือ pip บนระบบที่มี Python 3.10 ขึ้นไป ฟรีและโอเพนซอร์ส (Apache-2.0)`,
     "/downloads"
   )
 }
 
-// ── Release data (static — updated each release via revalidate) ───────────────
-
-const RELEASES = [
-  {
-    version: "v1.0.1",
-    date: "June 2026",
-    stable: true,
-    assets: [
-      { label: "Windows Installer (.exe)", filename: "delentia-desk_1.0.1_x64-setup.exe", platform: "windows" },
-      { label: "macOS Apple Silicon (.dmg)", filename: "delentia-desk_1.0.1_aarch64.dmg", platform: "mac" },
-      { label: "macOS Intel (.dmg)", filename: "delentia-desk_1.0.1_x64.dmg", platform: "mac" },
-      { label: "Linux AppImage (.AppImage)", filename: "delentia-desk_1.0.1_amd64.AppImage", platform: "linux" },
-      { label: "Linux Debian (.deb)", filename: "delentia-desk_1.0.1_amd64.deb", platform: "linux" },
+const COPY = {
+  en: {
+    title: "Download Delentia OS",
+    lead: `Version ${SITE_VERSION}. Free and open source. It runs on your own machine with a local model or your own provider key.`,
+    win: "Download for Windows",
+    notes: "Release notes",
+    winT: "Windows installer",
+    winP: "Installs for your user only and adds Delentia, Stop Delentia, Update Delentia and Check Delentia installation to the Start menu. It does not touch your data folder. The installer is not code-signed yet, so Windows SmartScreen warns before it runs.",
+    sums: "SHA-256 checksums",
+    pipT: "Any system with Python 3.10 or newer",
+    pipP: "The same runtime from PyPI. The Desk opens in your browser.",
+    tryT: "Try it without a model",
+    tryP: "A fixed program stands in for the model; the tools, the safety gate, the signature wait and the signed audit log are real.",
+    guide: "Step-by-step guide",
+    otherT: "Other packages",
+    other: [
+      { name: "delentia-guard", cmd: "npm i -g delentia-guard", p: "An MCP proxy: every tool call is judged before it runs, and each decision goes to a signed audit log." },
+      { name: "delentia-mcp", cmd: "npx delentia-mcp", p: "A connector to a small live MCP gateway on Cloudflare Workers. Six tools, no model of its own." },
     ],
-    changelog: [
-      "Version sync 1.0.1 across Tauri + Cargo",
-      "4 new navigation pages: Ecosystem, Models, Workflow, Monitor",
-      "Ollama SLM manager with model pull & inference testing",
-      "Helix-TTD system health monitor",
-      "JITNA Visual Workflow Builder (Phase 2 skeleton)",
+    limitsT: "Before you install",
+    limits: [
+      "It is experimental software, not a finished product.",
+      "The Windows installer is checked on clean GitHub runners for every release. macOS and Linux work through pip, but no outside user has reported an install on them yet.",
+      "No result with a strong hosted model has been published yet.",
     ],
+    report: "Report your install",
+    measured: "What is measured",
   },
-]
-
-const SDK_PACKAGES = [
-  {
-    name: "@delentia/delentia-os",
-    description: "TypeScript edge SDK — JITNA v3 intent execution, FDIA scoring, WebSocket streaming",
-    install: "npm install @delentia/delentia-os",
-    docs: "https://docs.delentia.com/sdk/delentia-os",
-    badge: "npm",
+  th: {
+    title: "ดาวน์โหลด Delentia OS",
+    lead: `รุ่น ${SITE_VERSION} ฟรีและโอเพนซอร์ส รันบนเครื่องของคุณเองด้วยโมเดลในเครื่องหรือคีย์ผู้ให้บริการของคุณ`,
+    win: "ดาวน์โหลดสำหรับ Windows",
+    notes: "บันทึกรุ่น",
+    winT: "ตัวติดตั้ง Windows",
+    winP: "ติดตั้งเฉพาะผู้ใช้ของคุณ และเพิ่ม Delentia, Stop Delentia, Update Delentia และ Check Delentia installation ในเมนู Start ไม่แตะโฟลเดอร์ข้อมูลของคุณ ตัวติดตั้งยังไม่ได้ลงนามโค้ด Windows SmartScreen จึงเตือนก่อนรัน",
+    sums: "ค่า SHA-256 สำหรับตรวจไฟล์",
+    pipT: "ทุกระบบที่มี Python 3.10 ขึ้นไป",
+    pipP: "รันไทม์ตัวเดียวกันจาก PyPI หน้า Desk เปิดในเบราว์เซอร์",
+    tryT: "ลองโดยไม่ต้องมีโมเดล",
+    tryP: "โปรแกรมที่กำหนดไว้ทำหน้าที่แทนโมเดล ส่วนเครื่องมือ ด่านความปลอดภัย การรอลายเซ็น และบันทึกตรวจสอบที่ลงนามเป็นของจริง",
+    guide: "คู่มือทีละขั้น",
+    otherT: "แพ็กเกจอื่น",
+    other: [
+      { name: "delentia-guard", cmd: "npm i -g delentia-guard", p: "MCP proxy: ทุกการเรียกเครื่องมือถูกตัดสินก่อนรัน และทุกการตัดสินถูกเขียนลงบันทึกตรวจสอบที่ลงนาม" },
+      { name: "delentia-mcp", cmd: "npx delentia-mcp", p: "ตัวเชื่อมไปยัง MCP gateway ขนาดเล็กบน Cloudflare Workers เครื่องมือ 6 ตัว ไม่มีโมเดลของตัวเอง" },
+    ],
+    limitsT: "ก่อนติดตั้ง",
+    limits: [
+      "เป็นซอฟต์แวร์เชิงทดลอง ยังไม่ใช่ผลิตภัณฑ์ที่เสร็จ",
+      "ตัวติดตั้ง Windows ถูกตรวจบนเครื่อง GitHub ที่สะอาดทุกครั้งที่ออกรุ่น macOS และ Linux ใช้ผ่าน pip ได้ แต่ยังไม่มีผู้ใช้ภายนอกรายงานการติดตั้งบนระบบเหล่านี้",
+      "ยังไม่มีผลกับโมเดลที่เก่งซึ่งโฮสต์ภายนอกเผยแพร่",
+    ],
+    report: "รายงานผลการติดตั้ง",
+    measured: "อะไรวัดแล้ว",
   },
-  {
-    name: "fdia-wasm",
-    description: "FDIA equation WebAssembly module — runs in browser or Node.js",
-    install: "npm install fdia-wasm",
-    docs: "https://docs.delentia.com/sdk/fdia-wasm",
-    badge: "npm",
-  },
-  {
-    name: "delentia-os",
-    description: "Python SDK and agent runtime — JITNA v3, Delta Engine, SignedAI jury runner",
-    install: "pip install delentia-os",
-    docs: "https://docs.delentia.com/sdk/python",
-    badge: "pypi",
-  },
-]
-
-const PLATFORM_ICONS: Record<string, string> = {
-  windows: "🪟",
-  mac: "🍎",
-  linux: "🐧",
 }
 
-const RELEASE_BASE = "https://github.com/delentia-labs/delentia-gui/releases/download"
-
 export default async function DownloadsPage() {
-  const locale = await getRequestLocale()
-  const isTH = locale === "th"
-
+  const locale: Locale = (await getRequestLocale()) === "th" ? "th" : "en"
+  const t = COPY[locale]
+  const c = thc(locale)
+  const isTh = locale === "th"
   return (
-    <main className="relative min-h-screen bg-background" id="main-content">
-      <Navbar locale={locale} />
-      <div className="max-w-280 mx-auto pt-28 md:pt-36 pb-14 md:pb-20 space-y-16 px-5 sm:px-8">
-        {/* Header */}
-        <div className="space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight">
-            {isTH ? "ดาวน์โหลด" : "Downloads"}
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-xl">
-            {isTH
-              ? "Delentia Desk GUI, SDK TypeScript, และ CLI ครบทุก platform"
-              : "Delentia Desk GUI, TypeScript SDK, Python SDK, and CLI — all platforms."}
-          </p>
+    <PageShell locale={locale}>
+      <PageHero locale={locale} title={t.title} lead={t.lead}>
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={DOWNLOAD_URL} primary>{t.win}</ButtonLink>
+          <ButtonLink locale={locale} href={RELEASES}>{t.notes}</ButtonLink>
         </div>
+      </PageHero>
 
-      {/* GUI Releases */}
-      <section className="space-y-6 pb-14 md:pb-20">
-        <h2 className="text-2xl font-semibold">
-          {isTH ? "Delentia Desk GUI" : "Delentia Desk GUI"}
-        </h2>
-        {RELEASES.map((rel) => (
-          <div
-            key={rel.version}
-            className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-4"
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-xl font-bold font-mono">{rel.version}</span>
-              {rel.stable && (
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-700/40">
-                  Latest Stable
-                </span>
-              )}
-              <span className="text-sm text-muted-foreground ml-auto">{rel.date}</span>
-            </div>
+      <Section locale={locale} id="windows" title={t.winT} lead={t.winP}>
+        <p className={`sg-more ${c}`}><a href={SUMS} target="_blank" rel="noopener noreferrer">{t.sums}</a></p>
+      </Section>
 
-            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-              {rel.changelog.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+      <Section locale={locale} id="pip" title={t.pipT} lead={t.pipP}>
+        <pre className="st-cmd st-cmd-block" tabIndex={0} aria-label={isTh ? "คำสั่ง" : "Commands"}><code>{"pip install delentia-os\ndelentia launch"}</code></pre>
+        <h3 className={c}>{t.tryT}</h3>
+        <p className={c}>{t.tryP}</p>
+        <pre className="st-cmd st-cmd-block" tabIndex={0} aria-label={isTh ? "คำสั่ง" : "Commands"}><code>{isTh
+          ? "delentia demo init\ndelentia demo run compare --scripted"
+          : "delentia demo init --lang en\ndelentia demo run compare --scripted"}</code></pre>
+        <p className={`sg-more ${c}`}><a href={isTh ? QUICK_TH : QUICK_EN} target="_blank" rel="noopener noreferrer">{t.guide}</a></p>
+      </Section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {rel.assets.map((asset) => (
-                <a
-                  key={asset.filename}
-                  href={`${RELEASE_BASE}/${rel.version}/${asset.filename}`}
-                  className="flex items-center gap-3 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition group"
-                >
-                  <span className="text-xl">{PLATFORM_ICONS[asset.platform]}</span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium group-hover:text-blue-600 dark:group-hover:text-blue-400 transition truncate">
-                      {asset.label}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground font-mono truncate">{asset.filename}</p>
-                  </div>
-                  <span className="ml-auto text-gray-400 group-hover:text-blue-500">↓</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* SDK packages */}
-      <section className="space-y-6 pb-14 md:pb-20">
-        <h2 className="text-2xl font-semibold">
-          {isTH ? "SDK และ Package" : "SDK Packages"}
-        </h2>
-        <div className="space-y-3">
-          {SDK_PACKAGES.map((pkg) => (
-            <div
-              key={pkg.name}
-              className="border border-gray-200 dark:border-gray-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4"
-            >
-              <div className="flex-1 space-y-1">
-                <p className="font-semibold font-mono text-sm">{pkg.name}</p>
-                <p className="text-sm text-muted-foreground">{pkg.description}</p>
-                <code className="block text-xs font-mono bg-gray-100 dark:bg-gray-900 px-3 py-1.5 rounded-lg text-gray-700 dark:text-gray-300">
-                  {pkg.install}
-                </code>
-              </div>
-              <a
-                href={pkg.docs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 text-sm px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition text-gray-600 dark:text-gray-400"
-              >
-                Docs →
-              </a>
+      <Section locale={locale} id="other" title={t.otherT}>
+        <div className="sg-grid2">
+          {t.other.map((o) => (
+            <div key={o.name}>
+              <h3 className={c}>{o.name}</h3>
+              <p className={c}>{o.p}</p>
+              <code className="st-cmd">{o.cmd}</code>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* CLI */}
-      <section className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-3 pb-14 md:pb-20">
-        <h2 className="text-xl font-semibold">CLI</h2>
-        <p className="text-sm text-muted-foreground">
-          {isTH
-            ? "ติดตั้ง CLI สำหรับรัน JITNA workflow, deploy adapter, และจัดการ Delentia OS"
-            : "Install the CLI to run JITNA workflows, deploy adapters, and manage Delentia OS."}
-        </p>
-        <code className="block text-sm font-mono bg-gray-100 dark:bg-gray-900 px-4 py-3 rounded-xl text-gray-700 dark:text-gray-300">
-          pip install delentia-os[cli]
-        </code>
-        <p className="text-xs text-muted-foreground">
-          {isTH
-            ? "รองรับ Python 3.11+ บน Windows, macOS, Linux"
-            : "Requires Python 3.11+ on Windows, macOS, Linux."}
-        </p>
-      </section>
-      </div>
-      <Footer locale={locale} />
-    </main>
+      <Section locale={locale} id="limits" title={t.limitsT}>
+        <ul className="st-list">{t.limits.map((x) => <li key={x} className={c}>{x}</li>)}</ul>
+        <div className="st-actions">
+          <ButtonLink locale={locale} href={REPORT}>{t.report}</ButtonLink>
+          <ButtonLink locale={locale} href={localeHref(locale, "/benchmark")}>{t.measured}</ButtonLink>
+        </div>
+      </Section>
+    </PageShell>
   )
 }

@@ -227,6 +227,15 @@ export function BlogPageClient({ posts, localePrefix }: BlogPageClientProps) {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
               {t("blog.subtitle")}
             </p>
+            {/* Round 120N: the posts below were written before the definition confirmed on 22 October 2026 */}
+            <p role="note" className={`max-w-2xl rounded-xl border border-amber-500/40 bg-amber-500/8 p-4 text-sm leading-relaxed text-foreground ${language === "th" ? "font-thai" : ""}`}>
+              {language === "th"
+                ? "คลังบทความ: บทความในหน้านี้เขียนก่อนนิยามปัจจุบันของ Delentia (ยืนยันเมื่อ 22 ตุลาคม 2569) บางบทความมีตัวเลขหรือแบบที่ถอนแล้วหรือไม่เคยถูกสร้าง ให้อ่านเป็นประวัติของโครงการ สิ่งที่เป็นจริงวันนี้อยู่ที่หน้า "
+                : "Archive: the posts on this page were written before Delentia's current definition (confirmed 22 October 2026). Some contain figures or designs that were later withdrawn or never built. Read them as the project's history. What is true today is on "}
+              <a href={language === "th" ? "/th/benchmark" : "/en/benchmark"} className="font-medium underline underline-offset-2">{language === "th" ? "อะไรวัดแล้ว" : "what is measured"}</a>
+              {language === "th" ? " และ " : " and "}
+              <a href={language === "th" ? "/th/corrections" : "/en/corrections"} className="font-medium underline underline-offset-2">{language === "th" ? "การแก้ไขข้อมูล" : "corrections"}</a>.
+            </p>
 
             {/* Stats bar */}
             <div className="flex flex-wrap gap-6 pt-2">

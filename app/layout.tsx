@@ -12,16 +12,15 @@ import { DeferredAnalytics } from "@/components/performance/deferred-analytics"
 import { Toaster } from "sonner"
 import { SITE_OG_IMAGE, SITE_URL, SOCIAL_LINKS } from "@/lib/site-config"
 
+// Round 120N: the site is dark only. The script still runs so a stored 'light' from an earlier visit
+// cannot leave the page half light before hydration.
 const themeBootstrapScript = `(() => {
   try {
-    const stored = localStorage.getItem('theme');
-    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const theme = stored === 'light' ? 'light' : stored === 'system' ? system : 'dark';
     const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-    root.classList.toggle('light', theme === 'light');
-    root.setAttribute('data-theme', theme);
-    root.style.colorScheme = theme;
+    root.classList.add('dark');
+    root.classList.remove('light');
+    root.setAttribute('data-theme', 'dark');
+    root.style.colorScheme = 'dark';
   } catch {}
 })();`
 
@@ -195,7 +194,7 @@ export default async function RootLayout({
   const websiteSchema = getWebSiteSchema("en")
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <meta name="color-scheme" content="light dark" />

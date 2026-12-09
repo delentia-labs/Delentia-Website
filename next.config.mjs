@@ -3,6 +3,22 @@
 const isProduction = process.env.NODE_ENV === "production"
 const isPreview = process.env.VERCEL_ENV === "preview"
 
+const RETIRED_PAGES = [
+  ["/platform", "/architecture"],
+  ["/solutions", "/products"],
+  ["/company", "/about"],
+  ["/research", "/benchmark"],
+  ["/genome", "/architecture"],
+  ["/genome/artent", "/architecture"],
+  ["/genome/codex", "/architecture"],
+  ["/genome/jitna", "/protocols/jitna-rfc-001"],
+  ["/genome/rct-7", "/philosophy/rct-7"],
+  ["/genome/signed-ai", "/architecture"],
+  ["/genome/vault", "/architecture"],
+  ["/technology/constitutional-ai", "/architecture"],
+  ["/compare/constitutional-ai-vs-rag", "/compare"],
+]
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
@@ -41,6 +57,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Round 120N (owner approved, 2026-12-09): pages whose whole subject is a design that is not built
+      // (the 10-layer stack, 7 genomes, "Constitutional AI Operating System", enterprise solutions) go to
+      // the page that describes what exists. The old files stay in the repository (archive, not delete).
+      ...RETIRED_PAGES.flatMap(([from, to]) => ["", "/en", "/th"].map((pre) => ({
+        source: `${pre}${from}`, destination: `${pre}${to}`, permanent: true,
+      }))),
       // Locale-prefixed static asset redirects to prevent Next.js i18n routing interference
       {
         source: "/th/assets/whitepaper-th.pdf",

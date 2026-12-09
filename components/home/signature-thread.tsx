@@ -113,8 +113,10 @@ export function SignatureThread() {
       const rel = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height } }
       const col = Math.min(1120, W), cx0 = (W - col) / 2
       const L = Math.max(16, cx0 - 10), R = Math.min(W - 16, cx0 + col + 10)
-      // Round 120M (item 4): below 1184px the gutters are under 32px wide, so the line stays in the left
-      // gutter only (no crossings over the column) and is drawn thinner and fainter
+      // Round 120M (item 4): below 1184px the gutters are under 32px wide, so the line stays in one gutter
+      // (no crossings over the column) and is drawn thinner and fainter. Round 120N: that gutter is the
+      // RIGHT one, where the hero's pen stops; with the left one the first stroke cut diagonally across the
+      // whole hero (owner's screenshot, 2026-12-09)
       const narrow = W < 1184
       if (narrow) page.dataset.threadNarrow = "1"; else delete page.dataset.threadNarrow
       const startEl = page.querySelector("[data-thread-start]"), hero = page.querySelector("#hero")
@@ -127,7 +129,7 @@ export function SignatureThread() {
       startPt = { x: sx, y: sy }; pageW = W
 
       // ---- centre line as an SVG path string (built from sections), then sampled ----
-      const nodes = els.map((el) => { const r = rel(el); return { x: narrow || el.dataset.node === "l" ? L : R, top: r.y, y: r.y + 150 } })
+      const nodes = els.map((el) => { const r = rel(el); return { x: narrow ? R : el.dataset.node === "l" ? L : R, top: r.y, y: r.y + 150 } })
       let d = `M ${sx} ${sy}`
       const first = nodes[0]
       d += ` C ${sx} ${sy + 160}, ${first.x} ${first.y - 220}, ${first.x} ${first.y}`

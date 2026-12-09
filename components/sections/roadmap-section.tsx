@@ -11,7 +11,7 @@ import { pixelIcons } from "@/lib/pixel-icons"
 
 const PIXEL_ROCKET = pixelIcons.rocket
 
-const roadmapData = {
+export const roadmapData = {
   en: [
     {
       phase: "Phase 1", title: "Foundations", status: "done" as const,

@@ -97,3 +97,22 @@
 .st-table td { width: 39%; color: var(--muted-foreground); }
 .st-table td + td { border-left: 1px solid var(--border); }
 .st-cite { font-size: 13px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* Round 120N: questions and answers (pricing, FAQ, contact). One hairline between pairs, no cards. */
+.st-qa { margin: var(--sg-content) 0 0; max-width: 760px; }
+.st-qa > div { padding: 20px 0; border-top: 1px solid var(--border); }
+.st-qa > div:last-child { border-bottom: 1px solid var(--border); }
+.st-qa dt { margin: 0 0 6px; font-weight: 500; font-size: 17px; color: var(--foreground); }
+.st-qa dd { margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.st-form { margin-top: var(--sg-content); max-width: 760px; }
+.st-log-meta { margin: 0 0 8px; font-size: 13px; color: var(--muted-foreground); }
+.st-log > li[aria-current] .st-log-meta { color: var(--brand); font-weight: 500; }
+.st-log > li > div > p { margin: 0 0 10px; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.st-status { margin: var(--sg-content) 0 16px; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 14px; max-width: 760px; }
+.st-status li { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--border); }
+.st-status li:first-child { border-top: 0; }
+.st-status-name { color: var(--foreground); font-weight: 500; }
+.st-status-val { margin-left: auto; font-family: var(--font-mono), monospace; font-size: 13px; color: var(--muted-foreground); }
+.st-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.st-dot.up { background: var(--brand); }
+.st-dot.down { background: #e5735f; }

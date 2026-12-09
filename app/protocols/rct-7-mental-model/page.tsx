@@ -144,8 +144,8 @@ export default function RCT7MentalModelPage() {
               </m.p>
               <m.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
                 {isEn
-                  ? "This model maps to the 7 Genome System and integrates with the 10-Layer Architecture at Layer 5 (Reasoning Core) and Layer 10 (Self-Evolving Orchestrator). By tuning genome weights, developers create AI personalities optimized for specific use cases — from empathetic customer agents to rigorous analytical systems."
-                  : "Model นี้เชื่อมโยงกับ 7 Genome System และรวมกับสถาปัตยกรรม 10 ชั้นที่ Layer 5 (Reasoning Core) และ Layer 10 (Self-Evolving Orchestrator) ด้วยการปรับน้ำหนัก Genome นักพัฒนาสร้าง AI Personalities ที่ปรับแต่งสำหรับ Use Cases เฉพาะ"}
+                  ? "In Delentia OS the steps of RCT-7 shape the plan the agent shows before it acts, and step 7 compares the result with the request. The plan informs; your signed rules decide what may run. Whether RCT-7 improves results has not been measured yet."
+                  : "ใน Delentia OS ขั้นตอนของ RCT-7 กำหนดแผนที่ agent แสดงก่อนลงมือ และขั้นที่ 7 เทียบผลกับคำขอ แผนเป็นข้อมูลประกอบ ส่วนกฎที่คุณลงนามเป็นผู้ตัดสินว่าอะไรรันได้ ยังไม่ได้วัดว่า RCT-7 ทำให้ผลดีขึ้นหรือไม่"}
               </m.p>
             </div>
           </div>

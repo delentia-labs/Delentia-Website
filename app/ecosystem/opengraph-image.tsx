@@ -100,7 +100,7 @@ export default function Image() {
 
           {/* Bottom */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 14, color: "#6b7280" }}>10-Layer Constitutional AI Protocol</span>
+            <span style={{ fontSize: 14, color: "#6b7280" }}>A governed AI agent runtime</span>
             <span style={{ fontSize: 16, color: "#f59e0b" }}>delentia.com/ecosystem</span>
           </div>
         </div>

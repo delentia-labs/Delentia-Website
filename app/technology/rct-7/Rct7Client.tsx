@@ -132,7 +132,7 @@ export default function Rct7Client({ locale: propLocale }: { locale?: string }) 
           {[
             { href: "/genome", icon: "🧬", label: "7 Genome System", desc: isTh ? "ดู G7 ในบริบทของ 7 Genomes ทั้งหมด" : "See G7 in the context of all 7 Genomes" },
             { href: "/technology/jitna", icon: "⚡", label: "JITNA Protocol", desc: isTh ? "Engine ที่รัน ROUTE state ใน IntentLoop" : "The engine running the ROUTE state" },
-            { href: "/architecture", icon: "🏗️", label: "Architecture", desc: isTh ? "RCT-7 ทำงานที่ L7-L10 ในสถาปัตยกรรม 10 ชั้น" : "RCT-7 operates at L7-L10 of the 10-layer stack" },
+            { href: "/architecture", icon: "🏗️", label: "Architecture", desc: isTh ? "RCT-7 อยู่ในขั้น THINK และ VERIFY ของทุกงาน" : "RCT-7 sits in the THINK and VERIFY steps of every task" },
           ].map((link) => (
             <Link key={link.href} href={link.href} className="block p-4 rounded-xl border border-border bg-card hover:border-warm-amber/50 transition-all">
               <span className="text-2xl mb-2 block">{link.icon}</span>

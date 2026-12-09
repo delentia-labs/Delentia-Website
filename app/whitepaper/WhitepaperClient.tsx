@@ -15,7 +15,7 @@ export default function WhitepaperClient() {
 
   const dossiers = [
     {
-      title: language === "th" ? "RCT Ecosystem และสถาปัตยกรรม 10 ชั้น" : "RCT Ecosystem and the 10-layer architecture",
+      title: language === "th" ? "แนวคิดและการออกแบบของ RCT Ecosystem" : "The ideas and design behind the RCT Ecosystem",
       description: language === "th" ? "เอกสารแกนกลางสำหรับทีม architecture และ evaluator ที่ต้องการเข้าใจ operating model, FDIA และขอบเขตของระบบโดยรวม." : "The core dossier for architecture and evaluation teams that need the operating model, FDIA framing, and the boundaries of the overall system.",
       href: `${localePrefix}/architecture`,
       icon: BookOpen,

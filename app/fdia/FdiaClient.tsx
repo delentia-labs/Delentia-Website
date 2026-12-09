@@ -123,8 +123,8 @@ const applications = [
     titleEn: "AI Code Generation", titleTh: "การสร้างโค้ด AI",
     exampleEn: "D = Codebase context, I = 'Build authentication', A = Developer review",
     exampleTh: "D = Context ของ Codebase, I = 'สร้าง authentication', A = นักพัฒนาตรวจสอบ",
-    resultEn: "F = Production-ready, secure authentication system",
-    resultTh: "F = ระบบ authentication ที่พร้อมใช้งานและปลอดภัย",
+    resultEn: "F = the authentication code the developer reviewed and accepted",
+    resultTh: "F = โค้ด authentication ที่นักพัฒนาตรวจและยอมรับแล้ว",
   },
   {
     titleEn: "Business Intelligence", titleTh: "Business Intelligence",

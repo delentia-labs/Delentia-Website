@@ -37,7 +37,7 @@ export function DesktopNav({
 }: DesktopNavProps) {
   return (
     <div
-      className="relative hidden lg:flex items-center gap-0.5"
+      className="relative hidden min-[1200px]:flex items-center gap-0.5"
       onMouseEnter={onNavEnter}
       onMouseLeave={onNavLeave}
     >

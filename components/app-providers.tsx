@@ -5,6 +5,12 @@ import { LazyMotion, domAnimation } from "framer-motion"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider, useLanguage, type Language } from "@/components/language-provider"
 import { useEffect, useState, type ReactNode, Component, type ErrorInfo } from "react"
+import { usePathname } from "next/navigation"
+
+const FollowDialog = dynamic(
+  () => import("@/components/sections/follow-dialog").then((module) => module.FollowDialog),
+  { ssr: false, loading: () => null },
+)
 
 const FloatingAI = dynamic(
   () => import("@/components/floating-ai").then((module) => module.FloatingAI),
@@ -92,6 +98,41 @@ function DeferredFloatingAI() {
   return shouldRender ? <FloatingAI /> : null
 }
 
+// Round 120M (item 7): the home page's signature thread and pen run down the right edge, where the
+// assistant button sits, so the button is not shown on the home page. Every other page keeps it.
+const HOME_PATHS = new Set(["/", "/en", "/th"])
+
+function FloatingAIOutsideHome() {
+  const pathname = usePathname() || "/"
+  if (HOME_PATHS.has(pathname.replace(/\/$/, "") || "/")) return null
+  return (
+    <FloatingAIErrorBoundary>
+      <DeferredFloatingAI />
+    </FloatingAIErrorBoundary>
+  )
+}
+
+// Round 120M (item 2): one "Follow" dialog for the whole site. Every button that used to open the
+// waitlist form sends the same "open-waitlist" event, and a link with ?follow=1 (or the old
+// ?waitlist=1) opens it on load. The dialog collects nothing.
+function FollowDialogHost() {
+  const { language } = useLanguage()
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const fromQuery = ["follow", "waitlist"].some((k) => q.get(k) === "1" || q.get(k) === "true")
+    const timer = fromQuery ? setTimeout(() => setOpen(true), 0) : null
+    const onOpen = () => setOpen(true)
+    window.addEventListener("open-waitlist", onOpen)
+    return () => {
+      if (timer) clearTimeout(timer)
+      window.removeEventListener("open-waitlist", onOpen)
+    }
+  }, [])
+  if (!open) return null
+  return <FollowDialog isOpen={open} onClose={() => setOpen(false)} locale={language === "th" ? "th" : "en"} />
+}
+
 interface AppProvidersProps {
   children: ReactNode
   initialLocale?: Language
@@ -103,9 +144,8 @@ export function AppProviders({ children, initialLocale = "en" }: AppProvidersPro
       <LanguageProvider initialLocale={initialLocale}>
         <LazyMotion features={domAnimation}>
           {children}
-          <FloatingAIErrorBoundary>
-            <DeferredFloatingAI />
-          </FloatingAIErrorBoundary>
+          <FloatingAIOutsideHome />
+          <FollowDialogHost />
           <LocaleTransitionOverlay />
         </LazyMotion>
       </LanguageProvider>

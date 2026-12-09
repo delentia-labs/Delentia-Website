@@ -88,8 +88,14 @@ export function WaysSection({ locale }: P) {
               <h3 className={th(locale)}>{w.t}</h3>
               <p className={th(locale)}>{w.p}</p>
               {w.href.startsWith("?") ? (
-                // a plain link reloads the page, and the page opens the waitlist form from the query
-                <a href={`${prefix}${w.href}`} className={th(locale)}>{w.c}</a>
+                // opens the site-wide Follow dialog; the link form keeps working with scripts off
+                <a
+                  href={`${prefix}${w.href}`}
+                  className={th(locale)}
+                  onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event("open-waitlist")) }}
+                >
+                  {w.c}
+                </a>
               ) : w.href.startsWith("http") ? (
                 <a href={w.href} target="_blank" rel="noopener noreferrer" className={th(locale)}>{w.c}</a>
               ) : (

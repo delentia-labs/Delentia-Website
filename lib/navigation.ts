@@ -213,7 +213,7 @@ export const navigationGroups: NavGroup[] = [
   },
   {
     id: "solutions",
-    label: { en: "Security & evidence", th: "ความปลอดภัยและหลักฐาน" },
+    label: { en: "Security", th: "ความปลอดภัย" },
     dropdownAlign: "left",
     desktopColumns: [
       {

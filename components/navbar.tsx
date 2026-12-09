@@ -337,7 +337,7 @@ export function Navbar({ variant = "default", locale: forcedLocale }: NavbarProp
               <button
                 type="button"
                 onClick={() => setMobileOpen((current) => !current)}
-                className={`lg:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full transition-colors ${
+                className={`min-[1200px]:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full transition-colors ${
                   isDark ? "text-white hover:bg-white/8" : "text-warm-charcoal hover:bg-warm-sand/55"
                 }`}
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}

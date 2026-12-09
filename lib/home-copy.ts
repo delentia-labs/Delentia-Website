@@ -15,7 +15,7 @@ const en = {
   signed: "Signed by you. It happened.", receipt: "Recorded: audit row 19 · 3b59…1aa9", view: "View the receipt",
   sr: "Animation: an agent action travels along a signature line. Reading files is allowed. Reading .env is refused. Changing a file waits until you sign; after the signature it happens and is recorded.",
   replay: "Play again",
-  endRegister: "Register", endOr: "or", endDownload: "Download",
+  endRegister: "Follow", endOr: "or", endDownload: "Download",
   s2k: "In the Desk", s2t: "This is what waiting for you looks like",
   s2p: "A real screen of the Delentia Desk. The agent planned two steps: delete one file and send one file out. Nothing has run. One confirmation runs exactly these steps; a refusal runs none.",
   shotAlt: "The Approvals page of the Delentia Desk: a two-step plan (delete one file, send one file to the shared folder) waits for one confirmation; no step has run.",
@@ -53,7 +53,7 @@ const en = {
   ways: [
     { t: "Open source", p: "The runtime, the gate and the signed log, on your own machine. Free.", c: "Read the quickstart", href: "https://github.com/delentia-labs/Delentia-OS#try-it-in-two-minutes-no-model-no-api-key", off: false },
     { t: "Design-partner pilot", p: "One real workflow, set up with you, measured against a plain agent, published only with your permission.", c: "Talk to the founder", href: "/contact", off: false },
-    { t: "Hosted service", p: "Does not exist yet. No price, no SLA, no compliance certificate.", c: "Join the waitlist", href: "?waitlist=1", off: true },
+    { t: "Hosted service", p: "Does not exist yet. No price, no SLA, no compliance certificate.", c: "Follow the releases", href: "?follow=1", off: true },
   ],
   s7t: "Read further", s7p: "Three pages that say exactly what Delentia does, how to try it, and what has and has not been measured.",
   deep: [
@@ -79,7 +79,7 @@ const th: HomeCopy = {
   signed: "คุณลงนามแล้ว จึงเกิดขึ้นจริง", receipt: "บันทึกแล้ว: แถว 19 ของสมุดตรวจสอบ · 3b59…1aa9", view: "ดูใบรับ",
   sr: "ภาพเคลื่อนไหว: งานของเอเจนต์วิ่งไปตามเส้นลายเซ็น การอ่านไฟล์ทำได้เลย การอ่าน .env ถูกปฏิเสธ การแก้ไฟล์ต้องรอให้คุณลงนาม เมื่อลงนามแล้วจึงเกิดขึ้นจริงและถูกบันทึกไว้",
   replay: "เล่นอีกครั้ง",
-  endRegister: "ลงทะเบียน", endOr: "หรือ", endDownload: "ดาวน์โหลด",
+  endRegister: "ติดตาม", endOr: "หรือ", endDownload: "ดาวน์โหลด",
   s2k: "ใน Desk", s2t: "หน้าตาตอนที่ระบบรอคุณ",
   s2p: "หน้าจอจริงของ Delentia Desk เอเจนต์วางแผนไว้สองขั้น คือลบไฟล์หนึ่งไฟล์และส่งไฟล์หนึ่งไฟล์ออกไป ยังไม่มีอะไรทำงาน ยืนยันครั้งเดียวจะทำตามขั้นเหล่านี้เป๊ะ ๆ ถ้าปฏิเสธจะไม่มีขั้นไหนทำงานเลย",
   shotAlt: "หน้าอนุมัติของ Delentia Desk: แผน 2 ขั้น (ลบไฟล์หนึ่งไฟล์ และส่งไฟล์ออกไปยังโฟลเดอร์ที่ใช้ร่วมกัน) รอการยืนยันครั้งเดียว ยังไม่มีขั้นใดถูกรัน",
@@ -117,7 +117,7 @@ const th: HomeCopy = {
   ways: [
     { t: "โอเพนซอร์ส", p: "ตัวระบบ ตัวกั้น และสมุดบันทึกที่ลงนามแล้ว ทำงานบนเครื่องของคุณเอง ฟรี", c: "อ่านวิธีเริ่มต้น", href: en.ways[0].href, off: false },
     { t: "โครงการนำร่องกับพาร์ตเนอร์", p: "งานจริงหนึ่งงาน ตั้งค่าร่วมกับคุณ วัดผลเทียบกับเอเจนต์ธรรมดา และเผยแพร่ผลเมื่อคุณอนุญาตเท่านั้น", c: "คุยกับผู้ก่อตั้ง", href: "/contact", off: false },
-    { t: "บริการบนคลาวด์", p: "ยังไม่มี ไม่มีราคา ไม่มี SLA ไม่มีใบรับรองมาตรฐาน", c: "ลงชื่อรอ", href: "?waitlist=1", off: true },
+    { t: "บริการบนคลาวด์", p: "ยังไม่มี ไม่มีราคา ไม่มี SLA ไม่มีใบรับรองมาตรฐาน", c: "ติดตามการออกรุ่น", href: "?follow=1", off: true },
   ],
   s7t: "อ่านต่อ", s7p: "สามหน้าที่บอกตรง ๆ ว่า Delentia ทำอะไร ลองได้อย่างไร และอะไรวัดแล้วหรือยังไม่ได้วัด",
   deep: [

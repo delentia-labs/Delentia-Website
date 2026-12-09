@@ -1,6 +1,5 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import dynamic from "next/dynamic"
 import type { ReactNode } from "react"
 import { MainPageOrchestrator } from "@/components/main-page/main-page-orchestrator"
@@ -19,10 +18,6 @@ import {
 import { PartsSection, EquationSection } from "@/components/home/parts-and-equation"
 import "@/components/home/home.css"
 
-const WaitlistModal = dynamic(() => import("@/components/sections/waitlist-modal").then((mod) => mod.WaitlistModal), {
-  ssr: false,
-})
-
 const Footer = dynamic(() => import("@/components/footer").then((module) => module.Footer), {
   loading: () => <div className="min-h-130 border-t border-border/60 bg-[#f6f7f3]/50 dark:bg-card/35" />,
 })
@@ -34,29 +29,6 @@ type HomePageClientProps = {
 }
 
 export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientProps) {
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (typeof window !== "undefined") {
-        const params = new URLSearchParams(window.location.search)
-        if (params.get("waitlist") === "true" || params.get("waitlist") === "1") {
-          setIsWaitlistOpen(true)
-        }
-      }
-    }, 0)
-
-    const handleOpenWaitlist = () => {
-      setIsWaitlistOpen(true)
-    }
-
-    window.addEventListener("open-waitlist", handleOpenWaitlist)
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener("open-waitlist", handleOpenWaitlist)
-    }
-  }, [])
-
   return (
     <MainPageOrchestrator>
       <main id="main-content" className="relative min-h-screen overflow-hidden bg-(--rct-bg-primary) transition-colors duration-300">
@@ -87,7 +59,6 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
         <DeferredSection minHeightClassName="min-h-[520px]" idleTimeoutMs={2600}>
           <Footer locale={locale} />
         </DeferredSection>
-        <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} locale={locale} />
       </main>
     </MainPageOrchestrator>
   )

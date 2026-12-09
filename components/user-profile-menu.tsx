@@ -109,13 +109,13 @@ export function UserProfileMenu({ user = null, isAuthenticated = false }: UserPr
   const copy = language === "th"
     ? {
         contact: "ติดต่อทีมงาน",
-        requestAccess: "คุยกับผู้ก่อตั้ง",
+        requestAccess: "ติดตาม",
         settings: "ตั้งค่า",
         signOut: "ออกจากระบบ",
       }
     : {
         contact: "Contact",
-        requestAccess: "Talk to the founder",
+        requestAccess: "Follow",
         settings: "Settings",
         signOut: "Sign out",
       }

@@ -9,7 +9,7 @@ interface WaitlistCtaButtonProps {
 
 export function WaitlistCtaButton({ locale, className }: WaitlistCtaButtonProps) {
   const isTh = locale === "th"
-  const label = isTh ? "ขอสิทธิ์เข้าใช้งาน Kernel" : "Request Kernel Access"
+  const label = isTh ? "ติดตาม" : "Follow"
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault()

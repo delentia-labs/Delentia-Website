@@ -16,6 +16,7 @@ import {
   FinalSection,
 } from "@/components/home/home-sections"
 import { PartsSection, EquationSection } from "@/components/home/parts-and-equation"
+import "@/components/site/site.css"
 import "@/components/home/home.css"
 
 const Footer = dynamic(() => import("@/components/footer").then((module) => module.Footer), {

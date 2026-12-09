@@ -64,7 +64,7 @@ const COPY = {
     lead: "Hermes Agent is the open-source agent Delentia takes as its reference for what an always-on agent should be able to do. This page says, row by row, what each has. It is not a benchmark: the two have never been measured on the same tasks.",
     read: `Hermes rows were read from its README and documentation on ${READ_ON}.`,
     tableT: "Row by row",
-    col: ["", "Delentia OS", "Hermes Agent"],
+    col: ["What is compared", "Delentia OS", "Hermes Agent"],
     src: "source",
     whenT: "Which to choose",
     when: [
@@ -79,7 +79,7 @@ const COPY = {
     lead: "Hermes Agent เป็น agent โอเพนซอร์สที่ Delentia ใช้เป็นต้นแบบว่า agent ที่ทำงานตลอดเวลาควรทำอะไรได้บ้าง หน้านี้บอกทีละแถวว่าแต่ละตัวมีอะไร ไม่ใช่การวัดผล ทั้งสองยังไม่เคยถูกวัดบนงานเดียวกัน",
     read: `ข้อมูลฝั่ง Hermes อ่านจาก README และเอกสารของโปรเจกต์เมื่อวันที่ ${READ_ON}`,
     tableT: "เทียบทีละแถว",
-    col: ["", "Delentia OS", "Hermes Agent"],
+    col: ["เรื่องที่เทียบ", "Delentia OS", "Hermes Agent"],
     src: "แหล่งอ้าง",
     whenT: "เลือกตัวไหน",
     when: [
@@ -101,7 +101,7 @@ export default async function CompareHermesPage() {
         <p className={`sg-note ${c}`}>{t.read}</p>
       </PageHero>
       <Section locale={locale} id="rows" title={t.tableT}>
-        <div className="st-table-wrap" tabIndex={0} role="region" aria-labelledby="rows-title">
+        <div className="st-table-wrap" tabIndex={0} role="group" aria-labelledby="rows-title">
           <table className="st-table">
             <thead>
               <tr>{t.col.map((h, i) => <th key={i} scope="col" className={c}>{h}</th>)}</tr>

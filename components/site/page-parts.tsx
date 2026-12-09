@@ -11,12 +11,15 @@ export const thc = (l: Locale) => (l === "th" ? "font-thai" : "")
 
 export function PageShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <main id="main-content" className="min-h-screen bg-background" lang={locale}>
+    // The header and footer sit beside <main>, not inside it (axe: landmark-banner-is-top-level).
+    <div className="min-h-screen bg-background" lang={locale}>
       <Navbar locale={locale} />
-      {children}
-      <div className="h-[var(--sg-space-3)]" aria-hidden="true" />
+      <main id="main-content">
+        {children}
+        <div className="h-[var(--sg-space-3)]" aria-hidden="true" />
+      </main>
       <Footer locale={locale} />
-    </main>
+    </div>
   )
 }
 

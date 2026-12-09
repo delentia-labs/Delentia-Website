@@ -37,7 +37,7 @@ export function ReceiptSection({ locale }: { locale: "en" | "th" }) {
         <p className={`sg-kick ${thf}`}>{t.s5k}</p>
         <h2 id="receipt-title" className={`sg-h2 ${thf}`}>{t.s5t}</h2>
         <p className={`sg-lead ${thf}`}>{t.s5p}</p>
-        <div className="sg-table" data-full={full ? "1" : undefined} tabIndex={0} role="region" aria-label={t.s5t}>
+        <div className="sg-table" data-full={full ? "1" : undefined} tabIndex={0} role="group" aria-label={t.s5t}>
           <table>
             <thead>
               <tr>{t.cols.map((c) => <th key={c} scope="col" className={thf}>{c}</th>)}</tr>

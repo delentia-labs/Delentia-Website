@@ -32,7 +32,8 @@ type HomePageClientProps = {
 export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientProps) {
   return (
     <MainPageOrchestrator>
-      <main id="main-content" className="relative min-h-screen overflow-hidden bg-(--rct-bg-primary) transition-colors duration-300">
+      {/* Header and footer sit beside <main>, not inside it (axe: landmark-banner-is-top-level). */}
+      <div className="relative min-h-screen overflow-hidden bg-(--rct-bg-primary) transition-colors duration-300">
         {navSlot}
         <div className="homepage-global-backdrop" aria-hidden="true">
           <div className="homepage-global-backdrop__mesh" />
@@ -42,7 +43,7 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
         </div>
         {/* Round 120I: one signature from the hero to the last Download button. The thread is drawn
             over .sg-page; each section it passes carries data-node="l" or "r". */}
-        <div className="sg-page">
+        <main id="main-content" className="sg-page">
           <SignatureThread />
           {heroSlot}
           <DeskShotSection locale={locale} />
@@ -56,11 +57,11 @@ export default function HomePage({ locale, navSlot, heroSlot }: HomePageClientPr
           <WaysSection locale={locale} />
           <ReadFurtherSection locale={locale} />
           <FinalSection locale={locale} />
-        </div>
+        </main>
         <DeferredSection minHeightClassName="min-h-[520px]" idleTimeoutMs={2600}>
           <Footer locale={locale} />
         </DeferredSection>
-      </main>
+      </div>
     </MainPageOrchestrator>
   )
 }

@@ -14,6 +14,12 @@ export async function generateStaticParams() {
   return [{ locale: "en" }, { locale: "th" }]
 }
 
+// Round 120M: only /en and /th are home pages. Without this, any unknown one-segment path (for example
+// /no-such-page, after the proxy strips the locale) matched [locale] and rendered the home page for a
+// locale that does not exist: 200 with the home page on the live site, a crash in the new hero. Now it
+// is a real 404 and the site's not-found page.
+export const dynamicParams = false
+
 type LocalePageProps = {
   params: Promise<{ locale: "en" | "th" }>
 }

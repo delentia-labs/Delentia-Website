@@ -73,3 +73,18 @@
 .st-ways5 > div:nth-child(n+4) { border-top: 1px solid var(--border); }
 .st-ways5 > div:nth-child(4) { border-left: 0; }
 @media (max-width: 900px) { .st-story li { grid-template-columns: 1fr; } }
+/* Evidence page: results laid out as audit-log entries (sequence number, what, how, limits, source) */
+.st-log { margin: var(--sg-content) 0 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 14px; }
+.st-log > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 24px 28px 24px 20px; border-top: 1px solid var(--border); scroll-margin-top: 96px; }
+.st-log > li:first-child { border-top: 0; }
+.st-log-seq { font-family: var(--font-mono), monospace; font-size: 14px; color: var(--brand); padding-top: 4px; }
+.st-log h3 { margin: 0 0 6px; font-weight: 500; font-size: 19px; color: var(--foreground); }
+.st-log-num { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: var(--foreground); max-width: 70ch; }
+.st-log dl { margin: 0; display: grid; gap: 10px; max-width: 72ch; }
+.st-log dt { font-size: 13px; color: var(--muted-foreground); }
+.st-log dd { margin: 2px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.st-log-src { display: inline-block; margin-top: 14px; font-family: var(--font-mono), monospace; font-size: 13px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.st-list-lg { margin-top: var(--sg-content); max-width: 72ch; }
+.st-list-lg li { font-size: 16px; margin-bottom: 10px; }
+.st-cmd-block { margin-top: var(--sg-content); white-space: pre; line-height: 1.7; max-width: 640px; }
+@media (max-width: 760px) { .st-log > li { grid-template-columns: 1fr; padding: 20px; } }

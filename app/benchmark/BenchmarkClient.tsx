@@ -1,14 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { m } from "framer-motion"
-import { ArrowRight } from "lucide-react"
-import { useTheme } from "@/components/theme-provider"
+import { usePathname } from "next/navigation"
 import { useLanguage } from "@/components/language-provider"
-import { useMounted } from "@/hooks/use-mounted"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { getLocaleFromPathname } from "@/lib/i18n"
 import { SITE_PUBLIC_SDK_TESTS } from "@/lib/site-config"
+import { PageShell, PageHero, Section, localeHref, thc, type Locale } from "@/components/site/page-parts"
 
 /* ─── DATA ───
  * Every number on this page comes from a script or a CI run in the public repository (delentia-labs/Delentia-OS).
@@ -197,110 +194,85 @@ const notMeasuredTh = [
   "การตรวจสอบอิสระต่อผลเหล่านี้",
 ]
 
-/* ─── PAGE ─── */
+/* ─── PAGE ───
+ * Round 120M (item 6): the results are laid out as entries of an audit log, the thing this project
+ * produces: a sequence number, what was measured, how, why it is weaker than it looks, and the file or
+ * run that holds the evidence. Same words and numbers as before. */
 export default function BenchmarkPage() {
   const { language } = useLanguage()
-  const { resolvedTheme } = useTheme()
-  const mounted = useMounted()
-  const isDark = (mounted ? resolvedTheme : "light") === "dark"
-  const isEn = language === "en"
-
-  const card = isDark ? "bg-[#1b2a21] border-[#243629]" : "bg-white border-warm-light-gray"
-  const muted = isDark ? "text-[#999]" : "text-warm-gray"
-  const strong = isDark ? "text-warm-light-gray" : "text-warm-charcoal"
+  const pathname = usePathname()
+  const locale: Locale = (getLocaleFromPathname(pathname) || language) === "th" ? "th" : "en"
+  const isEn = locale === "en"
+  const c = thc(locale)
 
   return (
-    <>
-      <Navbar />
-      <main id="main-content" className={`min-h-screen transition-colors duration-300 ${isDark ? "bg-[#111]" : "bg-warm-cream"}`}>
-        <section className={`pt-28 md:pt-36 pb-10 ${isDark ? "bg-[#0e1611]" : "bg-warm-cream"}`}>
-          <div className="max-w-280 mx-auto px-5 sm:px-8 space-y-5 [&>p]:max-w-3xl">
-            <m.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className={`text-4xl sm:text-5xl font-bold tracking-tight ${strong}`}
-            >
-              {isEn ? "What we have " : "สิ่งที่เรา"}
-              <span className="font-display text-warm-sage">{isEn ? "measured" : "วัดจริงแล้ว"}</span>
-            </m.h1>
-            <p className={`text-base sm:text-lg ${muted}`}>
-              {isEn
-                ? "Every number below comes from a script or a CI run in the public repository, next to the reason it is weaker than it looks. Nothing here is an independent audit."
-                : "ทุกตัวเลขด้านล่างมาจากสคริปต์หรือการรัน CI ในรีโปสาธารณะ พร้อมเหตุผลว่าทำไมจึงอ่อนกว่าที่เห็น ไม่มีข้อใดเป็นการตรวจสอบอิสระ"}
-            </p>
-            <p className={`text-sm ${muted}`}>
-              {isEn
-                ? "This page replaces earlier charts (accuracy 99.7%, hallucination 0.3%, cost saving 73%, and a table against LangChain and AutoGPT) that were never backed by a measurement. Those figures are withdrawn; see "
-                : "หน้านี้แทนที่แผนภูมิเดิม (ความแม่นยำ 99.7%, อัตราหลอน 0.3%, ประหยัดต้นทุน 73% และตารางเทียบกับ LangChain และ AutoGPT) ซึ่งไม่เคยมีการวัดรองรับ ตัวเลขเหล่านั้นถูกถอนแล้ว ดู "}
-              <Link href="/corrections" className="underline text-warm-sage">{isEn ? "Corrections" : "การแก้ไขข้อมูล"}</Link>.
-            </p>
-          </div>
-        </section>
+    <PageShell locale={locale}>
+      <PageHero
+        locale={locale}
+        title={isEn ? "What we have measured" : "สิ่งที่เราวัดจริงแล้ว"}
+        lead={isEn
+          ? "Every number below comes from a script or a CI run in the public repository, next to the reason it is weaker than it looks. Nothing here is an independent audit."
+          : "ทุกตัวเลขด้านล่างมาจากสคริปต์หรือการรัน CI ในรีโปสาธารณะ พร้อมเหตุผลว่าทำไมจึงอ่อนกว่าที่เห็น ไม่มีข้อใดเป็นการตรวจสอบอิสระ"}
+      >
+        <p className={`sg-note ${c}`}>
+          {isEn
+            ? "This page replaces earlier charts (accuracy 99.7%, hallucination 0.3%, cost saving 73%, and a table against LangChain and AutoGPT) that were never backed by a measurement. Those figures are withdrawn; see "
+            : "หน้านี้แทนที่แผนภูมิเดิม (ความแม่นยำ 99.7%, อัตราหลอน 0.3%, ประหยัดต้นทุน 73% และตารางเทียบกับ LangChain และ AutoGPT) ซึ่งไม่เคยมีการวัดรองรับ ตัวเลขเหล่านั้นถูกถอนแล้ว ดู "}
+          <Link href={localeHref(locale, "/corrections")} className="underline underline-offset-4">{isEn ? "Corrections" : "การแก้ไขข้อมูล"}</Link>.
+        </p>
+      </PageHero>
 
-        <section className="pt-10 pb-14 md:pb-20" aria-label={isEn ? "Measured results" : "ผลที่วัดได้"}>
-          <div className="max-w-280 mx-auto space-y-5 px-5 sm:px-8">
-            {results.map((r) => (
-              <article key={r.id} id={r.id} className={`rounded-2xl border p-6 ${card}`}>
-                <h2 className={`text-lg font-semibold mb-2 ${strong}`}>{isEn ? r.titleEn : r.titleTh}</h2>
-                <p className="text-base font-medium text-warm-sage mb-3">{isEn ? r.numberEn : r.numberTh}</p>
-                <dl className={`text-sm space-y-2 ${muted}`}>
-                  <div>
-                    <dt className={`inline font-semibold ${strong}`}>{isEn ? "How measured: " : "วัดอย่างไร: "}</dt>
-                    <dd className="inline">{isEn ? r.howEn : r.howTh}</dd>
-                  </div>
-                  <div>
-                    <dt className={`inline font-semibold ${strong}`}>{isEn ? "Why it is weaker than it looks: " : "ทำไมจึงอ่อนกว่าที่เห็น: "}</dt>
-                    <dd className="inline">{isEn ? r.limitEn : r.limitTh}</dd>
-                  </div>
-                  <div>
-                    <dt className={`inline font-semibold ${strong}`}>{isEn ? "Evidence: " : "หลักฐาน: "}</dt>
-                    <dd className="inline">
-                      <a href={r.source.href} target="_blank" rel="noopener noreferrer" className="underline text-warm-sage break-all">{r.source.label}</a>
-                    </dd>
-                  </div>
+      <Section
+        locale={locale}
+        id="results"
+        title={isEn ? "Results, as log entries" : "ผลการวัด เรียงเป็นรายการบันทึก"}
+        lead={isEn
+          ? "Each entry reads like a row of the audit log the runtime writes: what happened, how it was checked, and where the evidence is."
+          : "แต่ละรายการอ่านเหมือนแถวในบันทึกตรวจสอบที่รันไทม์เขียน: เกิดอะไรขึ้น ตรวจอย่างไร และหลักฐานอยู่ที่ไหน"}
+      >
+        <ol className="st-log">
+          {results.map((r, i) => (
+            <li key={r.id} id={r.id}>
+              <span className="st-log-seq" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className={c}>{isEn ? r.titleEn : r.titleTh}</h3>
+                <p className={`st-log-num ${c}`}>{isEn ? r.numberEn : r.numberTh}</p>
+                <dl>
+                  <div><dt className={c}>{isEn ? "How measured" : "วัดอย่างไร"}</dt><dd className={c}>{isEn ? r.howEn : r.howTh}</dd></div>
+                  <div><dt className={c}>{isEn ? "Why it is weaker than it looks" : "ทำไมจึงอ่อนกว่าที่เห็น"}</dt><dd className={c}>{isEn ? r.limitEn : r.limitTh}</dd></div>
                 </dl>
-              </article>
-            ))}
-          </div>
-        </section>
+                <a className="st-log-src" href={r.source.href} target="_blank" rel="noopener noreferrer">{r.source.label}</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-        <section className="px-4 py-14 md:py-20" aria-label={isEn ? "Not measured" : "ยังไม่ได้วัด"}>
-          <div className={`max-w-4xl mx-auto rounded-2xl border p-6 ${card}`}>
-            <h2 className={`text-xl font-semibold mb-3 ${strong}`}>{isEn ? "Not measured yet" : "ยังไม่ได้วัด"}</h2>
-            <ul className={`list-disc pl-5 space-y-2 text-sm ${muted}`}>
-              {(isEn ? notMeasuredEn : notMeasuredTh).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+      <Section locale={locale} id="not-measured" title={isEn ? "Not measured yet" : "ยังไม่ได้วัด"}>
+        <ul className="st-list st-list-lg">
+          {(isEn ? notMeasuredEn : notMeasuredTh).map((line) => (
+            <li key={line} className={c}>{line}</li>
+          ))}
+        </ul>
+      </Section>
 
-        <section className="px-4 py-14 md:py-20" aria-label={isEn ? "Reproduce" : "ทำซ้ำเอง"}>
-          <div className={`max-w-4xl mx-auto rounded-2xl border p-6 ${card}`}>
-            <h2 className={`text-xl font-semibold mb-3 ${strong}`}>{isEn ? "Check it yourself" : "ตรวจสอบด้วยตัวเอง"}</h2>
-            <p className={`text-sm mb-3 ${muted}`}>
-              {isEn
-                ? "Install the runtime and run a first session that needs no model. The report says which parts are real and which part (the model) is scripted."
-                : "ติดตั้งรันไทม์แล้วรันเซสชันแรกที่ไม่ต้องมีโมเดล รายงานจะบอกว่าส่วนไหนจริง และส่วนไหน (โมเดล) เป็นสคริปต์"}
-            </p>
-            <pre tabIndex={0} aria-label="Command" className={`rounded-lg p-4 text-sm overflow-x-auto ${isDark ? "bg-[#0e1611] text-[#CCC]" : "bg-warm-cream text-warm-charcoal"}`}>
-{`pip install delentia-os
+      <Section
+        locale={locale}
+        id="reproduce"
+        title={isEn ? "Check it yourself" : "ตรวจสอบด้วยตัวเอง"}
+        lead={isEn
+          ? "Install the runtime and run a first session that needs no model. The report says which parts are real and which part (the model) is scripted."
+          : "ติดตั้งรันไทม์แล้วรันเซสชันแรกที่ไม่ต้องมีโมเดล รายงานจะบอกว่าส่วนไหนจริง และส่วนไหน (โมเดล) เป็นสคริปต์"}
+      >
+        <pre tabIndex={0} aria-label={isEn ? "Commands" : "คำสั่ง"} className="st-cmd st-cmd-block">{`pip install delentia-os
 delentia demo init
-delentia demo run compare --scripted`}
-            </pre>
-            <a
-              href="https://github.com/delentia-labs/Delentia-OS"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-warm-sage underline"
-            >
-              {isEn ? "Source and measurement scripts" : "ซอร์สโค้ดและสคริปต์การวัด"} <ArrowRight size={16} />
-            </a>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+delentia demo run compare --scripted`}</pre>
+        <p className="sg-more">
+          <a href="https://github.com/delentia-labs/Delentia-OS" target="_blank" rel="noopener noreferrer" className={c}>
+            {isEn ? "Source and measurement scripts" : "ซอร์สโค้ดและสคริปต์การวัด"}
+          </a>
+        </p>
+      </Section>
+    </PageShell>
   )
 }

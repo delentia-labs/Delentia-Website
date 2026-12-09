@@ -85,7 +85,7 @@ export default function SignInPage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Delentia Labs</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Constitutional AI Operating System
+            A governed AI agent runtime
           </p>
         </div>
 

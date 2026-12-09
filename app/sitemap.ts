@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { getAllBlogPosts } from "@/lib/blog"
+import { getAllBlogPosts, isArchivedPost } from "@/lib/blog"
 import { PUBLIC_ROUTES, PUBLIC_ROUTE_PRIORITIES, SITE_URL } from "@/lib/site-config"
 
 const locales = ["en", "th"] as const
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   )
 
-  const blogEntries = getAllBlogPosts().flatMap((post) => {
+  const blogEntries = getAllBlogPosts().filter((post) => !isArchivedPost(post)).flatMap((post) => {
     const route = `/blog/${post.slug}`
     const postModified = new Date(post.lastReviewed || post.date)
     return locales.map((locale) => ({

@@ -50,9 +50,9 @@ export default async function AlgorithmsPage() {
         `The algorithm framework is presented through multiple evidence lanes. ${SITE_PUBLIC_SDK_EVIDENCE_LABEL} covers the open SDK and public release path, while ${SITE_ENTERPRISE_EVIDENCE_LABEL.toLowerCase()} covers the larger runtime footprint. No hallucination rate is claimed; an earlier figure was withdrawn because it could not be reproduced.`,
     },
     {
-      question: "How does the algorithm tier system relate to the RCT 10-layer architecture?",
+      question: "Where do the 41 algorithms run in the agent runtime?",
       answer:
-        "The 9 algorithm tiers map directly into the RCT 10-layer cognitive architecture. Tier 1–2 algorithms operate in the foundation and perception layers, Tier 3–5 in the reasoning and verification layers, Tier 6–7 in the memory and adaptation layers, and Tier 8–9 in the synthesis and autonomy layers.",
+        "The tiers group the modules by what they do. In the runtime, a few act directly inside the agent loop, most give advice to one step of the cycle, and some only record or score an episode after it ends. None has yet been shown to improve results with a capable model; the Benchmark page lists what is measured.",
     },
   ])
 

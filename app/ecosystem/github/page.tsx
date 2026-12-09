@@ -36,7 +36,7 @@ export default async function GitHubHubPage() {
       name: "Delentia OS",
       description: isTH
         ? "ระบบปฏิบัติการ AI แบบรัฐธรรมนูญตามกรอบกติกา JITNA v3 และ RCT v5 (Public SDK)"
-        : "Constitutional AI Operating System runtime under JITNA v3 and RCT v5 protocols (Public SDK).",
+        : "A self-hosted, governed AI agent runtime. Open source, Apache-2.0.",
       tags: ["Python", "SDK", "JITNA v3", "Kernel"],
       href: "/ecosystem/github/delentia-os",
     },

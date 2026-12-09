@@ -47,10 +47,10 @@ const entities: Record<string, {
   },
   "delentia-os": {
     name: "Delentia OS",
-    type: "Constitutional AI Operating System",
-    definition: "The world's first intent-centric Constitutional AI Operating System — featuring a 10-layer model, a microservice runtime snapshot, and absolute governance validation.",
-    description: "Delentia OS is the core platform governing AI intent execution, persistent memory routing, and cryptographic verification loops. It replaces simple prompt workflows with structured operational layers, mapping every model query to verified data paths, consensus checks, and human authorization bounds. Designed by Ittirit Saengow to bring high predictability and trust to enterprise AI architectures.",
-    relatedTerms: ["FDIA Equation", "JITNA Protocol", "SignedAI", "RCTDB", "HexaCore Consensus"],
+    type: "Self-hosted AI agent runtime",
+    definition: "An open-source, self-hosted AI agent runtime: the model proposes, the owner's rules and signature decide, and every action leaves a record that can be verified.",
+    description: "Delentia OS contains an agent loop, tools, memory, skills, scheduling and subagents. Every task passes the same eight steps (guard, think, route, act, compress, verify, record, learn); risky actions wait for a human signature, and the audit log is hash-chained and signed. It is experimental: no result with a capable model has been published yet. Designed by Ittirit Saengow.",
+    relatedTerms: ["FDIA Equation", "JITNA Protocol", "RCTDB"],
     relatedArticles: [
       { title: "About Delentia Labs", href: "/en/about" },
       { title: "JITNA Protocol Specifications", href: "/en/technology/jitna" },
@@ -123,7 +123,7 @@ const entities: Record<string, {
     name: "Governance Layer",
     type: "Constitutional AI Component",
     definition: "The set of constitutional constraints, authorization policies, and audit trail systems that collectively ensure every AI output in the Delentia OS Ecosystem is authorized, traceable, and compliant.",
-    description: "The Governance Layer of the Delentia OS Ecosystem encompasses: the FDIA Architect gate (A variable), SignedAI consensus tiers (S/4/6/8), RCTDB provenance tracking (dimension 8: provenance), JITNA jurisdiction zone enforcement, and per-person erasure of memory text. Together, these are meant to give every action a verifiable authorization chain and an audit trail. They do not make anyone compliant with a law; that remains the owner's job. Parts of this list (jurisdiction zone enforcement, the eight-field provenance schema) are design ideas, not features.",
+    description: "The Governance Layer of the Delentia OS Ecosystem encompasses: the FDIA Architect gate (A variable), an optional SignedAI jury (tested with scripted voters only), RCTDB provenance tracking (dimension 8: provenance), JITNA jurisdiction zone enforcement, and per-person erasure of memory text. Together, these are meant to give every action a verifiable authorization chain and an audit trail. They do not make anyone compliant with a law; that remains the owner's job. Parts of this list (jurisdiction zone enforcement, the eight-field provenance schema) are design ideas, not features.",
     relatedTerms: ["FDIA Equation", "SignedAI", "RCTDB", "Architect Gate"],
     relatedArticles: [
       { title: "PDPA AI Compliance Thailand", href: "/en/blog/pdpa-ai-compliance-thailand" },

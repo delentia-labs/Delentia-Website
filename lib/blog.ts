@@ -1037,6 +1037,16 @@ function isPublishable(post: BlogPost): boolean {
   return true
 }
 
+/**
+ * Round 120N (owner approved, 2026-12-09): posts written before the creator confirmed the current
+ * definition (22 October 2026) are an archive. They stay readable, carry the historical-article notice,
+ * are left out of the sitemap and ask search engines not to index them.
+ */
+export const BLOG_ARCHIVE_BEFORE = "2026-10-22"
+export function isArchivedPost(post: { date: string }): boolean {
+  return (post.date || "") < BLOG_ARCHIVE_BEFORE
+}
+
 export function getAllBlogPosts(locale: BlogLocale = "en"): BlogPost[] {
   const posts = getCanonicalBlogFileNames().map((fileName) => {
     const slug = fileName.replace(/\.mdx$/, "")

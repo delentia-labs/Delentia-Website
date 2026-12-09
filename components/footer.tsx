@@ -44,7 +44,7 @@ export function Footer({ locale: forcedLocale }: FooterProps) {
       { label: isTh ? "ลองด่านในเบราว์เซอร์" : "Try the gate in your browser", href: "/demo/fdia" },
     ],
     [isTh ? "ทำงานอย่างไร" : "How it works"]: [
-      { label: isTh ? "FDIA: ใครเป็นผู้ตัดสิน" : "FDIA: who decides", href: "/technology/constitutional-ai" },
+      { label: isTh ? "FDIA: ใครเป็นผู้ตัดสิน" : "FDIA: who decides", href: "/fdia" },
       { label: isTh ? "การคิดแบบ RCT-7" : "RCT-7 thinking", href: "/technology/rct-7" },
       { label: isTh ? "แพ็กเก็ตลงนาม JITNA" : "JITNA signed packets", href: "/technology/jitna" },
       { label: isTh ? "41 อัลกอริทึม" : "41 algorithms", href: "/algorithms" },

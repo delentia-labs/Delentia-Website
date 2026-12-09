@@ -240,7 +240,7 @@ export default function AlgorithmsPage() {
         <h2 className="text-2xl font-bold text-foreground text-center mb-8">{isTh ? "หัวข้อที่เกี่ยวข้อง" : "Related Topics"}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { href: `${localePrefix}/architecture`, icon: "🏗️", label: isTh ? "สถาปัตยกรรม 10 ชั้น" : "10-Layer Architecture", desc: isTh ? "อัลกอริทึมอยู่ตรงไหนใน Cognitive Stack" : "Where algorithms fit in the cognitive stack" },
+            { href: `${localePrefix}/architecture`, icon: "🏗️", label: isTh ? "ประกอบขึ้นอย่างไร" : "How it is put together", desc: isTh ? "แปดขั้นของทุกงาน และอัลกอริทึมทำงานตรงไหน" : "The eight steps of every task, and where algorithms run" },
             { href: `${localePrefix}/fdia`, icon: "📐", label: isTh ? "สมการ FDIA" : "FDIA Equation", desc: isTh ? "รากฐานทางคณิตศาสตร์ของ Reasoning Tier" : "Mathematical foundation of the reasoning tier" },
             { href: `${localePrefix}/benchmark`, icon: "📊", label: isTh ? "เกณฑ์มาตรฐาน" : "Benchmarks", desc: isTh ? "เมตริกประสิทธิภาพของ 41 อัลกอริทึม" : "Performance metrics for all 41 algorithms" },
           ].map((link) => (

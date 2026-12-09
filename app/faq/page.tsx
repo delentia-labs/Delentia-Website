@@ -9,7 +9,7 @@ import { SITE_UPTIME } from "@/lib/site-config"
 const faqSchemaData = [
   {
     question: "What is the RCT Ecosystem?",
-    answer: "Delentia (RCT) is an agent runtime built by one person in Bangkok, Thailand, who does not write code and directs AI coding assistants — 41 algorithms, an open-source agent runtime, and 9,912 automated tests passing at 0 failures in the public repository's CI. It combines the FDIA equation (F=D^I×A), JITNA Protocol (RFC-001), 10-layer architecture, and 7 genome subsystems.",
+    answer: "Delentia (RCT) is an agent runtime built by one person in Bangkok, Thailand, who does not write code and directs AI coding assistants — 41 algorithms, an open-source agent runtime, and 9,912 automated tests passing at 0 failures in the public repository's CI. Every tool call passes the FDIA gate and the owner's signed rules, and every action leaves a record that can be verified.",
   },
   {
     question: "How does the JITNA Protocol work?",

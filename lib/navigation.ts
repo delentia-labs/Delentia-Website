@@ -85,7 +85,7 @@ const productItems: NavLeafItem[] = [
 ]
 
 const howItWorksItems: NavLeafItem[] = [
-  item("constitutional-ai", "/technology/constitutional-ai", "FDIA: who decides", "FDIA: ใครเป็นผู้ตัดสิน",
+  item("constitutional-ai", "/fdia", "FDIA: who decides", "FDIA: ใครเป็นผู้ตัดสิน",
     "F = (D^I) × A. When the person's permission A is 0, nothing happens.",
     "F = (D^I) × A ถ้าการอนุญาตของมนุษย์ (A) เป็น 0 จะไม่มีอะไรเกิดขึ้น"),
   item("rct-7", "/technology/rct-7", "RCT-7 thinking", "การคิดแบบ RCT-7",
@@ -241,7 +241,7 @@ export const navigationGroups: NavGroup[] = [
       {
         header: { en: "Follow", th: "ติดตาม" },
         style: "secondary",
-        items: [resourceItems.changelog, resourceItems.roadmap, resourceItems.blog, resourceItems.research, resourceItems.community],
+        items: [resourceItems.changelog, resourceItems.roadmap, resourceItems.blog, resourceItems.community],
       },
     ],
     summary: {
@@ -288,7 +288,7 @@ export const resourceTracks: ResourceTrack[] = [
       en: "What changed, what comes next, and how to take part.",
       th: "อะไรเปลี่ยน อะไรจะทำต่อ และวิธีมีส่วนร่วม",
     },
-    items: [resourceItems.changelog, resourceItems.roadmap, resourceItems.blog, resourceItems.research, resourceItems.community],
+    items: [resourceItems.changelog, resourceItems.roadmap, resourceItems.blog, resourceItems.community],
   },
 ]
 

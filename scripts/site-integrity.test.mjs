@@ -40,11 +40,11 @@ test("every path the sitemap table names is a real route or a redirect", () => {
 })
 
 test("a page that was renamed is not still named by its old address in the structured data", () => {
-  for (const file of ["app/compare/page.tsx", "app/compare/delentiadb-vs-vector-databases/page.tsx", "lib/site-config.ts"]) {
+  for (const file of ["app/compare/page.tsx", "lib/site-config.ts"]) {
     assert.ok(!read(file).includes("/compare/rctdb-vs-vector-databases"), `${file} still names the old compare route`)
   }
-  // and the old address redirects to the new one, never to itself
-  assert.match(read("next.config.mjs"), /source:\s*"\/compare\/rctdb-vs-vector-databases",\s*destination:\s*"\/compare\/delentiadb-vs-vector-databases"/)
+  // and the old address redirects to the compare hub (the renamed page was archived on 2026-12-11), never to itself
+  assert.match(read("next.config.mjs"), /source:\s*"\/compare\/rctdb-vs-vector-databases",\s*destination:\s*"\/compare"/)
 })
 
 test("external redirects keep the letter case of the address they point at", () => {

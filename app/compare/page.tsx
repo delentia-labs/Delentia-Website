@@ -35,6 +35,14 @@ const COMPARISONS = [
       th: "แต่ละตัวมีอะไรและไม่มีอะไร ทีละแถว พร้อมแหล่งอ้างทั้งสองฝั่ง ข้อมูลฝั่ง Hermes อ่านเมื่อ 2026-12-09",
     },
   },
+  {
+    slug: "/compare/delentia-vs-openclaw",
+    title: { en: "Delentia OS and OpenClaw", th: "Delentia OS กับ OpenClaw" },
+    lead: {
+      en: "The same kind of table for OpenClaw, a widely used open-source personal agent. OpenClaw facts read on 2026-12-11.",
+      th: "ตารางแบบเดียวกันสำหรับ OpenClaw agent ส่วนตัวแบบโอเพนซอร์สที่มีคนใช้มาก ข้อมูลฝั่ง OpenClaw อ่านเมื่อ 2026-12-11",
+    },
+  },
 ]
 
 const COPY = {

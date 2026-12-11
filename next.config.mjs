@@ -17,6 +17,10 @@ const RETIRED_PAGES = [
   ["/genome/vault", "/architecture"],
   ["/technology/constitutional-ai", "/architecture"],
   ["/compare/constitutional-ai-vs-rag", "/compare"],
+  // Round 120P item 8 (owner, 2026-12-11): archived in _archive/unused-routes/compare-2026-12-11
+  ["/compare/delentia-labs-vs-llm-apis", "/compare"],
+  ["/compare/verification-vs-prompt-engineering", "/compare"],
+  ["/compare/delentiadb-vs-vector-databases", "/compare"],
 ]
 
 const nextConfig = {
@@ -218,22 +222,22 @@ const nextConfig = {
       // Compare page redirects
       {
         source: "/compare/rctdb-vs-vector-databases",
-        destination: "/compare/delentiadb-vs-vector-databases",
+        destination: "/compare",
         permanent: true,
       },
       {
         source: "/en/compare/rctdb-vs-vector-databases",
-        destination: "/en/compare/delentiadb-vs-vector-databases",
+        destination: "/en/compare",
         permanent: true,
       },
       {
         source: "/th/compare/rctdb-vs-vector-databases",
-        destination: "/th/compare/delentiadb-vs-vector-databases",
+        destination: "/th/compare",
         permanent: true,
       },
       {
         source: "/compare/rct-labs-vs-llm-apis",
-        destination: "/compare/delentia-labs-vs-llm-apis",
+        destination: "/compare",
         permanent: true,
       },
 

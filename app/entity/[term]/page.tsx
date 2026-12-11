@@ -28,8 +28,7 @@ const entities: Record<string, {
     relatedTerms: ["JITNA Protocol", "Constitutional AI", "SignedAI", "RCT-7 Process", "Architect Gate"],
     relatedArticles: [
       { title: "The FDIA Equation Explained", href: "/en/blog/fdia-equation-explained" },
-      { title: "Constitutional AI vs RAG", href: "/en/compare/constitutional-ai-vs-rag" },
-      { title: "Verification vs Prompt Engineering", href: "/en/compare/verification-vs-prompt-engineering" },
+      { title: "Delentia OS and Hermes Agent", href: "/en/compare/delentia-vs-hermes-agent" },
     ],
     sourceUrl: "https://delentia.com/en/blog/fdia-equation-explained",
   },
@@ -90,7 +89,7 @@ const entities: Record<string, {
     relatedTerms: ["SignedAI", "Governance Layer", "FDIA Equation", "Delentia OS"],
     relatedArticles: [
       { title: "SignedAI Multi-LLM Consensus", href: "/en/blog/signedai-multi-llm-consensus-explained" },
-      { title: "Constitutional AI vs RAG", href: "/en/compare/constitutional-ai-vs-rag" },
+      { title: "Delentia OS and Hermes Agent", href: "/en/compare/delentia-vs-hermes-agent" },
     ],
     sourceUrl: "https://delentia.com/en/blog/signedai-multi-llm-consensus-explained",
   },

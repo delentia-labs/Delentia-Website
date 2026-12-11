@@ -2,8 +2,8 @@
 
 // Round 120M (item 2). Replaces the waitlist form: there is no sign-up today, so this page collects
 // nothing. It says so and points to the three things that exist: release notifications on GitHub,
-// the call for testers, and the download. The old form (waitlist-modal.tsx, waitlist-action.ts) stays
-// in the repository unused, so it can come back the day a real sign-up exists.
+// the call for testers, and the download. The old form (waitlist-modal.tsx, waitlist-cta-button.tsx, waitlist-action.ts) was
+// moved to _archive/unused-components/waitlist-2026-12-11 (2026-12-11), so it can come back the day a real sign-up exists.
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { DOWNLOAD_URL } from "@/lib/home-copy"
 

@@ -195,6 +195,34 @@
       "flags": "i",
       "reason": "TOON is not used by the runtime; measured, it used 15% more tokens than compact JSON.",
       "evidence": "DELENTIA_ROUND54 decision"
+    },
+    {
+      "id": "intent-farming",
+      "pattern": "intent farming",
+      "flags": "i",
+      "reason": "An unmeasured name for warm recall; no weekly improvement rate was ever measured.",
+      "evidence": "/en/corrections; Round 120Q FAQ rewrite"
+    },
+    {
+      "id": "warm-recall-weekly",
+      "pattern": "\\d+\\s?[-–]\\s?\\d+\\s?% per week",
+      "flags": "i",
+      "reason": "No per-week improvement of warm recall was measured.",
+      "evidence": "Round 120Q FAQ rewrite"
+    },
+    {
+      "id": "fallback-providers-count",
+      "pattern": "\\b7 fallback (llm )?providers",
+      "flags": "i",
+      "reason": "No fixed roster of seven fallback providers exists; fallback models are whatever the owner configures.",
+      "evidence": "rct_control_plane/provider_fallback.py"
+    },
+    {
+      "id": "k8s-resource-count",
+      "pattern": "57 resources|33 containers",
+      "flags": "i",
+      "reason": "Counts of a deployment that does not run publicly.",
+      "evidence": "Round 120Q FAQ rewrite"
     }
   ],
   "allowFiles": [

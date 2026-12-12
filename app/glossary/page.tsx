@@ -69,8 +69,8 @@ const glossaryTerms = [
   {
     term: "Circuit Breaker Pattern",
     termTh: "Circuit Breaker Pattern (รูปแบบตัวตัดวงจร)",
-    definition: "A fault-tolerance design pattern borrowed from electrical engineering that prevents cascade failures in distributed AI systems. Has three states: CLOSED (normal operation — requests flow through), OPEN (failure threshold exceeded — requests blocked and fallback providers used), HALF-OPEN (test mode — limited traffic checks recovery). In the RCT Platform, the FDIA score acts as the trip signal: when F drops below 0.7 the breaker opens. RFC-006 Fault Isolation implements this across the platform's services with 7 fallback LLM providers.",
-    definitionTh: "รูปแบบ fault-tolerance ที่ยืมมาจากวิศวกรรมไฟฟ้า ป้องกัน cascade failures ใน AI systems แบบ distributed มี 3 สถานะ: CLOSED (ปกติ), OPEN (บล็อก failures ใช้ fallback), HALF-OPEN (ทดสอบ recovery) ใน RCT Platform คะแนน FDIA ทำหน้าที่เป็น trip signal: เมื่อ F < 0.7 breaker จะ open — RFC-006 Fault Isolation ใช้งานทั่วทุกบริการของแพลตฟอร์ม พร้อม 7 fallback LLM providers",
+    definition: "A pattern that stops calling a failing service for a while instead of retrying it forever. Delentia keeps one breaker per model endpoint: after repeated failures it stops sending to that endpoint, then lets one call through to test recovery. The fallback models, if any, are the ones the owner configures; no fixed roster exists.",
+    definitionTh: "รูปแบบที่หยุดเรียกบริการที่ล้มเหลวชั่วคราว แทนการลองซ้ำไม่จบ Delentia มีตัวตัดวงจรหนึ่งตัวต่อ endpoint ของโมเดล เมื่อล้มเหลวซ้ำจะหยุดส่งไปที่ endpoint นั้น แล้วปล่อยหนึ่งคำขอผ่านเพื่อทดสอบว่ากลับมาแล้วหรือยัง โมเดลสำรอง (ถ้ามี) คือที่เจ้าของตั้งเอง ไม่มีรายชื่อตายตัว",
     entityHref: "/en/blog/circuit-breaker-pattern-ai-systems",
   },
   {
@@ -147,17 +147,17 @@ const glossaryTerms = [
     definitionTh: "กรอบคิดสำหรับ AI ที่ให้ความสำคัญกับการเข้าใจเป้าหมาย บริบท และข้อจำกัดก่อนตัดสินใจว่าจะตอบหรือกระทำอะไรต่อ",
   },
   {
-    term: "Intent Farming",
-    termTh: "Intent Farming (การเพาะปลูกเจตนา)",
-    definition: "The systematic practice of accumulating, organizing, and enriching AI context over time across sessions. Rather than starting cold with every interaction, Intent Farming stores user goals, constraints, domain preferences, and conversation history in RCTDB and recalls them via the Delta Engine warm recall mechanism (under 50ms). A well-farmed context reduces LLM cost by up to 3× and improves response relevance by building on established understanding rather than re-deriving it each time.",
-    definitionTh: "การสะสม จัดระเบียบ และเพิ่มคุณค่า AI context อย่างเป็นระบบข้ามหลาย sessions แทนที่จะเริ่มต้น cold ทุกครั้ง Intent Farming เก็บเป้าหมาย ข้อจำกัด domain preferences และ conversation history ใน RCTDB และเรียกคืนผ่าน Delta Engine warm recall ในเวลาต่ำกว่า 50ms ลด LLM cost ได้ถึง 3 เท่าและเพิ่ม relevance โดยใช้ความเข้าใจที่สะสมแล้วแทนการ derive ใหม่",
+    term: "Warm recall",
+    termTh: "Warm recall (ใช้คำตอบที่ตรวจแล้วซ้ำ)",
+    definition: "Answering a repeated request from a verified earlier answer without a model call, but only when the read-only evidence behind it is replayed and still matches. An answer built after outside text was read is never reused. It was once described as \"Intent Farming\" with a weekly improvement figure that was never measured; that name is no longer used.",
+    definitionTh: "การตอบคำขอที่ซ้ำด้วยคำตอบเดิมที่ตรวจแล้วโดยไม่เรียกโมเดล ทำได้เฉพาะเมื่อหลักฐานแบบอ่านอย่างเดียวที่อยู่เบื้องหลังถูกเรียกซ้ำแล้วยังตรงกัน คำตอบที่สร้างหลังอ่านข้อความจากภายนอกจะไม่ถูกนำกลับมาใช้",
     entityHref: "/en/blog/intent-farming-grow-ai-context",
   },
   {
     term: "Intent Signal",
     termTh: "Intent Signal (สัญญาณเจตนา)",
-    definition: "Any observable indicator of a user's underlying goal, preference, or constraint that can be captured and stored to improve future AI interactions. Intent Signals include explicit statements ('please answer in Thai'), implicit patterns (frequently queried topics), and behavioral cues (which answers the user expands or dismisses). These signals are the raw material of Intent Farming and the fuel for RCTDB's 8-dimensional memory schema.",
-    definitionTh: "ตัวบ่งชี้ที่สังเกตได้ของเป้าหมาย preferences หรือข้อจำกัดพื้นฐานของผู้ใช้ที่สามารถจับและเก็บไว้เพื่อปรับปรุง AI interactions ในอนาคต ได้แก่ คำชัดเจน ('ต้องการคำตอบที่ ตอบเป็นภาษาไทย'), รูปแบบ implicit (หัวข้อที่ query บ่อย) และ behavioral cues เหล่านี้คือวัตถุดิบของ Intent Farming",
+    definition: "Something a person says that shows a goal, a preference or a constraint, such as \"please answer in Thai\" or \"do not modify the tests\". Delentia reads some of these from the person's own words: a few become proposed preferences the person accepts, and constraints a rule can read are enforced before the action.",
+    definitionTh: "สิ่งที่คนพูดแล้วบอกเป้าหมาย ความชอบ หรือข้อห้าม เช่น \"ตอบเป็นภาษาไทย\" หรือ \"ห้ามแก้เทสต์\" Delentia อ่านบางอย่างจากคำพูดของคนนั้นเอง บางอย่างกลายเป็นความชอบที่เสนอให้คนยอมรับ และข้อห้ามที่กฎอ่านได้ถูกบังคับก่อนลงมือ",
     entityHref: "/en/blog/intent-farming-grow-ai-context",
   },
   {
@@ -272,8 +272,8 @@ const glossaryTerms = [
   {
     term: "Evaluation Harness",
     termTh: "Evaluation Harness (ชุดประเมินอัตโนมัติ)",
-    definition: "A systematic, automated set of quality gates that an AI system must pass before deployment. The public repository's CI runs 9,912 automated tests (Python 3.12, 2026-11-01).",
-    definitionTh: "ชุดทดสอบอัตโนมัติที่ระบบ AI ต้องผ่านก่อน deploy CI ของรีโป public รัน 9,912 tests (Python 3.12, 12 ต.ค. 2026)",
+    definition: "A systematic, automated set of quality gates that an AI system must pass before deployment. The public repository's CI runs 10,686 automated tests (Python 3.12, 2026-12-12).",
+    definitionTh: "ชุดทดสอบอัตโนมัติที่ระบบ AI ต้องผ่านก่อน deploy CI ของรีโป public รัน 10,686 tests (Python 3.12, 12 ธ.ค. 2026)",
   },
   {
     term: "Mathematical Invariant",

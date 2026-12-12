@@ -235,12 +235,12 @@ export default async function DocsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
-              { title: "Docker Compose", desc: "31+ services, health checks, 736-line config. Run with docker-compose up.", stat: "33 containers" },
-              { title: "Kubernetes", desc: "57 resources: HPA, PDB, NetworkPolicy, ArgoCD GitOps, Backup CronJobs.", stat: "57 resources" },
-              { title: "API Gateway", desc: "Bun + Hono TypeScript gateway: JWT RS256 auth, RBAC, rate limiting, 10 routes.", stat: "10 routes" },
-              { title: "Monitoring", desc: "Prometheus scrape configs + Grafana dashboards: health, RPS, latency, errors.", stat: "Real-time" },
-              { title: "Testing", desc: "Locust + k6 load testing, OWASP security, Chaos (9 scenarios), E2E (7 flows).", stat: `${SITE_TEST_COUNT} verified tests` },
-              { title: "Documentation", desc: "C4 Architecture diagrams, Deployment Guide, Runbooks, OpenAPI spec.", stat: "14 endpoints" },
+              { title: isTh ? "ตัวติดตั้ง Windows" : "Windows installer", desc: isTh ? "ติดตั้งเฉพาะบัญชีของคุณ ไม่ต้องใช้สิทธิ์ผู้ดูแล ยังไม่ได้ลงนามโค้ด จึงควรตรวจกับ SHA256SUMS.txt ก่อน" : "Installs for your account only, no administrator rights. Not code-signed yet: check it against SHA256SUMS.txt first.", stat: "Windows" },
+              { title: "pip", desc: isTh ? "pip install delentia-os บน Python 3.10 ขึ้นไป แล้ว delentia setup, delentia serve, delentia desk" : "pip install delentia-os on Python 3.10 or newer, then delentia setup, delentia serve, delentia desk.", stat: "PyPI" },
+              { title: isTh ? "ชุด host ส่วนตัว" : "Private host kit", desc: isTh ? "deploy/host: Docker Compose พร้อม notary ที่รันด้วยบัญชีแยก สำหรับเครื่องของคุณเอง ไม่ใช่บริการสาธารณะ" : "deploy/host: Docker Compose with a notary under a separate account, for your own machine. Not a public service.", stat: isTh ? "รันเอง" : "Self-hosted" },
+              { title: isTh ? "บันทึกและพยาน" : "Audit log and witnesses", desc: isTh ? "บันทึกผูก hash และลงนาม พยานภายนอก (git ledger, Cloudflare Worker, RFC 3161) ปิดไว้จนกว่าคุณจะตั้งค่า" : "A hash-chained, signed log. Outside witnesses (a git ledger, a Cloudflare Worker, RFC 3161) are off until you configure them.", stat: isTh ? "ตรวจพบการแก้ไขได้" : "Tamper-evident" },
+              { title: isTh ? "การทดสอบ" : "Testing", desc: isTh ? "CI สาธารณะรันชุดเทสต์เต็มบน Python 3.10, 3.11 และ 3.12 เทสต์บอกว่าโค้ดทำตามที่ตั้งใจ ไม่ได้บอกว่าช่วยให้โมเดลทำงานสำเร็จ" : "The public CI runs the full suite on Python 3.10, 3.11 and 3.12. Tests show the code does what it means to; not that it helps a model succeed.", stat: `${SITE_TEST_COUNT} tests` },
+              { title: isTh ? "เอกสาร" : "Documentation", desc: isTh ? "เว็บเอกสาร, Authority Contract, threat model และข้อจำกัดที่รู้อยู่" : "The documentation site, the Authority Contract, the threat model and the known limitations.", stat: "Docs" },
             ].map((item, i) => (
               <div key={i} className="bg-card border border-border rounded-lg p-5 space-y-2">
                 <div className="flex items-center justify-between">

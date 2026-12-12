@@ -24,6 +24,8 @@
 .sg-h1[lang="th"] { letter-spacing: 0; line-height: 1.2; font-size: clamp(34px, 4.8vw, 68px); }
 .sg-sig { display: inline-block; }
 .sg-sub { margin: 52px 0 0; max-width: 44ch; color: #c9d6c3; font-size: 19px; line-height: 1.5; }
+.sg-both { margin: 14px 0 0; max-width: 56ch; color: #a9b8a2; font-size: 15px; line-height: 1.55; }
+.sg-both a { color: #e7efe3; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .sg-ctas { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
 .sg-hero .sg-btn { border-color: var(--sg-rule); color: var(--sg-text); }
 .sg-hero .sg-btn.primary { background: var(--sg-leaf); border-color: var(--sg-leaf); color: var(--sg-ink); }

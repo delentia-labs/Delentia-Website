@@ -81,6 +81,9 @@ export function SignatureHero({ locale }: { locale: "en" | "th" }) {
             </span>
           </h1>
           <p className={`sg-sub ${locale === "th" ? "font-thai" : ""}`}>{t.sub}</p>
+          <p className={`sg-both ${locale === "th" ? "font-thai" : ""}`}>
+            {t.both} <Link href={`${prefix}/both-directions`}>{t.bothLink}</Link>
+          </p>
           <div className="sg-ctas">
             <a className="sg-btn primary" href={DOWNLOAD_URL}>
               <Download className="h-4 w-4" aria-hidden="true" />

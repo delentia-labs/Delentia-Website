@@ -106,6 +106,9 @@ const howItWorksItems: NavLeafItem[] = [
 ]
 
 const evidenceItems: NavLeafItem[] = [
+  item("both-directions", "/both-directions", "Both directions", "ทั้งสองทิศทาง",
+    "One gate for requests from your agent and from outside: every way in, and the evidence.",
+    "ประตูเดียวสำหรับคำขอจาก agent ของคุณและจากภายนอก: ทุกช่องทางเข้าและหลักฐาน"),
   item("benchmark", "/benchmark", "What is measured, what is not", "อะไรวัดแล้ว อะไรยังไม่ได้วัด",
     "Each measured result with its method and limits, and the list of what is not measured.",
     "ผลที่วัดแล้วพร้อมวิธีวัดและข้อจำกัด และรายการสิ่งที่ยังไม่ได้วัด"),
